@@ -13,6 +13,8 @@ Spec fields:
   label     small uppercase kicker, e.g. "INDUSTRY UPDATE" (optional)
   label2    second kicker line, e.g. a date "4 DECEMBER 2026" (optional)
   headline  2-3 short lines; use \n to force breaks; wrap one key word in *asterisks* to colour it
+  icons     optional, up to 2 names from assets/icons shown after the headline (brand-tinted)
+  items     optional checklist (3-5 short lines) shown after the sub-line
   sub       supporting line(s), 1-2 short sentences (optional)
   footer    small audience line, e.g. "Practical AML for real estate." (optional)
   website   true to print amlsmartguard.com.au (default true)
@@ -32,6 +34,7 @@ LIGHT_BG = (246, 239, 235)
 INK = (40, 12, 108)         # headline ink on light
 BODY_LIGHT = (43, 37, 64)
 ACCENT = (134, 56, 236)
+LILAC_T = (204, 165, 255)
 NODE_LIGHT = (150, 110, 215)
 
 
@@ -244,6 +247,23 @@ def badge(img, dark):
     img.paste(mark, (int(M + 26 + tw + 14), int(y0 + (h - mh) / 2)), mark)
 
 
+def icon(name, h, dark=False):
+    """3D Fluent icon (MIT, assets/icons) tinted to brand purples."""
+    import numpy as np
+    im = Image.open(A("icons", name + ".png")).convert("RGBA")
+    im = im.resize((int(im.width * h / im.height), h), Image.LANCZOS)
+    a = np.asarray(im).astype(float)
+    L = (a[..., :3] * [0.299, 0.587, 0.114]).sum(-1, keepdims=True) / 255.0
+    L = np.clip((L - 0.15) / 0.8, 0, 1) ** 1.25
+    if dark:
+        lo, mid, hi = np.array([120, 60, 200]), np.array([190, 140, 255]), np.array([245, 230, 255])
+    else:
+        lo, mid, hi = np.array([52, 8, 70]), np.array([150, 70, 190]), np.array([246, 214, 252])
+    rgb = np.where(L < 0.5, lo + (mid - lo) * (L / 0.5), mid + (hi - mid) * ((L - 0.5) / 0.5))
+    a[..., :3] = rgb
+    return Image.fromarray(a.clip(0, 255).astype("uint8"), "RGBA")
+
+
 def render_standard(spec, out):
     style = spec.get("style", "purple")
     tone = spec.get("tone", "dark")
@@ -275,8 +295,17 @@ def render_standard(spec, out):
     size = spec.get("headline_size", 100)
     hf = font(size, 430 if dark else 470)
     lines = wrap(d, spec["headline"], hf, 800)
+    end_x = M
     for ln in lines:
-        tracked(d, (M - 4, y), ln, hf, head_c, -0.022); y += int(size * 1.1)
+        end_x = tracked(d, (M - 4, y), ln, hf, head_c, -0.022); y += int(size * 1.1)
+    if spec.get("icons"):
+        ix = end_x + 22
+        for name in spec["icons"][:2]:
+            ic = icon(name, int(size * 0.95), dark)
+            if ix + ic.width > W - 40:
+                break
+            img.paste(ic, (int(ix), int(y - size * 1.1 + size * 0.08)), ic); ix += ic.width + 8
+        d = ImageDraw.Draw(img, "RGBA")
     y += 46
     d.rounded_rectangle([M, y, M + 92, y + 6], radius=3, fill=ACCENT)
     d.rounded_rectangle([M + 92, y + 1, M + 200, y + 5], radius=2, fill=(255, 255, 255, 60) if dark else (215, 205, 232, 255))
@@ -286,6 +315,17 @@ def render_standard(spec, out):
         for ln in wrap(d, spec["sub"], sf, 800):
             tracked(d, (M, y), ln, sf, body_c, -0.012); y += 60
         y += 40
+    if spec.get("items"):
+        itf = font(40, 400)
+        tick_c = LILAC_T if dark else ACCENT
+        for it in spec["items"][:5]:
+            cy = y + 24
+            d.ellipse([M, cy - 17, M + 34, cy + 17], outline=tick_c, width=3)
+            d.line([(M + 9, cy), (M + 15, cy + 7), (M + 26, cy - 7)], fill=tick_c, width=4, joint="curve")
+            for ln in wrap(d, it, itf, 780):
+                tracked(d, (M + 56, y), ln, itf, body_c, -0.01); y += 52
+            y += 14
+        y += 26
     if spec.get("footer"):
         d.line([(M, y), (M + 545, y)], fill=rule_c, width=2); y += 44
         ff = font(29, 400)

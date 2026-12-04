@@ -23,6 +23,11 @@ So: purple → photo → light → photo → purple …
 - what a good AML service should include (screening, KYB and beneficial owners, ongoing monitoring, training, a team that investigates alerts)
 - getting back to the work you're paid for: selling, advising, settling matters
 - the cost of getting it wrong: rework, gaps and stress, never exaggerated penalties
+**Content ideas that work (same designs):**
+- "Paying for AML\nin *pieces*?" with sub "Checks, monitoring, training\nand a team. One service."
+- "One service.\n*All of this.*" with a checklist (`items`) of 3–5 short inclusions, e.g. KYC, KYB and beneficial owner checks / Sanctions, PEP and media screening / Ongoing transaction monitoring / Staff training / A team that investigates alerts
+- Speak to the sector directly in the headline when it fits ("Real estate agencies,\nstill doing AML *in-house*?")
+**Optional icons:** standard posts can show up to 2 brand-tinted 3D icons after the headline (`"icons": ["receipt","coin"]`). Available: coin, receipt, money_bag, money_with_wings, abacus, package, puzzle_piece, balance_scale, shield, key, locked, magnifying_glass_tilted_left, clipboard, light_bulb, bar_chart, house, check_mark_button. Use them sparingly (value posts, not every post) and only where they fit; never on photo posts.
 **Rules:** don't say "cheaper", "cheapest", "lowest cost" or "better than other providers", and never name or picture a competitor. "All-in-one" and "one platform, one service" are fine – the website describes "One Platform. One Service. One Solution."
 
 ## Weekly schedule (bold formats)
