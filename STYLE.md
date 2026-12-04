@@ -15,27 +15,27 @@ So: purple → photo → light → photo → purple …
 
 ## Colour sequence (always first)
 The grid ALWAYS follows: **beige → photo → purple → photo → beige → photo → purple → photo …**
-Every second post is a photo; the posts in between alternate beige and purple. Work out the next slot from `history` (oldest to newest) using these colour groups:
+Every second post is a full-bleed photo; the posts in between alternate beige and purple. Work out the next slot from `history` (oldest to newest) using these colour groups:
 - **beige** = `light`, `myth`, `carousel`
 - **purple** = `purple`, `bignum`, `redflag`
-- **photo** = `photo`, `split`
-Rule: if the last post was beige or purple, today is **photo**. If the last post was a photo, today is the opposite of the last beige/purple post. Photo slots alternate `photo` (full-bleed) and `split`.
+- **photo** = `photo` (always full-bleed – don't use `split`)
+Rule: if the last post was beige or purple, today is **photo**. If the last post was a photo, today is the opposite of the most recent beige/purple post.
 
-## Content themes and weekly plan
-The day decides the THEME (content). The colour slot decides the FORMAT. Pick the format for the theme from the options that match today's slot:
-| Day (Sydney) | Theme | Beige slot | Purple slot | Photo slot |
-|---|---|---|---|---|
-| Monday | **Value** | light (optional checklist/icons) | purple (optional checklist/icons) | photo / split |
-| Tuesday | `bold_cycle` theme: **Differentiator** / **Myth vs fact** / **FAQ** | myth or carousel | bignum (verified figure) or purple | photo / split |
-| Wednesday | **News & AUSTRAC updates** (fallback: practical compliance) | light | purple | photo / split |
-| Thursday | **Value** | carousel or light (checklist) | purple (checklist) | photo / split |
-| Friday | **Red Flag Friday** | light, kicker "RED FLAG FRIDAY • <SECTOR>" | redflag | photo/split, kicker/tag "Red Flag Friday • <sector>" |
-| Saturday | `weekend_cycle.saturday`: **What they don't tell you** ↔ **Differentiator** | light | purple or bignum | photo / split |
-| Sunday | `weekend_cycle.sunday`: **FAQ** ↔ **Myth vs fact** | myth (for myths) or light | purple | photo / split |
-If a theme's usual format doesn't fit the slot, write the same content in the slot's standard format (e.g. a myth on a purple slot: kicker "MYTH VS FACT • <SECTOR>", headline = the fact, sub = the myth it corrects). Never break the colour sequence to fit a format.
-Important AUSTRAC news (new guidance, enforcement action, deadlines) published in the last 48 hours may replace the theme on Wednesday, Saturday or Sunday.
-
-**Variety rule:** within the colour sequence, don't repeat the same style as the previous post of the same colour group when another option fits (e.g. alternate light and myth/carousel on beige slots, purple and bignum/redflag on purple slots).
+## Formats and themes per slot (grid concepts)
+Each slot type has its own cycle in state/rotation.json. Use `next`, then advance it.
+- **Beige slot – `beige_cycle`: myth → carousel → light**
+  - `myth` = **Myth vs fact**
+  - `carousel` = alternates **FAQ** ("*3 questions*\nwe hear from\n<sector>.") and a **value list** ("*5 things*\nyour AML service\nshould cover.")
+  - `light` = **What they don't tell you** or a single **FAQ** (alternate)
+- **Purple slot – `purple_cycle`: redflag → bignum → purple**
+  - `redflag` = **Red Flag** (pill "RED FLAG FRIDAY" on a Friday, otherwise "RED FLAG")
+  - `bignum` = **Differentiator** with one verified figure (e.g. "60" seconds for a client ID check with IDVerse)
+  - `purple` = **Value** checklist ("One service.\n*All of this.*" with `items`) or a single **FAQ** (alternate)
+- **Photo slot – `photo_cycle` (themes): value → news → what they don't tell you → value → differentiator → news**
+  - **News & AUSTRAC updates**: the freshest item for the sector (fallback: practical compliance scenario)
+  - **Value**: e.g. "Still doing AML\n*in-house*?"
+Important AUSTRAC news (new guidance, enforcement action, deadlines) from the last 48 hours may replace any slot's theme (keep the slot's format; don't advance that cycle).
+Together this keeps cost/value content at roughly 30% of posts.
 
 **Myth vs fact** – a common misunderstanding in the sector and the accurate correction, backed by AUSTRAC or the legislation (e.g. myth "AML is just\nan ID check." / fact "It's checks, *monitoring*,\ntraining and alerts."; myth "Every lawyer is\ncovered by AML/CTF." / fact "Only *designated*\n*services* are.").
 
@@ -63,7 +63,10 @@ Important AUSTRAC news (new guidance, enforcement action, deadlines) published i
 **Rules:** don't say "cheaper", "cheapest", "lowest cost" or "better than other providers", and never name or picture a competitor. "All-in-one" and "one platform, one service" are fine – the website describes "One Platform. One Service. One Solution."
 
 ## Grid-concept formats
-- `redflag`, `bignum` (purple group), `myth`, `carousel` (beige group), `split` (photo group). See the theme table for when to use each. Red Flag Friday: one real-world warning sign for the sector, a 2-line "what to do" sub, never implying a red flag proves wrongdoing. Big numbers must be verified figures from a primary source or the website. Carousels: cover + 3–5 slides + CTA slide, published as one Instagram carousel.
+- Purple group: `redflag`, `bignum`, `purple`. Beige group: `myth`, `carousel`, `light`. Photo group: `photo` (full-bleed only).
+- Red Flag: one real-world warning sign for the sector, a 2-line "what to do" sub, never implying a red flag proves wrongdoing.
+- Big numbers must be verified figures from a primary source or the website.
+- Carousels: cover + 3–5 slides + CTA slide, published as one Instagram carousel.
 
 ## Audience: one sector per post, randomised
 Every post speaks to ONE sector: **accounting**, **real estate** or **legal**. Never mix sectors in one post.

@@ -96,29 +96,32 @@
       "pexels_id": "101808"
     }
   ],
-  "note": "history is oldest to newest. Colour sequence: beige -> photo -> purple -> photo -> beige ... Last post was light (beige), so next is photo (split), then purple.",
-  "bold_cycle": {
+  "note": "history is oldest to newest. Colour sequence: beige -> photo -> purple -> photo ... Last post was light (beige), so next is photo, then purple.",
+  "beige_cycle": {
     "order": [
-      "bignum",
       "myth",
-      "carousel"
+      "carousel",
+      "light"
     ],
-    "next": "bignum"
+    "next": "myth"
   },
-  "weekend_cycle": {
-    "saturday": {
-      "order": [
-        "what_they_dont_tell_you",
-        "differentiator"
-      ],
-      "next": "what_they_dont_tell_you"
-    },
-    "sunday": {
-      "order": [
-        "faq",
-        "myth"
-      ],
-      "next": "faq"
-    }
+  "purple_cycle": {
+    "order": [
+      "redflag",
+      "bignum",
+      "purple"
+    ],
+    "next": "redflag"
+  },
+  "photo_cycle": {
+    "order": [
+      "value",
+      "news",
+      "what_they_dont_tell_you",
+      "value",
+      "differentiator",
+      "news"
+    ],
+    "next": "value"
   }
 }

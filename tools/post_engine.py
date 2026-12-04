@@ -414,7 +414,7 @@ def render_bignum(spec, out):
 
 
 def render_redflag(spec, out):
-    """Red Flag Friday series on near-black. spec: headline, sub, footer"""
+    """Red Flag series on near-black. spec: pill ("RED FLAG FRIDAY" on Fridays, else "RED FLAG"), headline, sub, footer"""
     img = Image.new("RGB", (W, H), NEAR_BLACK)
     glow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     ImageDraw.Draw(glow).ellipse([W * 0.35, H * 0.45, W * 1.4, H * 1.35], fill=DEEPP + (255,))
@@ -424,7 +424,7 @@ def render_redflag(spec, out):
     d = _setup(img, True)
     global HILITE
     HILITE = ORANGE
-    _pill(d, M, 200, "RED FLAG FRIDAY", NEAR_BLACK, ORANGE + (255,), 24, icon="flag")
+    _pill(d, M, 200, spec.get("pill", "RED FLAG FRIDAY").upper(), NEAR_BLACK, ORANGE + (255,), 24, icon="flag")
     y = _lines(d, spec["headline"], font(124, 470), (255, 255, 255), M - 5, 330, 134, -0.03)
     y = _lines(d, spec.get("sub", ""), font(48, 400), (255, 255, 255, 230), M, y + 40, 62, -0.01)
     if spec.get("footer"):
