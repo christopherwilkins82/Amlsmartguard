@@ -104,5 +104,13 @@
       "carousel"
     ],
     "next": "bignum"
+  },
+  "value_cycle": {
+    "order": [
+      "myth",
+      "carousel",
+      "split"
+    ],
+    "next": "myth"
   }
 }

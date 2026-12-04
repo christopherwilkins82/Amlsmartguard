@@ -14,7 +14,9 @@ So: purple → photo → light → photo → purple …
 `state/rotation.json` records the style history and `photo_history`. Read it to pick the next post and update it after publishing.
 
 ## Cost and value posts (about 30% of posts) – content only
-**Monday and Thursday** (Sydney) are cost/value posts, so about 2 in 7 posts talk about the cost of doing AML and the value of an all-in-one managed service. They use the SAME designs as every other day: the format is whatever the standard rotation says is next (purple / photo / light / split). Only the topic changes – no new layouts, colours, icons or fonts.
+**Monday and Thursday** (Sydney) are cost/value posts, so about 2 in 7 posts talk about the cost of doing AML and the value of an all-in-one managed service. They use the existing designs only:
+- **Monday:** whatever the standard rotation says is next (purple / photo / light / split).
+- **Thursday:** a grid-concept format, cycling through `value_cycle` in state/rotation.json: **myth → carousel → split → myth …** (e.g. myth "AML is just\nan ID check." / fact "It's checks, *monitoring*,\ntraining and alerts."; carousel "*5 things*\nyour AML service\nshould cover." with one slide per inclusion; split with a value headline over a sector photo).
 **Never mention pricing:** no dollar amounts, prices, plan names, fees, discounts or "from $…", on the image or in the caption.
 **Angles to rotate (written to the day's sector):**
 - the hidden cost of piecing AML together from separate tools and providers
