@@ -1,15 +1,73 @@
 {
-  "last_style": "purple",
-  "last_photo_subject": "people",
-  "recent_photos": [],
   "history": [
-    {"date": "seed", "style": "light", "headline": "Good AML decisions. Clear evidence."},
-    {"date": "seed", "style": "photo", "subject": "landscape", "headline": "Who really calls the shots?"},
-    {"date": "seed", "style": "purple", "headline": "Someone else paid the deposit."},
-    {"date": "seed", "style": "photo", "subject": "people", "headline": "Explain the reason for concern."},
-    {"date": "seed", "style": "light", "headline": "AML has to work in practice."},
-    {"date": "seed", "style": "photo", "subject": "people", "headline": "What does your AML fee actually cover?"},
-    {"date": "seed", "style": "purple", "headline": "Your next AML demo. Make it practical."}
+    {
+      "date": "seed",
+      "style": "light",
+      "headline": "Good AML decisions. Clear evidence."
+    },
+    {
+      "date": "seed",
+      "style": "photo",
+      "subject": "landscape",
+      "headline": "Who really calls the shots?"
+    },
+    {
+      "date": "seed",
+      "style": "purple",
+      "headline": "Someone else paid the deposit."
+    },
+    {
+      "date": "seed",
+      "style": "photo",
+      "subject": "people",
+      "headline": "Explain the reason for concern."
+    },
+    {
+      "date": "seed",
+      "style": "light",
+      "headline": "AML has to work in practice."
+    },
+    {
+      "date": "seed",
+      "style": "photo",
+      "subject": "people",
+      "headline": "What does your AML fee actually cover?"
+    },
+    {
+      "date": "seed",
+      "style": "purple",
+      "headline": "Your next AML demo. Make it practical."
+    }
   ],
-  "note": "History is oldest to newest, seeded from the Instagram grid on 4 Dec 2026. Next post: photo (landscape), then light, then photo (people), then purple."
+  "photo_history": [
+    {
+      "date": "seed",
+      "category": "nature",
+      "scene": "desert dunes",
+      "shot": "wide",
+      "mood": "warm golden"
+    },
+    {
+      "date": "seed",
+      "category": "nature",
+      "scene": "misty mountain peaks above clouds",
+      "shot": "wide",
+      "mood": "bright and airy"
+    },
+    {
+      "date": "seed",
+      "category": "people",
+      "scene": "woman reviewing papers at desk",
+      "shot": "medium",
+      "mood": "dark and moody"
+    },
+    {
+      "date": "seed",
+      "category": "people",
+      "scene": "two professionals meeting at a table with laptop",
+      "shot": "medium",
+      "mood": "warm golden"
+    }
+  ],
+  "note": "history and photo_history are oldest to newest, seeded from the Instagram grid on 4 Dec 2026. Next post: photo; categories not used recently are place and detail."
 }

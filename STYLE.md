@@ -6,12 +6,12 @@ Every feed post is 1080x1350 and rendered with `tools/post_engine.py` so it matc
 The grid repeats a four-post cycle:
 
 1. **purple** – deep violet gradient, glowing bottom-right, faint network globe, white type
-2. **photo** – full-bleed photograph (subject alternates: **people** at work / **landscape** metaphor)
+2. **photo** – full-bleed photograph related to the topic (category rotates: people / place / detail / nature)
 3. **light** – warm off-white (#F6EFEB), faint lilac network globe, deep purple type
 4. **photo** – the other photo subject
 
-So: purple → photo → light → photo → purple … and photo subjects alternate people → landscape → people.
-`state/rotation.json` records the last style, last photo subject and recently used photos. Read it to pick the next post and update it after publishing.
+So: purple → photo → light → photo → purple …
+`state/rotation.json` records the style history and `photo_history`. Read it to pick the next post and update it after publishing.
 
 ## Layout (same on every style)
 - Logo top-left (white on purple/dark photos, purple on light/light photos)
@@ -23,11 +23,31 @@ So: purple → photo → light → photo → purple … and photo subjects alter
 - `amlsmartguard.com.au` on purple and light posts (optional on photos)
 - "Powered by LexisNexis" pill bottom-left
 
-## Photos
-- Editorial, natural light, calm and premium. People: Australian professionals at work (agents, accountants, lawyers, clients at a table), never shown as suspects or criminals. Landscapes: mist, mountains, desert, coast, sky – used as a metaphor for the headline.
-- The subject sits on the right; the left 55% must be calm (wall, sky, mist, sand) so text reads. `tone` is `dark` for dark photos (white text) and `light` for light photos (purple text).
-- The renderer prints a text-area check. If it says TOO BUSY, change `focus_x`, `tone` or the photo.
-- No readable screens, documents, logos, brand names, flags, currency notes or public figures.
+## Photos: related to the post, never samey
+**Relevance first.** The photo must connect to that day's topic, either literally or as a clear metaphor a viewer gets in a second:
+- enrolment / first steps -> a path, a doorway, a starting line, keys being handed over
+- beneficial ownership / control -> a boardroom table, a chess game, a puppet-free "who's in charge" metaphor like a lighthouse or helm
+- source of funds -> a bank branch exterior, cash register-free retail counter, a deposit being signed at a table
+- record keeping / evidence -> filing cabinets, a notebook and pen, an archive shelf
+- property transactions -> Australian homes, a "sold" street scene without readable signs, keys on a table, an apartment interior
+Write one line in your notes: "Photo relates because ...". If you can't finish the sentence, pick another photo.
+
+**Variety.** Rotate across four photo categories and don't repeat a category until the others have had a turn (check `photo_history` in state/rotation.json):
+1. **people** – professionals or clients at work: meetings, a conversation at a desk, a handshake, someone on a call
+2. **place** – architecture and settings: Australian streetscapes, homes, office lobbies, city buildings, interiors
+3. **detail** – close-up objects: keys, pens and documents (unreadable), a calculator, hands signing, a coffee beside a file
+4. **nature** – landscape metaphors: mist, mountains, desert, coast, forest, sky
+Also vary within the series. Against the last 6 photo posts, don't repeat:
+- the same scene (e.g. two misty mountains, two women reading papers)
+- the same shot type (wide / medium / close-up / overhead / from below)
+- the same mood (dark and moody / bright and airy / warm golden / cool blue)
+Record each photo in `photo_history` with category, scene, shot, mood and Pexels id.
+
+**Quality rules.**
+- Editorial, natural light, calm and premium. People are never shown as suspects or criminals.
+- The subject sits on the right; the left 55% must be calm (wall, sky, mist, sand, blurred background) so text reads. `tone` is `dark` for dark photos (white text) and `light` for light photos (purple text). Landscapes may be mirrored with `"flip": true` to put the calm side on the left; never flip people or anything with text.
+- The renderer prints a text-area check. If it says TOO BUSY, change `focus_x`, `tone`, `flip` or the photo.
+- No readable screens, documents, signs, logos, brand names, flags, currency notes or public figures.
 - Source: free Pexels photos (pexels.com). Download with `https://images.pexels.com/photos/<id>/pexels-photo-<id>.jpeg?auto=compress&cs=tinysrgb&h=1800`.
 
 ## Spec example
