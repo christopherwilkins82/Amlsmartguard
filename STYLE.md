@@ -26,8 +26,8 @@ So: purple → photo → light → photo → purple …
 ## Photos: related to the post, never samey
 **Relevance first.** The photo must connect to that day's topic, either literally or as a clear metaphor a viewer gets in a second:
 - enrolment / first steps -> a path, a doorway, a starting line, keys being handed over
-- beneficial ownership / control -> a boardroom table, a chess game, a puppet-free "who's in charge" metaphor like a lighthouse or helm
-- source of funds -> a bank branch exterior, cash register-free retail counter, a deposit being signed at a table
+- beneficial ownership / control -> a boardroom table, a chess board, a ship's helm
+- source of funds -> a deposit being signed at a table, a bank branch exterior
 - record keeping / evidence -> filing cabinets, a notebook and pen, an archive shelf
 - property transactions -> Australian homes, a "sold" street scene without readable signs, keys on a table, an apartment interior
 Write one line in your notes: "Photo relates because ...". If you can't finish the sentence, pick another photo.
