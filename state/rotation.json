@@ -3,50 +3,59 @@
     {
       "date": "seed",
       "style": "light",
-      "headline": "Good AML decisions. Clear evidence."
+      "headline": "Good AML decisions. Clear evidence.",
+      "audience": "mixed"
     },
     {
       "date": "seed",
       "style": "photo",
       "subject": "landscape",
-      "headline": "Who really calls the shots?"
+      "headline": "Who really calls the shots?",
+      "audience": "accounting"
     },
     {
       "date": "seed",
       "style": "purple",
-      "headline": "Someone else paid the deposit."
+      "headline": "Someone else paid the deposit.",
+      "audience": "real estate"
     },
     {
       "date": "seed",
       "style": "photo",
       "subject": "people",
-      "headline": "Explain the reason for concern."
+      "headline": "Explain the reason for concern.",
+      "audience": "accounting"
     },
     {
       "date": "seed",
       "style": "light",
-      "headline": "AML has to work in practice."
+      "headline": "AML has to work in practice.",
+      "audience": "mixed"
     },
     {
       "date": "seed",
       "style": "photo",
       "subject": "people",
-      "headline": "What does your AML fee actually cover?"
+      "headline": "What does your AML fee actually cover?",
+      "audience": "real estate"
     },
     {
       "date": "seed",
       "style": "purple",
-      "headline": "Your next AML demo. Make it practical."
+      "headline": "Your next AML demo. Make it practical.",
+      "audience": "real estate"
     },
     {
       "date": "2026-12-04",
       "style": "photo",
-      "headline": "Enrolment is the first step."
+      "headline": "Enrolment is the first step.",
+      "audience": "mixed"
     },
     {
       "date": "2026-12-04",
       "style": "light",
-      "headline": "Tranche 1. Tranche 2. What changed?"
+      "headline": "Tranche 1. Tranche 2. What changed?",
+      "audience": "mixed"
     }
   ],
   "photo_history": [
@@ -87,5 +96,5 @@
       "pexels_id": "101808"
     }
   ],
-  "note": "history and photo_history are oldest to newest. Next post: photo (avoid detail category; people or place)."
+  "note": "history and photo_history are oldest to newest. Every new post targets ONE audience (accounting, real estate or legal), picked at random but never the same as the previous post. Next post: photo (people or place)."
 }

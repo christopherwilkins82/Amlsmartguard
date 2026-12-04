@@ -13,6 +13,22 @@ The grid repeats a four-post cycle:
 So: purple → photo → light → photo → purple …
 `state/rotation.json` records the style history and `photo_history`. Read it to pick the next post and update it after publishing.
 
+## Audience: one sector per post, randomised
+Every post speaks to ONE sector: **accounting**, **real estate** or **legal**. Never mix sectors in one post.
+Pick it at random, but never the same sector as the previous post in `history`:
+`python3 -c "import random,json; h=json.load(open('state/rotation.json'))['history']; last=h[-1].get('audience'); print(random.choice([a for a in ['accounting','real estate','legal'] if a!=last]))"`
+Then make everything fit that sector:
+- **Kicker** names it: `ACCOUNTING • ...`, `REAL ESTATE • ...`, `LEGAL • ...`
+- **Topic and example** come from that sector's real day-to-day work:
+  - accounting: setting up companies and trusts, managing client money, source of funds and wealth, beneficial owners behind entities, SMRs
+  - real estate: buyer and seller checks, deposits from third parties, buyers using trusts or companies, cash and unusual payment patterns, agency AML programs
+  - legal: conveyancing, trust accounts, company and trust formation, privilege and SMRs, client and matter risk assessment
+- **News** is used only if it matters to that sector; explain what it means for them specifically.
+- **Footer** names it: "Practical AML for accounting firms." / "Practical AML for real estate." / "Practical AML for legal firms."
+- **Hashtags** include the sector (#AccountingAustralia, #RealEstateAustralia, #LawFirmsAustralia).
+- **Photo** (when a photo post) fits the sector and topic: an accountant's desk, an open home, a law office, keys, a contract, etc.
+Record `audience` in each `history` entry.
+
 ## Layout (same on every style)
 - Logo top-left (white on purple/dark photos, purple on light/light photos)
 - Small uppercase kicker with wide tracking, e.g. `REAL ESTATE • CHOOSING AML SUPPORT`, `INDUSTRY UPDATE` + date, `AUSTRAC REPORTING INSIGHT` (optional on photo posts)
