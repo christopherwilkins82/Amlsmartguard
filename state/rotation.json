@@ -112,5 +112,21 @@
       "split"
     ],
     "next": "myth"
+  },
+  "weekend_cycle": {
+    "saturday": {
+      "order": [
+        "what_they_dont_tell_you",
+        "differentiator"
+      ],
+      "next": "what_they_dont_tell_you"
+    },
+    "sunday": {
+      "order": [
+        "faq",
+        "myth"
+      ],
+      "next": "faq"
+    }
   }
 }

@@ -13,6 +13,26 @@ The grid repeats a four-post cycle:
 So: purple → photo → light → photo → purple …
 `state/rotation.json` records the style history and `photo_history`. Read it to pick the next post and update it after publishing.
 
+## Content themes and weekly plan
+| Day (Sydney) | Theme | Format |
+|---|---|---|
+| Monday | **Value** (see "Cost and value posts") | standard rotation |
+| Tuesday | follows the format in `bold_cycle`: bignum → **Differentiator** (a verified figure, e.g. "60 seconds" ID check), myth → **Myth vs fact**, carousel → **FAQ** (3 questions, one per slide) | grid concept |
+| Wednesday | **News & AUSTRAC updates** for the day's sector (fallback: practical compliance scenario) | standard rotation |
+| Thursday | **Value** | grid concept from `value_cycle` |
+| Friday | **Red Flag Friday** | redflag |
+| Saturday | alternates via `weekend_cycle.saturday`: **What they don't tell you** ↔ **Differentiator** | standard rotation |
+| Sunday | alternates via `weekend_cycle.sunday`: **FAQ** ↔ **Myth vs fact** | standard rotation (a myth vs fact on Sunday uses `"style":"myth"`) |
+Important AUSTRAC news (new guidance, enforcement action, deadlines) published in the last 48 hours may replace the theme on Wednesday, Saturday or Sunday.
+
+**Myth vs fact** – a common misunderstanding in the sector and the accurate correction, backed by AUSTRAC or the legislation (e.g. myth "AML is just\nan ID check." / fact "It's checks, *monitoring*,\ntraining and alerts."; myth "Every lawyer is\ncovered by AML/CTF." / fact "Only *designated*\n*services* are.").
+
+**What they don't tell you** – kicker "<SECTOR> • What they don't tell you". A true, general point about AML services that buyers often miss, answered by how AML Smart Guard works. Examples: "Software doesn't\ninvestigate *alerts*." / "People do. Ours is a Line 1\nand Line 2 compliance team."; "An ID check isn't\nyour whole *program*."; "Your program still\nneeds *running*." The point must be true of AML services in general – never claim or imply that a particular provider, or "other providers", hides things, does something badly or lacks a feature. Never name or picture a competitor.
+
+**Differentiators** – what makes AML Smart Guard different, using ONLY facts from amlsmartguard.com.au (re-check on the day) and the company facts: one platform + one service ("One Platform. One Service. One Solution."); our own Line 1 and Line 2 compliance team investigates alerts; AML Compliance Team handles KYB and beneficial owners; due diligence through to alert triage and investigations; powered by LexisNexis Risk Solutions; workflows designed for Tranche 2 sectors and mapped to AUSTRAC guidance; client ID verification through IDVerse in about 60 seconds; managed onboarding; 24/7 support. No comparisons ("better than", "only provider", "fastest") unless the website itself says so.
+
+**FAQ** – kicker "FAQ • <SECTOR>", headline is the question (ends with ?), sub-line is the short answer. Questions people actually ask: Do I need to enrol? Who investigates alerts? How long does a client ID check take? What does ongoing monitoring mean? Do I need an AML/CTF program before I start? What records do I keep? Answers must come from AUSTRAC/legislation (for obligations) or the website (for how AML Smart Guard works); if unsure, pick another question. Carousel FAQs: cover "*3 questions*\nwe hear from\n<sector>.", one Q&A per slide (title = question, body = answer).
+
 ## Cost and value posts (about 30% of posts) – content only
 **Monday and Thursday** (Sydney) are cost/value posts, so about 2 in 7 posts talk about the cost of doing AML and the value of an all-in-one managed service. They use the existing designs only:
 - **Monday:** whatever the standard rotation says is next (purple / photo / light / split).
