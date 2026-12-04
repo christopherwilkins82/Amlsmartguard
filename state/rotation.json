@@ -107,11 +107,11 @@
   },
   "value_cycle": {
     "order": [
-      "myth",
       "carousel",
-      "split"
+      "split",
+      "myth"
     ],
-    "next": "myth"
+    "next": "carousel"
   },
   "weekend_cycle": {
     "saturday": {

@@ -25,6 +25,8 @@ So: purple → photo → light → photo → purple …
 | Sunday | alternates via `weekend_cycle.sunday`: **FAQ** ↔ **Myth vs fact** | standard rotation (a myth vs fact on Sunday uses `"style":"myth"`) |
 Important AUSTRAC news (new guidance, enforcement action, deadlines) published in the last 48 hours may replace the theme on Wednesday, Saturday or Sunday.
 
+**Variety rule:** never use the same format (style) as any of the previous 3 posts, and never put the same format directly above or below itself in the grid (3 posts apart). If a cycle would break this, skip to the next format in that cycle (or, for standard days, use the other standard style) and leave the skipped one as next.
+
 **Myth vs fact** – a common misunderstanding in the sector and the accurate correction, backed by AUSTRAC or the legislation (e.g. myth "AML is just\nan ID check." / fact "It's checks, *monitoring*,\ntraining and alerts."; myth "Every lawyer is\ncovered by AML/CTF." / fact "Only *designated*\n*services* are.").
 
 **What they don't tell you** – kicker "<SECTOR> • What they don't tell you". A true, general point about AML services that buyers often miss, answered by how AML Smart Guard works. Examples: "Software doesn't\ninvestigate *alerts*." / "People do. Ours is a Line 1\nand Line 2 compliance team."; "An ID check isn't\nyour whole *program*."; "Your program still\nneeds *running*." The point must be true of AML services in general – never claim or imply that a particular provider, or "other providers", hides things, does something badly or lacks a feature. Never name or picture a competitor.
