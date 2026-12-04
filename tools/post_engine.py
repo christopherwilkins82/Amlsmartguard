@@ -8,6 +8,7 @@ Spec fields:
   photo     path to a photo (photo style only)
   tone      "dark" | "light"  (photo style: dark photo -> white text, light photo -> purple text)
   focus_x   0..1 horizontal crop focus for the photo (default 0.65 keeps the subject right)
+  flip      true to mirror the photo so its calm side sits behind the text (landscapes only, never people)
   label     small uppercase kicker, e.g. "INDUSTRY UPDATE" (optional)
   label2    second kicker line, e.g. a date "4 DECEMBER 2026" (optional)
   headline  2-3 short lines; use \n to force breaks
@@ -125,8 +126,10 @@ def network(img, dark=True, seed=7):
     return img
 
 
-def photo_bg(path, tone, focus_x):
+def photo_bg(path, tone, focus_x, flip=False):
     p = Image.open(path).convert("RGB")
+    if flip:
+        p = p.transpose(Image.FLIP_LEFT_RIGHT)
     s = max(W / p.width, H / p.height)
     p = p.resize((math.ceil(p.width * s), math.ceil(p.height * s)), Image.LANCZOS)
     x0 = int((p.width - W) * focus_x)
@@ -195,7 +198,7 @@ def render(spec, out):
     elif style == "light":
         img = network(Image.new("RGB", (W, H), LIGHT_BG), dark=False, seed=spec.get("seed", 7)); dark = False
     else:
-        img = photo_bg(spec["photo"], tone, spec.get("focus_x", 0.65)); dark = tone == "dark"
+        img = photo_bg(spec["photo"], tone, spec.get("focus_x", 0.65), spec.get("flip", False)); dark = tone == "dark"
     d = ImageDraw.Draw(img, "RGBA")
     head_c = (255, 255, 255) if dark else INK
     body_c = (255, 255, 255, 225) if dark else BODY_LIGHT + (255,)
@@ -238,7 +241,7 @@ def render(spec, out):
     badge(img, dark)
     if style == "photo":
         import numpy as np
-        g = photo_bg(spec["photo"], tone, spec.get("focus_x", 0.65)).convert("L").crop((M, 190, M + 700, y)).resize((140, max(1, (y - 190) // 5)))
+        g = photo_bg(spec["photo"], tone, spec.get("focus_x", 0.65), spec.get("flip", False)).convert("L").crop((M, 190, M + 700, y)).resize((140, max(1, (y - 190) // 5)))
         arr = np.asarray(g, dtype=float)
         sd, mean = arr.std(), arr.mean()
         ok = sd < 38 and ((tone == "dark" and mean < 110) or (tone == "light" and mean > 165))
