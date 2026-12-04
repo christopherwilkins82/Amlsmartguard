@@ -117,6 +117,7 @@ Record each photo in `photo_history` with category, scene, shot, mood and Pexels
 **Quality rules.**
 - Editorial, natural light, calm and premium. People are never shown as suspects or criminals.
 - The subject sits on the right; the left 55% must be calm (wall, sky, mist, sand, blurred background) so text reads. `tone` is `dark` for dark photos (white text) and `light` for light photos (purple text). Landscapes may be mirrored with `"flip": true` to put the calm side on the left; never flip people or anything with text.
+- Photo posts must clearly read as PHOTOS in the grid (so the beige/photo/purple pattern is visible): avoid very dark or night shots that turn into a dark purple tile; prefer daylight, mid-to-bright images.
 - The renderer prints a text-area check. If it says TOO BUSY, change `focus_x`, `tone`, `flip` or the photo.
 - No readable screens, documents, signs, logos, brand names, flags, currency notes or public figures.
 - Source: free Pexels photos (pexels.com). Download with `https://images.pexels.com/photos/<id>/pexels-photo-<id>.jpeg?auto=compress&cs=tinysrgb&h=1800`.
