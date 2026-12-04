@@ -112,7 +112,7 @@ def network(img, dark=True, seed=7):
     mp = mask.load()
     for yy in range(0, H, 2):
         for xx in range(0, W, 2):
-            v = max(0.0, min(1.0, (xx / W - 0.42) * 3.2)) * max(0.0, min(1.0, (yy / H - 0.30) * 3.0))
+            v = max(0.0, min(1.0, (xx / W - 0.56) * 3.2)) * max(0.0, min(1.0, (yy / H - 0.30) * 3.0))
             v = int(255 * v)
             mp[xx, yy] = v
             if xx + 1 < W: mp[xx + 1, yy] = v
