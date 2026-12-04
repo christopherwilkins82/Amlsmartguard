@@ -104,15 +104,5 @@
       "carousel"
     ],
     "next": "bignum"
-  },
-  "price_cycle": {
-    "order": [
-      "price",
-      "included",
-      "price",
-      "bignum"
-    ],
-    "next": "price"
-  },
-  "price_comparison_basis": ""
+  }
 }
