@@ -46,7 +46,7 @@ Together this keeps cost/value content at roughly 30% of posts.
 **FAQ** – kicker "FAQ • <SECTOR>", headline is the question (ends with ?), sub-line is the short answer. Questions people actually ask: Do I need to enrol? Who investigates alerts? How long does a client ID check take? What does ongoing monitoring mean? Do I need an AML/CTF program before I start? What records do I keep? Answers must come from AUSTRAC/legislation (for obligations) or the website (for how AML Smart Guard works); if unsure, pick another question. Carousel FAQs: cover "*3 questions*\nwe hear from\n<sector>.", one Q&A per slide (title = question, body = answer).
 
 ## Cost and value posts (about 30% of posts) – content only
-**Monday and Thursday** (Sydney) are cost/value posts, so about 2 in 7 posts talk about the cost of doing AML and the value of an all-in-one managed service. They use the existing designs only, in whatever colour slot comes next (see "Colour sequence"). Good value carousels: "*5 things*\nyour AML service\nshould cover." with one slide per inclusion.
+Value posts come from the slot cycles above (about 30% of posts) and talk about the cost of doing AML and the value of an all-in-one managed service, using the existing designs only. Good value carousels: "*5 things*\nyour AML service\nshould cover." with one slide per inclusion.
 **Never mention pricing:** no dollar amounts, prices, plan names, fees, discounts or "from $…", on the image or in the caption.
 **Angles to rotate (written to the day's sector):**
 - the hidden cost of piecing AML together from separate tools and providers
