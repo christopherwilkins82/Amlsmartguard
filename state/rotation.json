@@ -37,6 +37,11 @@
       "date": "seed",
       "style": "purple",
       "headline": "Your next AML demo. Make it practical."
+    },
+    {
+      "date": "2026-12-04",
+      "style": "photo",
+      "headline": "Enrolment is the first step."
     }
   ],
   "photo_history": [
@@ -67,7 +72,15 @@
       "scene": "two professionals meeting at a table with laptop",
       "shot": "medium",
       "mood": "warm golden"
+    },
+    {
+      "date": "2026-12-04",
+      "category": "detail",
+      "scene": "house key hanging in a door lock, blurred garden behind",
+      "shot": "close-up",
+      "mood": "fresh green, bright",
+      "pexels_id": "101808"
     }
   ],
-  "note": "history and photo_history are oldest to newest, seeded from the Instagram grid on 4 Dec 2026. Next post: photo; categories not used recently are place and detail."
+  "note": "history and photo_history are oldest to newest. Next post: light."
 }
