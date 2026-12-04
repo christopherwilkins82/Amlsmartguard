@@ -96,5 +96,13 @@
       "pexels_id": "101808"
     }
   ],
-  "note": "history and photo_history are oldest to newest. Every new post targets ONE audience (accounting, real estate or legal), picked at random but never the same as the previous post. Next post: photo (people or place)."
+  "note": "history and photo_history are oldest to newest. Standard rotation uses only purple/photo/light/split entries. Next standard post: photo (use split layout, since the last photo post was full-bleed).",
+  "bold_cycle": {
+    "order": [
+      "bignum",
+      "myth",
+      "carousel"
+    ],
+    "next": "bignum"
+  }
 }

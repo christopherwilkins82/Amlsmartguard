@@ -13,6 +13,17 @@ The grid repeats a four-post cycle:
 So: purple → photo → light → photo → purple …
 `state/rotation.json` records the style history and `photo_history`. Read it to pick the next post and update it after publishing.
 
+## Weekly schedule (bold formats)
+The standard rotation (purple → photo → light → photo) runs most days. Two days are special (Sydney time):
+- **Friday = Red Flag Friday** (`"style":"redflag"`): one real-world warning sign for today's sector as the headline (e.g. "Cash for\nthe *deposit*?"), a 2-line "what to do" sub ("Pause. Ask why.\nRecord the answer."), footer naming the sector. Highlighted word renders orange. Never imply a red flag proves wrongdoing.
+- **Tuesday = bold post**, cycling through `bold_cycle` in state/rotation.json: **bignum → myth → carousel → bignum …**
+  - `bignum`: one striking, VERIFIED figure (a date, a day count, a number from an AUSTRAC source) as `number`, a short `unit`, and a 2-line `sub` explaining it. Never invent or round a figure; the source must be primary.
+  - `myth`: a common misunderstanding in today's sector (`myth`, faded) and the accurate correction (`fact`, bold, 1–2 key words highlighted). The fact must be backed by AUSTRAC or the legislation.
+  - `carousel`: cover headline with a number (`big`), 3 `slides` of {title (highlight one word), body (one sentence)}, plus a CTA slide. Publish all images in order as one Instagram carousel post.
+Special posts don't change the standard rotation: work out the next standard style from the history entries whose style is purple, photo or light.
+
+**Photo posts alternate layout:** every second photo post uses `"style":"split"` (photo on top, purple panel below, `tag` pill naming the sector) instead of the full-bleed overlay. Check the last photo-type post in history (photo or split) and use the other one.
+
 ## Audience: one sector per post, randomised
 Every post speaks to ONE sector: **accounting**, **real estate** or **legal**. Never mix sectors in one post.
 Pick it at random, but never the same sector as the previous post in `history`:

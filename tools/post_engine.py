@@ -4,7 +4,8 @@
 Usage: python3 -I tools/post_engine.py spec.json out.png
 
 Spec fields:
-  style     "purple" | "light" | "photo"
+  style     "purple" | "light" | "photo"   (standard rotation)
+            "bignum" | "myth" | "carousel" | "redflag" | "split"   (bold formats, see STYLE.md)
   photo     path to a photo (photo style only)
   tone      "dark" | "light"  (photo style: dark photo -> white text, light photo -> purple text)
   focus_x   0..1 horizontal crop focus for the photo (default 0.65 keeps the subject right)
@@ -243,7 +244,7 @@ def badge(img, dark):
     img.paste(mark, (int(M + 26 + tw + 14), int(y0 + (h - mh) / 2)), mark)
 
 
-def render(spec, out):
+def render_standard(spec, out):
     style = spec.get("style", "purple")
     tone = spec.get("tone", "dark")
     if style == "purple":
@@ -304,6 +305,189 @@ def render(spec, out):
         print(f"text-area check: brightness {mean:.0f}, busyness {sd:.0f} -> {'OK' if ok else 'TOO BUSY/LOW CONTRAST: pick a calmer photo, change focus_x or tone'}")
     img.save(out, optimize=True)
     print("saved", out, img.size)
+
+
+# ---------------------------------------------------------------- bold formats
+VIVID = (150, 70, 255)      # AMLSG Purple #9646FF
+DEEPP = (65, 12, 140)
+NEAR_BLACK = (20, 14, 30)
+ORANGE = (255, 138, 61)
+LILAC = (204, 165, 255)
+
+
+def _setup(img, dark):
+    global HILITE
+    HILITE = LILAC if dark else ACCENT
+    logo(img, white=dark)
+    return ImageDraw.Draw(img, "RGBA")
+
+
+def _kicker(d, text, fill, y=205):
+    tracked(d, (M, y), text.upper(), font(26, 550), fill, 0.12)
+
+
+def _pill(d, x, y, text, fg, bg, size=24, icon=None):
+    f = font(size, 600)
+    tw = sum(d.textlength(ch, font=f) + 0.1 * size for ch in text)
+    pad, iw = 26, (30 if icon else 0)
+    w, h = tw + pad * 2 + iw, size + 30
+    d.rounded_rectangle([x, y, x + w, y + h], radius=h // 2, fill=bg)
+    if icon == "flag":
+        fx, fy = x + pad - 2, y + 12
+        d.line([(fx, fy), (fx, fy + h - 24)], fill=fg, width=3)
+        d.polygon([(fx + 2, fy), (fx + 22, fy + 7), (fx + 2, fy + 14)], fill=fg)
+    tracked(d, (x + pad + iw, y + 14), text, f, fg, 0.1)
+    return w
+
+
+def _lines(d, text, f, fill, x, y, step, track=-0.022, maxw=880):
+    for ln in wrap(d, text, f, maxw):
+        tracked(d, (x, y), ln, f, fill, track); y += step
+    return y
+
+
+def _check(y, limit=H - 190):
+    if y > limit:
+        print("WARNING: text runs into the footer area; shorten the copy", file=sys.stderr)
+
+
+def render_bignum(spec, out):
+    """Giant figure on vivid signature purple. spec: label, number, unit, sub"""
+    img = grain(network(Image.new("RGB", (W, H), VIVID), dark=True, seed=spec.get("seed", 3)), 2.5)
+    d = _setup(img, True)
+    _kicker(d, spec.get("label", ""), (255, 255, 255, 230))
+    num = spec["number"]
+    size = 560
+    while size > 200:
+        f = font(size, 520)
+        if sum(d.textlength(c, font=f) - 0.04 * size for c in num) <= W - 2 * M:
+            break
+        size -= 20
+    tracked(d, (M - 12, 200 + (560 - size) * 0.5), num, f, (255, 255, 255), -0.04)
+    y = 800
+    if spec.get("unit"):
+        d.text((M, y), spec["unit"], font=font(96, 430), fill=(255, 255, 255)); y += 140
+    y = _lines(d, spec.get("sub", ""), font(40, 400), (255, 255, 255, 235), M, y, 52, -0.008)
+    _check(y)
+    badge(img, True)
+    img.save(out, optimize=True); print("saved", out)
+
+
+def render_redflag(spec, out):
+    """Red Flag Friday series on near-black. spec: headline, sub, footer"""
+    img = Image.new("RGB", (W, H), NEAR_BLACK)
+    glow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    ImageDraw.Draw(glow).ellipse([W * 0.35, H * 0.45, W * 1.4, H * 1.35], fill=DEEPP + (255,))
+    glow = glow.filter(ImageFilter.GaussianBlur(160))
+    img = img.convert("RGBA"); img.alpha_composite(glow)
+    img = grain(network(img.convert("RGB"), dark=True, seed=spec.get("seed", 13)), 3)
+    d = _setup(img, True)
+    global HILITE
+    HILITE = ORANGE
+    _pill(d, M, 200, "RED FLAG FRIDAY", NEAR_BLACK, ORANGE + (255,), 24, icon="flag")
+    y = _lines(d, spec["headline"], font(124, 470), (255, 255, 255), M - 5, 330, 134, -0.03)
+    y = _lines(d, spec.get("sub", ""), font(48, 400), (255, 255, 255, 230), M, y + 40, 62, -0.01)
+    if spec.get("footer"):
+        d.text((M, y + 40), spec["footer"], font=font(29, 400), fill=(255, 255, 255, 180)); y += 80
+    _check(y)
+    badge(img, True)
+    img.save(out, optimize=True); print("saved", out)
+
+
+def render_myth(spec, out):
+    """Myth vs Fact on light. spec: myth, fact, footer"""
+    img = grain(network(light_bg(), dark=False, seed=spec.get("seed", 21)), 2.5)
+    d = _setup(img, False)
+    _pill(d, M, 200, "MYTH VS FACT", (255, 255, 255), VIVID + (255,), 24)
+    d.text((W - 300, 180), "\u201c", font=font(420, 500), fill=VIVID + (45,))
+    y = 360
+    tracked(d, (M, y), "MYTH", font(30, 650), (160, 140, 190), 0.16); y += 50
+    y = _lines(d, spec["myth"], font(70, 430), (150, 135, 175), M - 3, y, 80, -0.02)
+    y += 50
+    tracked(d, (M, y), "FACT", font(30, 650), ACCENT, 0.16); y += 50
+    y = _lines(d, spec["fact"], font(96, 470), INK, M - 4, y, 104)
+    if spec.get("footer"):
+        y += 40
+        d.line([(M, y), (M + 545, y)], fill=(60, 40, 110, 50), width=2); y += 44
+        d.text((M, y), spec["footer"], font=font(29, 400), fill=BODY_LIGHT); y += 40
+    _check(y)
+    badge(img, False)
+    img.save(out, optimize=True); print("saved", out)
+
+
+def render_split(spec, out):
+    """Photo on top, deep purple panel below. spec: photo, focus_x, flip, tag, headline, sub"""
+    ph = photo_bg(spec["photo"], "dark", spec.get("focus_x", 0.5), spec.get("flip", False))
+    img = Image.new("RGB", (W, H), NEAR_BLACK)
+    img.paste(ph.crop((0, 0, W, 760)), (0, 0))
+    panel = Image.new("RGB", (W, H - 700))
+    pd = ImageDraw.Draw(panel)
+    for yy in range(panel.height):
+        t = yy / panel.height
+        pd.line([(0, yy), (W, yy)], fill=tuple(int(DEEPP[i] * (1 - t) + NEAR_BLACK[i] * t) for i in range(3)))
+    img.paste(panel, (0, 700))
+    img = grain(img, 3)
+    d = _setup(img, True)
+    _pill(d, M, 640, spec.get("tag", "").upper(), (255, 255, 255), VIVID + (255,), 22)
+    y = _lines(d, spec["headline"], font(84, 440), (255, 255, 255), M - 4, 770, 94)
+    y = _lines(d, spec.get("sub", ""), font(38, 400), (255, 255, 255, 220), M, y + 30, 50, -0.008)
+    _check(y)
+    badge(img, True)
+    img.save(out, optimize=True); print("saved", out)
+
+
+def render_carousel(spec, out):
+    """Carousel: cover + one slide per item + CTA slide. Writes out, out_2.png, ...
+    spec: label, headline, big, slides:[{title, body}], cta_headline, cta_sub, footer"""
+    base, ext = os.path.splitext(out)
+    n = len(spec["slides"]) + 2
+    files = []
+
+    def dots(d, i, dark):
+        for k in range(n):
+            cx = W - 80 - (n - 1 - k) * 34
+            on = (LILAC if dark else ACCENT) if k == i else ((255, 255, 255, 90) if dark else (205, 192, 220))
+            d.ellipse([cx - 7, H - 118 - 7, cx + 7, H - 118 + 7], fill=on)
+
+    # cover
+    img = grain(network(light_bg(), dark=False, seed=spec.get("seed", 33)), 2.5)
+    d = _setup(img, False)
+    _kicker(d, spec.get("label", ""), (88, 70, 120, 255))
+    if spec.get("big"):
+        d.text((W - 330, 360), spec["big"], font=font(620, 600), fill=VIVID + (40,))
+    y = _lines(d, spec["headline"], font(100, 470), INK, M - 4, 300, 108, maxw=760)
+    _pill(d, M, y + 40, "SWIPE  \u2192", (255, 255, 255), INK + (255,), 26)
+    dots(d, 0, False); badge(img, False)
+    img.save(out, optimize=True); files.append(out)
+    # item slides
+    for i, it in enumerate(spec["slides"], start=1):
+        img = grain(light_bg(), 2.5)
+        d = _setup(img, False)
+        _kicker(d, spec.get("label", ""), (88, 70, 120, 255))
+        d.text((M - 8, 250), f"{i:02d}", font=font(260, 560), fill=VIVID)
+        y = _lines(d, it["title"], font(84, 470), INK, M - 4, 560, 94, maxw=880)
+        y += 30
+        d.rounded_rectangle([M, y, M + 92, y + 6], radius=3, fill=ACCENT); y += 50
+        y = _lines(d, it.get("body", ""), font(44, 400), BODY_LIGHT + (255,), M, y, 58, -0.01, maxw=900)
+        _check(y)
+        dots(d, i, False); badge(img, False)
+        f = f"{base}_{i + 1}{ext}"; img.save(f, optimize=True); files.append(f)
+    # CTA slide
+    img = grain(network(Image.new("RGB", (W, H), VIVID), dark=True, seed=5), 2.5)
+    d = _setup(img, True)
+    y = _lines(d, spec.get("cta_headline", "Want this *handled*\nfor you?"), font(100, 470), (255, 255, 255), M - 4, 330, 110)
+    y = _lines(d, spec.get("cta_sub", "Message us for a walkthrough."), font(46, 400), (255, 255, 255, 235), M, y + 40, 60, -0.01)
+    d.text((M, H - 232), "amlsmartguard.com.au", font=font(32, 400), fill=(255, 255, 255, 230))
+    dots(d, n - 1, True); badge(img, True)
+    f = f"{base}_{n}{ext}"; img.save(f, optimize=True); files.append(f)
+    print("saved carousel:", " ".join(files))
+
+
+def render(spec, out):
+    st = spec.get("style", "purple")
+    fn = {"bignum": render_bignum, "redflag": render_redflag, "myth": render_myth,
+          "split": render_split, "carousel": render_carousel}.get(st, render_standard)
+    fn(spec, out)
 
 
 if __name__ == "__main__":
