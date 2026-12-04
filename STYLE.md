@@ -84,6 +84,18 @@ Then make everything fit that sector:
 - **Photo** (when a photo post) fits the sector and topic: an accountant's desk, an open home, a law office, keys, a contract, etc.
 Record `audience` in each `history` entry.
 
+## Hashtags and discoverability (to gain followers)
+Use **exactly 5 hashtags** per post, in the caption (not the first comment) – Instagram caps posts at 5 and more than 5 can reduce reach. Build them from these slots:
+1. **Brand (always):** #AMLSmartGuard
+2. **Core AML topic (1):** rotate #AMLCTF, #AUSTRAC, #AMLCompliance, #AntiMoneyLaundering, #Tranche2, #KYC, #CustomerDueDiligence – pick the one closest to the post's subject
+3. **Sector audience (2):**
+   - Real estate: #RealEstateAustralia, #AustralianRealEstate, #RealEstateAgentsAustralia, #PropertyManagementAustralia, #SydneyRealEstate / #MelbourneRealEstate / #BrisbaneRealEstate (rotate one city tag in occasionally)
+   - Accounting: #AccountingAustralia, #AustralianAccountants, #CharteredAccountants, #CPAAustralia, #SmallBusinessAustralia
+   - Legal: #AustralianLawyers, #LawFirmAustralia, #LegalPractice, #Conveyancing, #LawSociety
+4. **Series / theme (1):** #RedFlagFriday (Friday red flags), #MythVsFact, #AMLFAQ, #ComplianceTips, #AUSTRACUpdate – or a second core AML tag if no series fits
+Rules: always niche and relevant (no broad tags like #business or #money, no "follow" bait tags); rotate within each slot so consecutive posts don't use an identical set; record the 5 tags in history (`hashtags`) and don't reuse the exact same set within 14 days.
+**Caption SEO:** Instagram search reads captions, so put the plain-English keyword in the first line (e.g. "AML compliance for real estate agents: …", "For accountants: …", "Law firms –"). Always fill the image alt text with a short description including the sector and topic.
+
 ## Layout (same on every style)
 - Logo top-left (white on purple/dark photos, purple on light/light photos)
 - Small uppercase kicker with wide tracking, e.g. `REAL ESTATE • CHOOSING AML SUPPORT`, `INDUSTRY UPDATE` + date, `AUSTRAC REPORTING INSIGHT` (optional on photo posts)
