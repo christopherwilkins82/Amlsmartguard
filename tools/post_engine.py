@@ -153,9 +153,9 @@ def photo_bg(path, tone, focus_x):
 
 def logo(img, white):
     lg = Image.open(A("logo_white.png" if white else "logo_purple.png")).convert("RGBA")
-    h = 64
+    h = 48
     lg = lg.resize((int(lg.width * h / lg.height), h), Image.LANCZOS)
-    img.paste(lg, (M - 4, 78), lg)
+    img.paste(lg, (M, 86), lg)
 
 
 def badge(img, dark):
