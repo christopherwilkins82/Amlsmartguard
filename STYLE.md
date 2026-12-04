@@ -1,6 +1,6 @@
 # AML Smart Guard Instagram post style
 
-Every feed post is 1080x1350 and rendered with `tools/post_engine.py` so it matches the existing grid.
+Every feed post is 1080x1350 and rendered with `tools/post_engine.py` so it matches the existing grid. The renderer automatically applies the brand look: purple/warm colour grade and purple-tinted fades on photos, warm gradient with lilac glow on light posts, glowing network nodes on purple posts, and fine film grain on everything.
 
 ## Rotation (alternate colour and imagery)
 The grid repeats a four-post cycle:
@@ -32,9 +32,9 @@ Record `audience` in each `history` entry.
 ## Layout (same on every style)
 - Logo top-left (white on purple/dark photos, purple on light/light photos)
 - Small uppercase kicker with wide tracking, e.g. `REAL ESTATE • CHOOSING AML SUPPORT`, `INDUSTRY UPDATE` + date, `AUSTRAC REPORTING INSIGHT` (optional on photo posts)
-- Headline: Instrument Sans, 2–3 short lines, sentence case, ends with a full stop or question mark
+- Headline: Instrument Sans, 2–3 short lines, sentence case, ends with a full stop or question mark. Wrap ONE key word in *asterisks* so it renders in brand purple (lilac on dark) – e.g. `It's the *work*,\nnot the title.`
 - Accent bar: short #8638EC bar with a faint extension
-- Sub-line: one or two short sentences
+- Sub-line: max TWO short lines (about 32 characters each). Detail goes in the caption, not on the image
 - Thin divider + small footer naming the audience: "Practical AML for real estate." / "…for accounting firms." / "…for legal firms."
 - `amlsmartguard.com.au` on purple and light posts (optional on photos)
 - "Powered by LexisNexis" pill bottom-left

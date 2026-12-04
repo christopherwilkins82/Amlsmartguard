@@ -11,7 +11,7 @@ Spec fields:
   flip      true to mirror the photo so its calm side sits behind the text (landscapes only, never people)
   label     small uppercase kicker, e.g. "INDUSTRY UPDATE" (optional)
   label2    second kicker line, e.g. a date "4 DECEMBER 2026" (optional)
-  headline  2-3 short lines; use \n to force breaks
+  headline  2-3 short lines; use \n to force breaks; wrap one key word in *asterisks* to colour it
   sub       supporting line(s), 1-2 short sentences (optional)
   footer    small audience line, e.g. "Practical AML for real estate." (optional)
   website   true to print amlsmartguard.com.au (default true)
@@ -43,10 +43,17 @@ def font(size, wght=400):
     return f
 
 
+HILITE = None  # set per render: colour for *highlighted* words
+
+
 def tracked(d, xy, text, f, fill, track=0.0):
     x, y = xy
+    on = False
     for ch in text:
-        d.text((x, y), ch, font=f, fill=fill)
+        if ch == "*":
+            on = not on
+            continue
+        d.text((x, y), ch, font=f, fill=(HILITE if (on and HILITE) else fill))
         x += d.textlength(ch, font=f) + track * f.size
     return x
 
@@ -57,7 +64,7 @@ def wrap(d, text, f, maxw):
         line = ""
         for w in para.split():
             t = (line + " " + w).strip()
-            if d.textlength(t, font=f) <= maxw or not line:
+            if d.textlength(t.replace("*", ""), font=f) <= maxw or not line:
                 line = t
             else:
                 out.append(line); line = w
@@ -75,6 +82,26 @@ def purple_bg():
             g = max(0.0, 1 - math.hypot(x - W * 1.02, y - H * 1.02) / (W * 1.05)) ** 1.5
             px[x, y] = tuple(int(base[i] + (GLOW[i] - base[i]) * g) for i in range(3))
     return img
+
+
+def light_bg():
+    import numpy as np
+    yy, xx = np.mgrid[0:H, 0:W].astype(float)
+    t = (xx / W * 0.4 + yy / H * 0.6)
+    top = np.array([251, 246, 242], float); bot = np.array([243, 233, 231], float)
+    img = top * (1 - t[..., None]) + bot * t[..., None]
+    g = np.clip(1 - np.hypot(xx - W * 1.0, yy - H * 0.95) / (W * 0.9), 0, 1) ** 2
+    lil = np.array([226, 208, 246], float)
+    img = img * (1 - 0.75 * g[..., None]) + lil * 0.75 * g[..., None]
+    return Image.fromarray(img.clip(0, 255).astype("uint8"), "RGB")
+
+
+def grain(img, amount=5, seed=3):
+    import numpy as np
+    rng = np.random.default_rng(seed)
+    a = np.asarray(img.convert("RGB"), float)
+    n = rng.normal(0, amount, a.shape[:2])[..., None]
+    return Image.fromarray((a + n).clip(0, 255).astype("uint8"), "RGB")
 
 
 def network(img, dark=True, seed=7):
@@ -119,6 +146,21 @@ def network(img, dark=True, seed=7):
             if yy + 1 < H:
                 mp[xx, yy + 1] = v
                 if xx + 1 < W: mp[xx + 1, yy + 1] = v
+    if dark:
+        glow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        gd = ImageDraw.Draw(glow)
+        rnd2 = random.Random(seed)
+        for _ in range(26):
+            a = rnd2.uniform(math.pi * 0.9, math.pi * 1.55)
+            rr = R * rnd2.uniform(0.35, 1.0)
+            x, y = cx + rr * math.cos(a), cy + rr * math.sin(a)
+            rnd2.random()
+            if x < W * 0.5 or y < H * 0.33:
+                continue
+            gd.ellipse([x - 26, y - 26, x + 26, y + 26], fill=(204, 165, 255, 150))
+        glow = glow.filter(ImageFilter.GaussianBlur(16))
+        glow.alpha_composite(lay)
+        lay = glow
     al = lay.getchannel("A")
     from PIL import ImageChops
     lay.putalpha(ImageChops.multiply(al, mask))
@@ -135,19 +177,30 @@ def photo_bg(path, tone, focus_x, flip=False):
     x0 = int((p.width - W) * focus_x)
     y0 = int((p.height - H) * 0.5)
     p = p.crop((x0, y0, x0 + W, y0 + H))
-    shade = (20, 14, 30) if tone == "dark" else LIGHT_BG
+    # brand grade: soften saturation, purple-tinted shadows, warm highlights
+    import numpy as np
+    a = np.asarray(p, float) / 255.0
+    L = (a * [0.299, 0.587, 0.114]).sum(-1, keepdims=True)
+    a = L + (a - L) * 0.74
+    sh = (1 - L) ** 1.6 * 0.38
+    hi = L ** 2 * 0.16
+    a = a * (1 - sh - hi) + np.array([65, 12, 140]) / 255.0 * sh + np.array([255, 240, 228]) / 255.0 * hi
+    p = Image.fromarray((a * 255).clip(0, 255).astype("uint8"), "RGB")
     ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     od = ImageDraw.Draw(ov)
-    peak = 215 if tone == "dark" else 225
+    if tone == "dark":
+        c0, c1, peak = (20, 14, 30), (65, 12, 140), 225
+    else:
+        c0, c1, peak = LIGHT_BG, (240, 230, 245), 225
     for x in range(W):
         t = x / (W * 0.82)
-        a = int(peak * max(0, 1 - t) ** 1.15)
-        od.line([(x, 0), (x, H)], fill=shade + (a,))
+        k = max(0, 1 - t)
+        col = tuple(int(c0[i] * k + c1[i] * (1 - k)) for i in range(3))
+        od.line([(x, 0), (x, H)], fill=col + (int(peak * k ** 1.15),))
     top = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     td = ImageDraw.Draw(top)
     for y in range(420):
-        a = int(120 * (1 - y / 420) ** 2)
-        td.line([(0, y), (W, y)], fill=shade + (a,))
+        td.line([(0, y), (W, y)], fill=c0 + (int(120 * (1 - y / 420) ** 2),))
     ov.alpha_composite(top)
     p = p.convert("RGBA")
     p.alpha_composite(ov)
@@ -196,9 +249,12 @@ def render(spec, out):
     if style == "purple":
         img = network(purple_bg(), dark=True, seed=spec.get("seed", 7)); dark = True
     elif style == "light":
-        img = network(Image.new("RGB", (W, H), LIGHT_BG), dark=False, seed=spec.get("seed", 7)); dark = False
+        img = network(light_bg(), dark=False, seed=spec.get("seed", 7)); dark = False
     else:
         img = photo_bg(spec["photo"], tone, spec.get("focus_x", 0.65), spec.get("flip", False)); dark = tone == "dark"
+    img = grain(img, 4 if style == "photo" else 2.5)
+    global HILITE
+    HILITE = (204, 165, 255) if dark else ACCENT
     d = ImageDraw.Draw(img, "RGBA")
     head_c = (255, 255, 255) if dark else INK
     body_c = (255, 255, 255, 225) if dark else BODY_LIGHT + (255,)
