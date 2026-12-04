@@ -96,7 +96,7 @@
       "pexels_id": "101808"
     }
   ],
-  "note": "history and photo_history are oldest to newest. Standard rotation uses only purple/photo/light/split entries. Next standard post: photo (use split layout, since the last photo post was full-bleed).",
+  "note": "history is oldest to newest. Colour sequence: beige -> photo -> purple -> photo -> beige ... Last post was light (beige), so next is photo (split), then purple.",
   "bold_cycle": {
     "order": [
       "bignum",
@@ -104,14 +104,6 @@
       "carousel"
     ],
     "next": "bignum"
-  },
-  "value_cycle": {
-    "order": [
-      "carousel",
-      "split",
-      "myth"
-    ],
-    "next": "carousel"
   },
   "weekend_cycle": {
     "saturday": {
