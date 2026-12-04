@@ -2,5 +2,14 @@
   "last_style": "purple",
   "last_photo_subject": "people",
   "recent_photos": [],
-  "note": "Seeded from the Instagram grid on 4 Dec 2026: newest post was purple ('Your next AML demo'), newest photo post was people. Next post: photo (landscape)."
+  "history": [
+    {"date": "seed", "style": "light", "headline": "Good AML decisions. Clear evidence."},
+    {"date": "seed", "style": "photo", "subject": "landscape", "headline": "Who really calls the shots?"},
+    {"date": "seed", "style": "purple", "headline": "Someone else paid the deposit."},
+    {"date": "seed", "style": "photo", "subject": "people", "headline": "Explain the reason for concern."},
+    {"date": "seed", "style": "light", "headline": "AML has to work in practice."},
+    {"date": "seed", "style": "photo", "subject": "people", "headline": "What does your AML fee actually cover?"},
+    {"date": "seed", "style": "purple", "headline": "Your next AML demo. Make it practical."}
+  ],
+  "note": "History is oldest to newest, seeded from the Instagram grid on 4 Dec 2026. Next post: photo (landscape), then light, then photo (people), then purple."
 }
