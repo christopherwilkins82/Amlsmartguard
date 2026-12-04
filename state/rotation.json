@@ -42,6 +42,11 @@
       "date": "2026-12-04",
       "style": "photo",
       "headline": "Enrolment is the first step."
+    },
+    {
+      "date": "2026-12-04",
+      "style": "light",
+      "headline": "Tranche 1. Tranche 2. What changed?"
     }
   ],
   "photo_history": [
@@ -82,5 +87,5 @@
       "pexels_id": "101808"
     }
   ],
-  "note": "history and photo_history are oldest to newest. Next post: light."
+  "note": "history and photo_history are oldest to newest. Next post: photo (avoid detail category; people or place)."
 }
