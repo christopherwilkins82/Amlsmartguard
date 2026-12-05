@@ -66,6 +66,38 @@
         "#ComplianceTips"
       ],
       "note": "Beige redo of the 2026-12-05 photo post, which the owner deleted because two photos ended up side by side."
+    },
+    {
+      "date": "2026-12-05",
+      "style": "photo",
+      "colour": "photo",
+      "audience": "real estate",
+      "theme": "news",
+      "headline": "Is that really AUSTRAC calling?",
+      "scheduled": "2026-12-05T18:15:00+11:00",
+      "hashtags": [
+        "#AMLSmartGuard",
+        "#AUSTRAC",
+        "#RealEstateAustralia",
+        "#PropertyManagementAustralia",
+        "#AUSTRACUpdate"
+      ]
+    },
+    {
+      "date": "2026-12-05",
+      "style": "redflag",
+      "colour": "purple",
+      "audience": "accounting",
+      "theme": "red flag",
+      "headline": "A trust with no clear purpose.",
+      "scheduled": "2026-12-05T20:15:00+11:00",
+      "hashtags": [
+        "#AMLSmartGuard",
+        "#AMLCTF",
+        "#AccountingAustralia",
+        "#AustralianAccountants",
+        "#AMLCompliance"
+      ]
     }
   ],
   "photo_history": [
@@ -104,9 +136,17 @@
       "shot": "close-up",
       "mood": "fresh green, bright",
       "pexels_id": "101808"
+    },
+    {
+      "date": "2026-12-05",
+      "category": "place",
+      "scene": "corrugated-iron roofline of a white house under soft sky",
+      "shot": "from below",
+      "mood": "soft cool daylight",
+      "pexels_id": "2513975"
     }
   ],
-  "note": "history is oldest to newest and must match the live Instagram grid. Colour sequence: beige -> photo -> purple -> photo ... Last post was beige (light), so next is photo, then purple.",
+  "note": "history is oldest to newest and must match the live Instagram grid. Colour sequence: beige -> photo -> purple -> photo ... Last post was purple (redflag), so next is photo, then beige.",
   "beige_cycle": {
     "order": [
       "myth",
@@ -121,7 +161,7 @@
       "bignum",
       "purple"
     ],
-    "next": "redflag"
+    "next": "bignum"
   },
   "photo_cycle": {
     "order": [
@@ -132,7 +172,7 @@
       "differentiator",
       "news"
     ],
-    "next": "news"
+    "next": "what_they_dont_tell_you"
   },
   "removed_from_grid": [
     {
