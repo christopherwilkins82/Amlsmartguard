@@ -98,6 +98,21 @@
         "#AustralianAccountants",
         "#AMLCompliance"
       ]
+    },
+    {
+      "date": "2026-12-06",
+      "style": "photo",
+      "colour": "photo",
+      "audience": "real estate",
+      "theme": "what_they_dont_tell_you",
+      "headline": "A trust buyer is more than one ID check.",
+      "hashtags": [
+        "#AMLSmartGuard",
+        "#CustomerDueDiligence",
+        "#RealEstateAgentsAustralia",
+        "#AustralianRealEstate",
+        "#ComplianceTips"
+      ]
     }
   ],
   "photo_history": [
@@ -144,9 +159,17 @@
       "shot": "from below",
       "mood": "soft cool daylight",
       "pexels_id": "2513975"
+    },
+    {
+      "date": "2026-12-06",
+      "category": "people",
+      "scene": "couple walking into a bright entry hall of a home they are viewing",
+      "shot": "wide interior",
+      "mood": "bright white daylight",
+      "pexels_id": "7579208"
     }
   ],
-  "note": "history is oldest to newest and must match the live Instagram grid. Colour sequence: beige -> photo -> purple -> photo ... Last post was purple (redflag), so next is photo, then beige.",
+  "note": "history is oldest to newest and must match the live Instagram grid. Colour sequence: beige -> photo -> purple -> photo ... Last post was photo, most recent beige/purple was purple (redflag), so next is beige.",
   "beige_cycle": {
     "order": [
       "myth",
@@ -172,7 +195,7 @@
       "differentiator",
       "news"
     ],
-    "next": "what_they_dont_tell_you"
+    "next": "value"
   },
   "removed_from_grid": [
     {
