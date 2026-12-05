@@ -16,8 +16,9 @@ So: purple → photo → light → photo → purple …
 ## Colour sequence (always first)
 The grid ALWAYS follows: **beige → photo → purple → photo → beige → photo → purple → photo …**
 Every second post is a photo post; the posts in between alternate beige and purple. Work out the next slot from `history` (oldest to newest) using these colour groups:
-- **beige** = `light`, `myth`, `carousel`
-- **purple** = `purple`, `bignum`, `redflag`
+- **beige** = `light`, `myth`, `carousel`, and `statement`/`quote` with `bg: "light"`
+- **purple** = `purple`, `bignum`, `redflag`, and `statement`/`quote` with `bg: "purple"` or `"vivid"`
+- Always record `colour` (beige / purple / photo) in each `history` entry so the slot is never ambiguous.
 - **photo** = `photo` (full-bleed) and `split` (photo on top, purple panel below) – photo slots ALTERNATE: if the last photo-group post was `photo`, use `split`, and vice versa
 Rule: if the last post was beige or purple, today is **photo**. If the last post was a photo, today is the opposite of the most recent beige/purple post.
 
