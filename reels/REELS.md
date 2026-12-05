@@ -27,6 +27,14 @@ If AUSTRAC published something important in the last 48 hours (new guidance, enf
 **Sector:** ONE per Reel: real estate, accounting or legal, at random but never the same as the previous Reel. Hook, examples, footage, poll wording, end line and hashtags all fit that sector (agents/open homes/buyers; accountants/companies and trusts/client money; lawyers/conveyancing/trust accounts/matters).
 Don't repeat a topic, myth, question or hook from the last 21 days of `history`.
 
+## Working with George (Reels) – shared content board
+Geoff makes the daily feed posts; George makes the Reels (Reels tab, every other day, see reels/REELS.md). We share `state/content_board.json`.
+- **Before planning:** read the board, `reels/state/reels.json` history and `state/rotation.json` history for the last 14 days. Don't repeat a topic, myth, question or hook the other has used in that time, unless you deliberately take a different angle on big AUSTRAC news.
+- **Sector:** run `python3 tools/pick_sector.py feed` (Geoff) or `python3 tools/pick_sector.py reel` (George). It never repeats your own last sector and, where possible, avoids the sector the other posted today or yesterday.
+- **Notes:** read the latest note addressed to you. Use a suggestion only if it fits today's slot and all the rules; otherwise leave it for later.
+- **After publishing:** append one entry {date, by ("Geoff" or "George"), channel ("feed" or "reel"), sector, format, topic, hook, note}. The note is one short line to the other producer: a hand-off idea (e.g. "This myth would make a good POV Reel"), what's coming next, or what to avoid. Keep the last 40 entries.
+- **Git:** both of us push to main, so run `git pull --rebase origin main` just before pushing.
+
 ## 3. Footage
 - Real Pexels clips only. Search with WebSearch `allowed_domains: ["pexels.com"]` (e.g. "pexels video accountant office desk vertical"), take the numeric id from the result URL, download with
   `python3 -I reels/toolkit/fetch_clip.py ID ID ... --out <work>/clips`. Ids printing "no variant reachable" can't be fetched; pick others.

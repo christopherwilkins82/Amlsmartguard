@@ -81,10 +81,17 @@ Value posts come from the slot cycles above (about 30% of posts) and talk about 
 - Big numbers must be verified figures from a primary source or the website.
 - Carousels: cover + 3–5 slides + CTA slide, published as one Instagram carousel.
 
+## Working with George (Reels) – shared content board
+Geoff makes the daily feed posts; George makes the Reels (Reels tab, every other day, see reels/REELS.md). We share `state/content_board.json`.
+- **Before planning:** read the board, `reels/state/reels.json` history and `state/rotation.json` history for the last 14 days. Don't repeat a topic, myth, question or hook the other has used in that time, unless you deliberately take a different angle on big AUSTRAC news.
+- **Sector:** run `python3 tools/pick_sector.py feed` (Geoff) or `python3 tools/pick_sector.py reel` (George). It never repeats your own last sector and, where possible, avoids the sector the other posted today or yesterday.
+- **Notes:** read the latest note addressed to you. Use a suggestion only if it fits today's slot and all the rules; otherwise leave it for later.
+- **After publishing:** append one entry {date, by ("Geoff" or "George"), channel ("feed" or "reel"), sector, format, topic, hook, note}. The note is one short line to the other producer: a hand-off idea (e.g. "This myth would make a good POV Reel"), what's coming next, or what to avoid. Keep the last 40 entries.
+- **Git:** both of us push to main, so run `git pull --rebase origin main` just before pushing.
+
 ## Audience: one sector per post, randomised
 Every post speaks to ONE sector: **accounting**, **real estate** or **legal**. Never mix sectors in one post.
-Pick it at random, but never the same sector as the previous post in `history`:
-`python3 -c "import random,json; h=json.load(open('state/rotation.json'))['history']; last=h[-1].get('audience'); print(random.choice([a for a in ['accounting','real estate','legal'] if a!=last]))"`
+Pick it with `python3 tools/pick_sector.py feed` (random, never the same as the previous post, and where possible not the sector George's Reel used today or yesterday).
 Then make everything fit that sector:
 - **Kicker** names it: `ACCOUNTING • ...`, `REAL ESTATE • ...`, `LEGAL • ...`
 - **Topic and example** come from that sector's real day-to-day work:
