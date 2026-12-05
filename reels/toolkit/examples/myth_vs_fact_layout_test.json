@@ -1,0 +1,19 @@
+{
+ "out": "AMLSG_Reel_example_myth.mp4", "duration": 26.0, "clips_dir": "clips", "tag_until": 22.4,
+ "flashes": [3.0], "shakes": [{"at": 3.0, "dur": 0.4, "amp": 26}],
+ "music": {"bpm": 118, "drop": 3.0, "calm_from": 18.0, "calm_until": 22.4},
+ "shots": [
+  {"start": 0.0, "clip": "clip_8632594.mp4", "src0": 0.5},
+  {"start": 3.0, "clip": "clip_5717284.mp4", "src0": 3.0, "fx": 0.42},
+  {"start": 8.0, "clip": "clip_6563807.mp4", "src0": 3.0, "fx": 0.42},
+  {"start": 18.0, "clip": "clip_7347595.mp4", "src0": 5.0, "blur": 18.0}
+ ],
+ "scenes": [
+  {"kind": "ev", "at": 0.0, "until": 3.0, "y": 450, "label": "MYTH", "label_style": "purple", "big": "AML is just an *ID check.*", "size": 110, "strike_at": 2.3},
+  {"kind": "reality", "at": 3.0, "until": 8.0, "out_at": 7.7, "label": "FACT", "items": [[3.3, "ID checks"], [4.2, "Screening"], [5.1, "Monitoring", "3"]]},
+  {"kind": "big", "at": 8.0, "until": 18.0, "y": 1000, "cx": 490, "max_w": 820, "size": 80, "text": "One test *line.*"},
+  {"kind": "poll", "at": 18.0, "until": 22.4, "kicker": "Your call.", "question": "Which is *true?*", "q_at": 18.3,
+   "items": [["A", "Myth"], ["B", "Fact"]], "items_at": 18.8, "box_at": 19.5, "box_label": "Comment A or B", "word": "B", "type_at": 20.2, "type_until": 20.4, "post_at": 20.7},
+  {"kind": "end", "at": 22.4, "until": 26.0, "text": "Send this to someone who still *thinks it.*", "logo_at": 23.5}
+ ]
+}

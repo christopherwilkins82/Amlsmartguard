@@ -1,0 +1,244 @@
+{
+ "out": "AMLSG_Reel_2026-12-05_Expectation-vs-reality.mp4",
+ "duration": 28.0,
+ "clips_dir": "clips",
+ "tag_until": 24.4,
+ "flashes": [
+  2.5
+ ],
+ "shakes": [
+  {
+   "at": 2.5,
+   "dur": 0.4,
+   "amp": 26
+  }
+ ],
+ "music": {
+  "bpm": 118,
+  "drop": 2.5,
+  "calm_from": 19.6,
+  "calm_until": 24.4
+ },
+ "shots": [
+  {
+   "start": 0.0,
+   "clip": "clip_7646611.mp4",
+   "src0": 1.0,
+   "zoom": [
+    1.0,
+    1.06
+   ]
+  },
+  {
+   "start": 2.5,
+   "clip": "clip_8632594.mp4",
+   "src0": 0.6,
+   "zoom": [
+    1.05,
+    1.0
+   ]
+  },
+  {
+   "start": 3.85,
+   "clip": "clip_5717284.mp4",
+   "src0": 3.0,
+   "fx": 0.42,
+   "zoom": [
+    1.0,
+    1.06
+   ]
+  },
+  {
+   "start": 5.2,
+   "clip": "clip_6558514.mp4",
+   "src0": 0.5,
+   "fx": 0.3,
+   "zoom": [
+    1.0,
+    1.06
+   ]
+  },
+  {
+   "start": 6.55,
+   "clip": "clip_8141182.mp4",
+   "src0": 1.0,
+   "zoom": [
+    1.06,
+    1.0
+   ]
+  },
+  {
+   "start": 7.9,
+   "clip": "clip_7792232.mp4",
+   "src0": 3.0,
+   "fx": 0.5,
+   "zoom": [
+    1.0,
+    1.08
+   ]
+  },
+  {
+   "start": 9.6,
+   "clip": "clip_7817209.mp4",
+   "src0": 2.0,
+   "zoom": [
+    1.0,
+    1.06
+   ]
+  },
+  {
+   "start": 11.6,
+   "clip": "clip_6563807.mp4",
+   "src0": 3.0,
+   "fx": 0.42,
+   "zoom": [
+    1.0,
+    1.06
+   ]
+  },
+  {
+   "start": 14.2,
+   "clip": "clip_7687773.mp4",
+   "src0": 2.0,
+   "zoom": [
+    1.06,
+    1.0
+   ]
+  },
+  {
+   "start": 17.0,
+   "clip": "clip_8814190.mp4",
+   "src0": 2.0,
+   "zoom": [
+    1.0,
+    1.06
+   ]
+  },
+  {
+   "start": 19.6,
+   "clip": "clip_7347595.mp4",
+   "src0": 5.0,
+   "zoom": [
+    1.0,
+    1.05
+   ],
+   "blur": 19.6
+  }
+ ],
+ "scenes": [
+  {
+   "kind": "ev",
+   "at": 0.0,
+   "until": 2.5,
+   "y": 470,
+   "top": "Real estate in 2026",
+   "label": "EXPECTATION",
+   "big": "Sell *houses.*",
+   "strike_at": 1.9
+  },
+  {
+   "kind": "reality",
+   "at": 2.5,
+   "until": 9.75,
+   "out_at": 9.4,
+   "y": 470,
+   "rows_y": 690,
+   "label": "REALITY",
+   "items": [
+    [
+     2.8,
+     "ID checks"
+    ],
+    [
+     4.1,
+     "Business and owner checks"
+    ],
+    [
+     5.45,
+     "Sanctions and PEP screening"
+    ],
+    [
+     6.8,
+     "Ongoing monitoring"
+    ],
+    [
+     8.15,
+     "Investigating alerts"
+    ]
+   ]
+  },
+  {
+   "kind": "big",
+   "at": 9.6,
+   "until": 11.55,
+   "y": 760,
+   "small": "All of that...",
+   "text": "...and still *sell houses?*",
+   "size": 100
+  },
+  {
+   "kind": "big",
+   "at": 11.6,
+   "until": 14.15,
+   "y": 740,
+   "small": "Or...",
+   "text": "hand the AML bit to a team that *runs it.*",
+   "size": 86,
+   "max_w": 980
+  },
+  {
+   "kind": "big",
+   "at": 14.2,
+   "until": 16.95,
+   "y": 1040,
+   "text": "AML Smart Guard runs the full chain as a *managed service.*",
+   "size": 80,
+   "max_w": 820,
+   "cx": 490
+  },
+  {
+   "kind": "big",
+   "at": 17.0,
+   "until": 19.55,
+   "y": 980,
+   "text": "Your team isn't sorting alerts *alone.*",
+   "size": 80,
+   "text2": "Back to *selling houses.*",
+   "size2": 80,
+   "text2_at": 18.05,
+   "max_w": 820,
+   "cx": 490
+  },
+  {
+   "kind": "poll",
+   "at": 19.6,
+   "until": 24.35,
+   "y": 410,
+   "kicker": "Be honest.",
+   "question": "Which one eats your *week?*",
+   "q_at": 19.95,
+   "items": [
+    "ID checks",
+    "Business and owner checks",
+    "Sanctions and PEP screening",
+    "Ongoing monitoring",
+    "Investigating alerts"
+   ],
+   "items_at": 20.5,
+   "box_at": 21.5,
+   "box_label": "Comment a number",
+   "word": "5",
+   "type_at": 22.25,
+   "type_until": 22.55,
+   "post_at": 22.8
+  },
+  {
+   "kind": "end",
+   "at": 24.4,
+   "until": 28.0,
+   "y": 560,
+   "text": "Send this to the agent still doing it *all.*",
+   "logo_at": 25.6
+  }
+ ]
+}

@@ -1,0 +1,651 @@
+#!/usr/bin/env python3
+"""Lively "viral format" Reel renderer for AML Smart Guard (no voiceover).
+
+Built 5 Dec 2026 from research into top-performing Reels: text-claim hook on screen from frame 0, a meme format
+(expectation vs reality), fast cuts every 1.3-2.6 s with punch-in zooms, stacking list with pops, a white flash and
+camera shake on the reveal, word-pop text with purple highlight boxes, an interactive comment prompt, and a share
+prompt at the end. Synthesised music bed (118 bpm) plus sound effects, so it works sound-on without a voiceover.
+
+Usage (run next to the spec; clips in clips/):
+  python3 -I viral_reel.py frames spec.json 0.0 3.0 ...
+  python3 -I viral_reel.py render spec.json
+Text: wrap a word in *asterisks* to put it on a purple highlight box.
+"""
+import sys, os, re, json, math, subprocess, wave, shutil
+from multiprocessing import Pool
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import reel_engine as R
+import design_reel as D
+
+W, H, FPS = R.W, R.H, R.FPS
+SW, SH = D.SW, D.SH
+PURPLE, DEEP, T3, WHITE = R.PURPLE, R.DEEP, R.T3, R.WHITE
+INK = (20, 14, 30)
+cache = D.cache
+cached = D.cached
+
+
+# ------------------------------------------------------------------ helpers
+def word_sprite(word, size, hl, color=WHITE, wt="Bold"):
+    """A word with a soft shadow; highlighted words sit on a purple rounded box."""
+    def mk():
+        f = R.font(wt, size)
+        tw = int(f.getlength(word)) + 2
+        padx, pady = (int(size * 0.22), int(size * 0.12)) if hl else (0, 0)
+        w, h = tw + 2 * padx + 40, int(size * 1.32) + 2 * pady + 40
+        im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+        if hl:
+            d = ImageDraw.Draw(im)
+            d.rounded_rectangle([20, 20 + int(size * 0.10), w - 20, h - 20 - int(size * 0.02)], radius=int(size * 0.22),
+                                fill=PURPLE + (255,))
+        else:
+            m = Image.new("L", (w, h), 0)
+            ImageDraw.Draw(m).text((20, 20 + pady), word, font=f, fill=200)
+            m = m.filter(ImageFilter.GaussianBlur(size * 0.10))
+            sh = Image.new("RGBA", (w, h), (10, 4, 22, 0))
+            sh.putalpha(m)
+            im = Image.alpha_composite(im, sh)
+        m = Image.new("L", (w, h), 0)
+        ImageDraw.Draw(m).text((20 + padx, 20 + pady), word, font=f, fill=255)
+        tx = Image.new("RGBA", (w, h), tuple(color) + (0,))
+        tx.putalpha(m)
+        return Image.alpha_composite(im, tx)
+    return cached(("ws", word, size, hl, tuple(color), wt), mk)
+
+
+def rich_layout(text, size, max_w, gap=1.28):
+    """Split '*word*' markup into words, wrap to max_w; returns [(word, hl, x, line)], line widths, n lines."""
+    def mk():
+        f = R.font("Bold", size)
+        toks = []
+        for tok in text.split():
+            hl = tok.startswith("*") or tok.endswith("*") or tok.strip("*.,?!").startswith("*")
+            toks.append((tok.replace("*", ""), "*" in tok))
+        # a highlight that spans several words: *sell houses* -> both words highlighted
+        out, on = [], False
+        for raw in text.split():
+            st, en = raw.startswith("*"), raw.rstrip(".,?!").endswith("*")
+            hl = on or st
+            out.append((raw.replace("*", ""), hl))
+            if st and not en:
+                on = True
+            if en:
+                on = False
+        sp = f.getlength(" ") * 1.05
+        lines, cur, cw = [], [], 0
+        for w, hl in out:
+            ww = f.getlength(w) + (size * 0.44 if hl else 0)
+            if cur and cw + sp + ww > max_w:
+                lines.append((cur, cw))
+                cur, cw = [], 0
+            cur.append((w, hl, cw + (sp if cur else 0), ww))
+            cw += (sp if len(cur) > 1 else 0) + ww
+        lines.append((cur, cw))
+        return lines
+    return cached(("rl", text, size, max_w), mk)
+
+
+def draw_rich(fr, t, text, size, cx, y, max_w, t0, a=1.0, stagger=0.055, gap=1.28, center=True, x0=None):
+    """Word-pop text: each word scales in with a little overshoot, staggered. Returns block height."""
+    lines = rich_layout(text, size, max_w)
+    lh = size * gap
+    k = 0
+    for li, (ws, lw) in enumerate(lines):
+        left = (cx - lw / 2) if center else x0
+        for w, hl, x, ww in ws:
+            tw = t0 + k * stagger
+            p = R.prog(t, tw, 0.32)
+            if p > 0:
+                s = max(0.01, 0.55 + 0.45 * R.back(p, 2.2)) if p < 1 else 1.0
+                sp = word_sprite(w, size, hl)
+                R.paste_c(fr, sp, left + x + ww / 2, y + li * lh + lh / 2, a=a * min(1, p * 2.5), s=s)
+            k += 1
+    return len(lines) * lh
+
+
+def n_words(text):
+    return len(text.split())
+
+
+def pill(text, size, fill, color, padx=26, h=None, wt="Bold", spacing=4):
+    def mk():
+        sp = R.tsprite(text, wt, size, color, None, spacing)
+        hh = h or int(size * 1.9)
+        w = sp.width - 16 + 2 * padx
+        im = D.rrect_sprite(w, hh, hh // 2, fill).copy()
+        im.paste(sp, (padx - 8, (hh - sp.height) // 2 + 1), sp)
+        return im
+    return cached(("pill", text, size, tuple(fill), tuple(color), padx, h, wt), mk)
+
+
+def num_badge(n, d=78):
+    def mk():
+        ss = 3
+        im = Image.new("RGBA", (d * ss, d * ss), (0, 0, 0, 0))
+        dr = ImageDraw.Draw(im)
+        dr.ellipse([0, 0, d * ss - 1, d * ss - 1], fill=PURPLE + (255,))
+        im = im.resize((d, d), Image.LANCZOS)
+        sp = R.tsprite(str(n), "Bold", int(d * 0.52), WHITE)
+        im.paste(sp, ((d - sp.width) // 2, (d - sp.height) // 2 + 2), sp)
+        return im
+    return cached(("nb", n, d), mk)
+
+
+def row_card(n, text, w=820, h=112, size=46):
+    def mk():
+        im = D.rrect_sprite(w, h, 30, (255, 255, 255), alpha=245).copy()
+        b = num_badge(n, 74)
+        im.paste(b, (20, (h - 74) // 2), b)
+        sz = size
+        while R.font("Bold", sz).getlength(text) > w - 140 and sz > 30:
+            sz -= 2
+        sp = R.tsprite(text, "Bold", sz, INK)
+        im.paste(sp, (112 - 8, (h - sp.height) // 2 + 2), sp)
+        return im
+    return cached(("row", n, text, w, h, size), mk)
+
+
+def stamp(text, size=124, angle=-6):
+    def mk():
+        sp = R.tsprite(text, "Bold", size, WHITE, None, 6)
+        w, h = sp.width + 70, int(size * 1.55)
+        im = D.rrect_sprite(w, h, 26, PURPLE).copy()
+        bd = D.rrect_sprite(w - 20, h - 20, 20, (0, 0, 0), alpha=0, outline=WHITE, ow=4)
+        im.paste(bd, (10, 10), bd)
+        im.paste(sp, ((w - sp.width) // 2, (h - sp.height) // 2 + 3), sp)
+        return im.rotate(angle, resample=Image.BICUBIC, expand=True)
+    return cached(("stamp", text, size, angle), mk)
+
+
+def send_icon(d=120):
+    def mk():
+        ss = 4
+        im = Image.new("RGBA", (d * ss, d * ss), (0, 0, 0, 0))
+        dr = ImageDraw.Draw(im)
+        dr.ellipse([0, 0, d * ss - 1, d * ss - 1], fill=PURPLE + (255,))
+        c = d * ss
+        pts = [(0.25 * c, 0.50 * c), (0.76 * c, 0.27 * c), (0.58 * c, 0.76 * c), (0.48 * c, 0.56 * c)]
+        dr.polygon(pts, fill=(255, 255, 255, 255))
+        dr.line([(0.48 * c, 0.56 * c), (0.76 * c, 0.27 * c)], fill=PURPLE + (255,), width=int(0.035 * c))
+        return im.resize((d, d), Image.LANCZOS)
+    return cached(("send", d), mk)
+
+
+def heart(d=64, col=(255, 70, 110)):
+    def mk():
+        ss = 4
+        s = d * ss
+        im = Image.new("RGBA", (s, s), (0, 0, 0, 0))
+        dr = ImageDraw.Draw(im)
+        r = s * 0.27
+        dr.ellipse([s * 0.5 - 2 * r + 2, s * 0.2, s * 0.5 + 2, s * 0.2 + 2 * r], fill=col + (255,))
+        dr.ellipse([s * 0.5 - 2, s * 0.2, s * 0.5 + 2 * r - 2, s * 0.2 + 2 * r], fill=col + (255,))
+        dr.polygon([(s * 0.5 - 2 * r + 4, s * 0.2 + r * 1.25), (s * 0.5 + 2 * r - 4, s * 0.2 + r * 1.25), (s * 0.5, s * 0.92)],
+                   fill=col + (255,))
+        return im.resize((d, d), Image.LANCZOS)
+    return cached(("heart", d, col), mk)
+
+
+def fade(t, a0, a1, din=0.2, dout=0.2):
+    return min(R.prog(t, a0, din) if din else 1.0, 1 - R.prog(t, a1 - dout, dout))
+
+
+# ------------------------------------------------------------------ spec
+class Ctx:
+    def __init__(self, spec, base):
+        self.spec, self.base = spec, base
+        self.total = spec["duration"]
+        self.shots = []
+        for i, s in enumerate(spec["shots"]):
+            n0 = round(s["start"] * FPS)
+            n1 = round((spec["shots"][i + 1]["start"] if i + 1 < len(spec["shots"]) else self.total) * FPS)
+            self.shots.append(dict(s, n0=n0, n1=n1))
+        self.scenes = spec["scenes"]
+        self.cuts = [sh["start"] for sh in self.shots[1:]]
+
+
+# ------------------------------------------------------------------ scenes
+def s_ev(fr, t, s):
+    """Expectation: on screen from frame 0 (no fade-in: the hook has to read in the first second)."""
+    a = 1 - R.prog(t, s["until"] - 0.12, 0.12)
+    y = s.get("y", 470)
+    if s.get("top"):
+        R.paste_c(fr, word_sprite(s["top"], 56, False), W / 2, y, a=a)
+    p = pill(s["label"], 34, PURPLE, WHITE) if s.get("label_style") == "purple" else pill(s["label"], 34, (255, 255, 255), DEEP)
+    pk = 1.0 if t > 0.25 else 0.9 + 0.1 * R.eo3(t / 0.25)
+    R.paste_c(fr, p, W / 2, y + 100, a=a, s=pk)
+    big = s["big"]
+    bs = s.get("size", 128)
+    lines = rich_layout(big, bs, 960)
+    lw = lines[0][1]
+    draw_rich(fr, t, big, bs, W / 2, y + 160, 960, -1.0, a=a)
+    if s.get("sub"):
+        R.paste_c(fr, word_sprite(s["sub"], 48, False, T3), W / 2, y + 160 + len(lines) * bs * 1.28 + 50, a=a)
+    if "strike_at" in s:
+        for li, (_, lwi) in enumerate(lines):
+            k = R.eo3(R.prog(t, s["strike_at"] + li * 0.12, 0.28))
+            if k > 0:
+                x0 = W / 2 - lwi / 2 - 20
+                ln = D.rrect_sprite(max(2, int((lwi + 40) * k)), 18, 9, PURPLE)
+                fr.paste(ln, (int(x0), int(y + 160 + li * bs * 1.28 + bs * 1.28 / 2 + 6)), ln)
+
+
+def s_reality(fr, t, s):
+    k = R.prog(t, s["at"], 0.30)
+    y = s.get("y", 470)
+    out = R.prog(t, s["out_at"], 0.35)
+    if k > 0:
+        sc = 2.4 - 1.4 * R.eo3(k) if k < 1 else 1.0
+        R.paste_c(fr, stamp(s["label"]), W / 2, y, a=min(1, k * 3) * (1 - out), s=sc)
+    for i, it in enumerate(s.get("items", [])):
+        ti, text = it[0], it[1]
+        lab = it[2] if len(it) > 2 else i + 1
+        p = R.prog(t, ti, 0.30)
+        if p <= 0:
+            continue
+        oi = R.prog(t, s["out_at"] + i * 0.04, 0.3)
+        card = row_card(lab, text)
+        x = 70 + card.width / 2 - (1 - R.eo3(p)) * 240 - R.eo3(oi) * 900
+        sc = max(0.01, 0.7 + 0.3 * R.back(p, 2.0)) if p < 1 else 1.0
+        R.paste_c(fr, card, x, s.get("rows_y", 680) + i * 128, a=min(1, p * 2.5) * (1 - oi), s=sc)
+
+
+def s_big(fr, t, s):
+    a = fade(t, s["at"], s["until"], 0.0, 0.18)
+    y = s.get("y", 760)
+    if s.get("small"):
+        p = R.prog(t, s["at"], 0.25)
+        sp = word_sprite(s["small"], 60, False, T3)
+        R.paste_c(fr, sp, s.get("cx", W / 2), y - 70, a=a * p, s=0.8 + 0.2 * R.eo3(p))
+    cx = s.get("cx", W / 2)
+    hgt = draw_rich(fr, t, s["text"], s.get("size", 92), cx, y, s.get("max_w", 940), s["at"] + s.get("delay", 0.08), a=a)
+    if s.get("text2"):
+        draw_rich(fr, t, s["text2"], s.get("size2", 84), cx, y + hgt + 30, s.get("max_w", 940), s["text2_at"], a=a)
+
+
+def s_poll(fr, t, s, ctx):
+    k = R.eo3(R.prog(t, s["at"], 0.35))
+    a = fade(t, s["at"], s["until"], 0.0, 0.25)
+    y = s.get("y", 430)
+    draw_rich(fr, t, s["kicker"], 64, W / 2, y, 940, s["at"] + 0.1, a=a)
+    qh = draw_rich(fr, t, s["question"], 84, W / 2, y + 95, 980, s["q_at"], a=a)
+    ry = y + 95 + qh + 70
+    items = s.get("items", [])
+    for i, it in enumerate(items):
+        lab, text = (it[0], it[1]) if isinstance(it, list) else (i + 1, it)
+        p = R.prog(t, s["items_at"] + i * 0.09, 0.28)
+        if p <= 0:
+            continue
+        card = row_card(lab, text, w=700, h=84, size=36)
+        R.paste_c(fr, card, W / 2, ry + i * 96, a=a * min(1, p * 2.5), s=max(0.01, 0.75 + 0.25 * R.back(p, 2.0)) if p < 1 else 1.0)
+    # comment box
+    by = ry + max(0, len(items) - 1) * 96 + (210 if items else 120)
+    lab_p = R.prog(t, s["box_at"], 0.3)
+    if lab_p > 0:
+        R.paste_c(fr, word_sprite(s["box_label"], 40, False, T3), W / 2, by - 92, a=a * lab_p)
+        bw, bh = 820, 140
+        pk = R.clamp(R.back(R.prog(t, s["box_at"] + 0.08, 0.42), 2.0), 0, 1.15)
+        post_p = R.prog(t, s["post_at"], 0.4)
+        pulse = 1.0 + 0.07 * math.sin(math.pi * min(1.0, post_p * 1.6)) if post_p > 0 else 1.0
+        R.paste_c(fr, D.rrect_sprite(bw, bh, 70, (255, 255, 255)), W / 2, by, a=a, s=max(0.01, pk * pulse))
+        if pk > 0.9:
+            R.paste_c(fr, D.rrect_sprite(84, 84, 42, PURPLE), W / 2 - bw / 2 + 70, by, a=a)
+            word = s["word"]
+            n = int(round(len(word) * R.clamp((t - s["type_at"]) / max(0.1, s["type_until"] - s["type_at"]))))
+            tw = 0
+            if n:
+                tsp = R.tsprite(word[:n], "Bold", 56, INK)
+                D.paste_l(fr, tsp, W / 2 - bw / 2 + 132, by + 2, a=a)
+                tw = tsp.width - 16
+            if t < s["post_at"] + 0.2 and int(t * 2.4) % 2 == 0:
+                R.paste_c(fr, D.rrect_sprite(5, 58, 2, PURPLE), W / 2 - bw / 2 + 132 + tw + 6, by + 2, a=a)
+            pa = 0.35 + 0.65 * R.prog(t, s["type_until"] - 0.1, 0.2)
+            R.paste_c(fr, R.tsprite("Post", "Bold", 40, PURPLE), W / 2 + bw / 2 - 80, by + 2, a=a * pa,
+                      s=1.0 + 0.15 * math.sin(math.pi * min(1, post_p * 2)) if post_p > 0 else 1.0)
+        # hearts float up after posting
+        for j in range(7):
+            ht = s["post_at"] + 0.08 + j * 0.13
+            hp = R.prog(t, ht, 1.1)
+            if 0 < hp < 1:
+                hx = W / 2 + bw / 2 - 90 + math.sin(j * 1.7 + hp * 5) * 40 - j * 6
+                hy = by - 50 - hp * 230
+                R.paste_c(fr, heart(56 + (j % 3) * 10), hx, hy, a=a * (1 - hp) * min(1, hp * 5), s=0.6 + 0.5 * R.eo3(min(1, hp * 3)))
+
+
+def s_end(fr, t, s):
+    a = fade(t, s["at"], s["until"], 0.0, 0.15)
+    y = s.get("y", 560)
+    p = R.prog(t, s["at"] + 0.05, 0.45)
+    if p > 0:
+        R.paste_c(fr, send_icon(150), W / 2, y, a=a * min(1, p * 2), s=max(0.01, R.back(p, 2.2)))
+    hgt = draw_rich(fr, t, s["text"], 86, W / 2, y + 120, 940, s["at"] + 0.25, a=a)
+    lp = R.prog(t, s["logo_at"], 0.4)
+    if lp > 0:
+        wm = R.tsprite("AML SMART GUARD", "Bold", 64, WHITE, None, 8)
+        ly = y + 120 + hgt + 150
+        R.paste_c(fr, D.rrect_sprite(wm.width + 60, 4, 2, PURPLE), W / 2, ly - 70, a=a * lp)
+        R.paste_c(fr, wm, W / 2, ly + (1 - R.eo3(lp)) * 30, a=a * lp)
+        R.paste_c(fr, R.tsprite(s.get("sub", "amlsmartguard.com.au"), "Medium", 40, T3), W / 2, ly + 78, a=a * R.prog(t, s["logo_at"] + 0.2, 0.4))
+
+
+# ------------------------------------------------------------------ whole frame
+def shake_off(t, ctx):
+    for sh in ctx.spec.get("shakes", []):
+        p = R.prog(t, sh["at"], sh.get("dur", 0.35))
+        if 0 < p < 1:
+            amp = sh.get("amp", 22) * (1 - p) ** 2
+            return amp * math.sin(t * 97.0), amp * math.cos(t * 83.0)
+    return 0.0, 0.0
+
+
+def compose(src, t, u, shot, ctx):
+    lt = t - shot["start"]
+    z0, z1 = shot.get("zoom", [1.0, 1.06])
+    z = z0 + (z1 - z0) * R.eio(u)
+    if shot.get("punch", True) and shot["start"] > 0:
+        z *= 1 + 0.10 * (1 - R.eo3(R.clamp(lt / 0.32)))
+    dx, dy = shake_off(t, ctx)
+    ww, hh = SW / z, SH / z
+    cx, cy = SW / 2 + dx * SW / W / z, SH / 2 + dy * SH / H / z
+    box = (cx - ww / 2, cy - hh / 2, cx + ww / 2, cy + hh / 2)
+    fr = src.resize((W, H), Image.BICUBIC, box=box)
+    blur = shot.get("blur")
+    if blur:
+        k = R.eo3(R.prog(t, blur, 0.4))
+        fr = D.blurred_dark(fr, k)
+    g = D.grad_overlay()
+    fr.paste(g, (0, 0), g)
+    dim = 0.0
+    for s in ctx.scenes:
+        if s["kind"] in ("ev", "reality", "big") and s["at"] - 0.01 <= t <= s["until"] + 0.01:
+            dim = max(dim, s.get("dim", 0.28) * fade(t, s["at"], s["until"], 0.15 if s["at"] > 0 else 0, 0.15))
+    if dim > 0:
+        fr = Image.blend(fr, Image.new("RGB", (W, H), (14, 6, 28)), dim)
+    if t < ctx.spec.get("tag_until", 99):
+        tag = D.spr("AML SMART GUARD", "Bold", 26, WHITE, spacing=8)
+        R.paste_c(fr, D.rrect_sprite(tag.width + 40, 50, 25, (18, 8, 36), alpha=140), W / 2, 280)
+        R.paste_c(fr, tag, W / 2, 280, a=0.95)
+    for s in ctx.scenes:
+        if not (s["at"] - 0.01 <= t <= s["until"] + 0.01):
+            continue
+        k = s["kind"]
+        if k == "ev":
+            s_ev(fr, t, s)
+        elif k == "reality":
+            s_reality(fr, t, s)
+        elif k == "big":
+            s_big(fr, t, s)
+        elif k == "poll":
+            s_poll(fr, t, s, ctx)
+        elif k == "end":
+            s_end(fr, t, s)
+    for fl in ctx.spec.get("flashes", []):
+        p = R.prog(t, fl, 0.28)
+        if 0 < p < 1:
+            fr = Image.blend(fr, Image.new("RGB", (W, H), (255, 255, 255)), 0.85 * (1 - p) ** 1.5)
+    return fr
+
+
+# ------------------------------------------------------------------ footage (reuses design_reel decoding)
+def render_shot(args):
+    i, spec_path, out = args
+    spec, base = D.load(spec_path)
+    ctx = Ctx(spec, base)
+    shot = ctx.shots[i]
+    n = shot["n1"] - shot["n0"]
+    fsz = SW * SH * 3
+    dec = subprocess.Popen(D.src_cmd(shot, ctx, n), stdout=subprocess.PIPE, bufsize=fsz * 2)
+    tmp = out + ".tmp.mp4"
+    enc = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
+                            "-i", "-", "-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p", "-c:v", "libx264",
+                            "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709",
+                            "-color_trc", "bt709", "-r", str(FPS), "-g", "30", "-an", "-f", "mp4", tmp], stdin=subprocess.PIPE)
+    last = None
+    for f in range(n):
+        raw = dec.stdout.read(fsz)
+        if len(raw) < fsz:
+            raw = last
+            if raw is None:
+                raise RuntimeError(f"no frames decoded for shot {i} ({shot['clip']})")
+        last = raw
+        src = Image.frombuffer("RGB", (SW, SH), raw, "raw", "RGB", 0, 1)
+        t = (shot["n0"] + f) / FPS
+        enc.stdin.write(compose(src, t, f / max(1, n - 1), shot, ctx).tobytes())
+    enc.stdin.close()
+    enc.wait()
+    dec.stdout.close()
+    dec.wait()
+    os.rename(tmp, out)
+    return out
+
+
+# ------------------------------------------------------------------ audio: music bed + sound effects
+SR = 48000
+
+
+def music_bed(ctx):
+    m = ctx.spec.get("music", {})
+    bpm = m.get("bpm", 118)
+    beat = 60.0 / bpm
+    n = int(ctx.total * SR) + SR
+    out = np.zeros(n, np.float32)
+    rng = np.random.default_rng(3)
+    drop, calm0, calm1, stop = m.get("drop", 2.5), m.get("calm_from", 99), m.get("calm_until", 99), m.get("stop", ctx.total)
+
+    def add(t, sig, g):
+        i = int(t * SR)
+        if 0 <= i < n:
+            sig = sig[: n - i]
+            out[i:i + len(sig)] += sig * g
+
+    def kick():
+        d = int(0.32 * SR)
+        x = np.arange(d) / SR
+        f = 48 + 90 * np.exp(-x * 28)
+        ph = 2 * np.pi * np.cumsum(f) / SR
+        return (np.sin(ph) * np.exp(-x * 9)).astype(np.float32)
+
+    def hat(d=0.05):
+        m_ = int(d * SR)
+        z = rng.standard_normal(m_).astype(np.float32)
+        z = z - np.concatenate([[0], z[:-1]])          # crude high-pass
+        return z * np.exp(-np.arange(m_) / (0.012 * SR)).astype(np.float32) * 0.5
+
+    def clap():
+        m_ = int(0.16 * SR)
+        z = rng.standard_normal(m_).astype(np.float32)
+        z = z - np.concatenate([[0], z[:-1]])
+        env = np.exp(-np.arange(m_) / (0.035 * SR))
+        for o in (0.0, 0.012, 0.024):
+            env[int(o * SR):] += 0.0
+        return z * env.astype(np.float32) * 0.6
+
+    def tone(freq, d, kind="bass"):
+        m_ = int(d * SR)
+        x = np.arange(m_) / SR
+        if kind == "bass":
+            s = np.sin(2 * np.pi * freq * x) + 0.35 * np.sin(2 * np.pi * 2 * freq * x)
+            env = np.minimum(1, x / 0.01) * np.exp(-x * 3.0)
+            return np.tanh(1.6 * s * env).astype(np.float32)
+        s = sum(np.sin(2 * np.pi * freq * k * x * (1 + 0.003 * k)) / k for k in range(1, 5))
+        env = np.minimum(1, x / 0.08) * np.exp(-x * 1.4)
+        return (s * env).astype(np.float32)
+
+    # A minor: Am - F - C - G (one bar each)
+    roots = [110.0, 87.31, 130.81, 98.0]
+    chords = [[220.0, 261.63, 329.63], [174.61, 220.0, 261.63], [261.63, 329.63, 392.0], [196.0, 246.94, 293.66]]
+    nb = int(ctx.total / beat) + 2
+    for b in range(nb):
+        t = b * beat
+        if t >= stop:
+            break
+        bar, pos = b // 4, b % 4
+        calm = calm0 <= t < calm1
+        full = t >= drop - 0.01 and not calm
+        if full:
+            add(t, kick(), 0.95)
+            if pos in (1, 3):
+                add(t, clap(), 0.45)
+        for e in (0, 0.5):
+            if full or t < drop:
+                add(t + e * beat, hat(), 0.22 if full else 0.12)
+        r = roots[bar % 4]
+        if full or calm:
+            for e in (0, 0.5):
+                add(t + e * beat, tone(r, beat * 0.48), 0.30 if full else 0.18)
+        if pos == 0:
+            for f in chords[bar % 4]:
+                add(t, tone(f, beat * 4, "pad"), 0.05)
+    # riser into the drop
+    rd = 1.2
+    m_ = int(rd * SR)
+    x = np.arange(m_) / SR
+    z = rng.standard_normal(m_).astype(np.float32)
+    ys = np.zeros(m_, np.float32)
+    a = 0.02 + 0.5 * (x / rd) ** 2
+    for k in range(1, m_):
+        ys[k] = ys[k - 1] + a[k] * (z[k] - ys[k - 1])
+    add(drop - rd, ys * (x / rd) ** 2, 0.5)
+    return out
+
+
+def sfx(ctx):
+    n = int(ctx.total * SR) + SR
+    out = np.zeros(n, np.float32)
+    rng = np.random.default_rng(7)
+
+    def add(t, sig, g):
+        i = int(t * SR)
+        if 0 <= i < n:
+            sig = sig[: n - i]
+            out[i:i + len(sig)] += sig * g
+
+    def whoosh(d=0.28):
+        m_ = int(d * SR)
+        x = np.linspace(0, 1, m_, dtype=np.float32)
+        z = rng.standard_normal(m_).astype(np.float32)
+        y = np.zeros(m_, np.float32)
+        a = 0.04 + 0.35 * x
+        for k in range(1, m_):
+            y[k] = y[k - 1] + a[k] * (z[k] - y[k - 1])
+        return y * np.sin(np.pi * x) ** 2
+
+    def pop(f=620, d=0.14):
+        m_ = int(d * SR)
+        x = np.arange(m_, dtype=np.float32) / SR
+        return (np.sin(2 * np.pi * f * (1 + 0.5 * np.exp(-x * 40)) * x) * np.exp(-x * 32)).astype(np.float32)
+
+    def thud():
+        m_ = int(0.5 * SR)
+        x = np.arange(m_) / SR
+        f = 40 + 120 * np.exp(-x * 30)
+        s = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-x * 7)
+        z = rng.standard_normal(m_) * np.exp(-x * 40) * 0.4
+        return np.tanh(2.2 * (s + z)).astype(np.float32)
+
+    def tick():
+        m_ = int(0.012 * SR)
+        return (rng.standard_normal(m_) * np.exp(-np.arange(m_) / (0.003 * SR))).astype(np.float32)
+
+    def ding(d=0.8):
+        m_ = int(d * SR)
+        x = np.arange(m_, dtype=np.float32) / SR
+        return ((np.sin(2 * np.pi * 1318 * x) + 0.5 * np.sin(2 * np.pi * 1975 * x)) * np.exp(-x * 5.5)).astype(np.float32)
+
+    w = whoosh()
+    for c in ctx.cuts:
+        add(c - 0.16, w, 0.5)
+    for f in ctx.spec.get("flashes", []):
+        add(f, thud(), 0.9)
+    for s in ctx.scenes:
+        if s["kind"] == "reality":
+            for i, it in enumerate(s.get("items", [])):
+                add(it[0], pop(560 + 70 * i), 0.8)
+        if s["kind"] == "poll":
+            add(s["box_at"] + 0.08, pop(480), 0.7)
+            for k in range(len(s["word"])):
+                add(s["type_at"] + (s["type_until"] - s["type_at"] - 0.1) * k / len(s["word"]), tick(), 0.6)
+            add(s["post_at"], pop(880, 0.1), 0.9)
+            add(s["post_at"] + 0.1, ding(), 0.55)
+        if s["kind"] == "end":
+            add(s["at"] + 0.05, pop(700), 0.8)
+            add(s["logo_at"], ding(), 0.6)
+        if s["kind"] == "ev" and "strike_at" in s:
+            add(s["strike_at"], whoosh(0.22), 0.6)
+    return out
+
+
+def build_audio(ctx, wd, out):
+    mus, fx = music_bed(ctx), sfx(ctx)
+    mix = np.tanh(mus * 0.55 * 0.9) * 0.55 + np.tanh(fx * 0.9) * 0.45
+    tot = ctx.total
+    raw = os.path.join(wd, "mix.wav")
+    with wave.open(raw, "wb") as wf:
+        wf.setnchannels(1)
+        wf.setsampwidth(2)
+        wf.setframerate(SR)
+        wf.writeframes((np.clip(mix, -1, 1) * 32767).astype(np.int16).tobytes())
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-af",
+                    f"afade=t=out:st={tot - 0.6:.2f}:d=0.6,loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000,apad=whole_dur={tot:.3f},atrim=0:{tot:.3f}",
+                    "-ac", "2", "-c:a", "aac", "-b:a", "192k", out], check=True)
+
+
+# ------------------------------------------------------------------ commands
+def cmd_frames(spec_path, times):
+    spec, base = D.load(spec_path)
+    ctx = Ctx(spec, base)
+    wd = os.path.join(base, "work")
+    os.makedirs(wd, exist_ok=True)
+    for t in times:
+        f = int(round(t * FPS))
+        shot = next((s for s in ctx.shots if s["n0"] <= f < s["n1"]), ctx.shots[-1])
+        local = (f - shot["n0"]) / FPS
+        raw = subprocess.run(D.src_cmd(shot, ctx, 1, t0=local, one=True), capture_output=True).stdout
+        src = Image.frombuffer("RGB", (SW, SH), raw, "raw", "RGB", 0, 1)
+        fr = compose(src, f / FPS, (f - shot["n0"]) / max(1, shot["n1"] - shot["n0"] - 1), shot, ctx)
+        p = os.path.join(wd, f"v_{t:06.2f}.png")
+        fr.save(p)
+        print("saved", p)
+
+
+def cmd_render(spec_path):
+    spec, base = D.load(spec_path)
+    ctx = Ctx(spec, base)
+    wd = os.path.join(base, "work")
+    if os.path.isdir(wd):
+        shutil.rmtree(wd)
+    os.makedirs(wd)
+    for s in ctx.shots:
+        path = os.path.join(base, spec.get("clips_dir", "clips"), s["clip"])
+        d = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path],
+                                 capture_output=True, text=True).stdout.strip() or 0)
+        if s["src0"] + (s["n1"] - s["n0"]) / FPS > d - 0.05:
+            print(f"WARNING: {s['clip']} too short for its slot")
+    jobs = [(i, os.path.abspath(spec_path), os.path.join(wd, f"shot{i:02d}.mp4")) for i in range(len(ctx.shots))]
+    with Pool(min(4, os.cpu_count() or 2)) as pool:
+        outs = pool.map(render_shot, jobs, chunksize=1)
+    lst = os.path.join(wd, "list.txt")
+    open(lst, "w").write("".join(f"file '{o}'\n" for o in outs))
+    silent = os.path.join(wd, "silent.mp4")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", silent], check=True)
+    aud = os.path.join(wd, "audio.m4a")
+    build_audio(ctx, wd, aud)
+    out = os.path.join(base, spec.get("out", "reel.mp4"))
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", silent, "-i", aud, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "copy",
+                    "-movflags", "+faststart", "-shortest", out + ".tmp.mp4"], check=True)
+    os.rename(out + ".tmp.mp4", out)
+    print("rendered", out)
+    R.cmd_qc(out)
+
+
+if __name__ == "__main__":
+    cmd = sys.argv[1]
+    if cmd == "frames":
+        cmd_frames(sys.argv[2], [float(x) for x in sys.argv[3:]])
+    elif cmd == "render":
+        cmd_render(sys.argv[2])
+    else:
+        sys.exit(__doc__)
