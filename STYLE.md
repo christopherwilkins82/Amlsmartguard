@@ -24,16 +24,16 @@ Rule: if the last post was beige or purple, today is **photo**. If the last post
 
 ## Formats and themes per slot (grid concepts)
 Each slot type has its own cycle in state/rotation.json. Use `next`, then advance it.
-- **Beige slot – `beige_cycle`: myth → statement → carousel → quote → light** (concept formats 4 times out of 5; 2 of 5 are text-light)
+- **Beige slot – `beige_cycle`: myth → carousel → myth → carousel → light → quote** (the original grid, plus one occasional text-light accent)
   - `myth` = **Myth vs fact**
   - `carousel` = alternates **FAQ** ("*3 questions*\nwe hear from\n<sector>.") and a **value list** ("*5 things*\nyour AML service\nshould cover.")
   - `light` = **What they don't tell you** or a single **FAQ** (alternate)
-  - `statement` / `quote` = text-light posts (see "Text-light formats" below), `bg: "light"`
-- **Purple slot – `purple_cycle`: redflag → statement → bignum → quote → purple** (concept formats 4 times out of 5; 2 of 5 are text-light)
+  - `quote` = occasional text-light accent (see "Text-light formats" below), `bg: "light"`
+- **Purple slot – `purple_cycle`: redflag → bignum → redflag → bignum → purple → statement** (the original grid, plus one occasional text-light accent)
   - `redflag` = **Red Flag** (pill "RED FLAG FRIDAY" on a Friday, otherwise "RED FLAG")
   - `bignum` = **Differentiator** with one verified figure (e.g. "60" seconds for a client ID check with IDVerse)
   - `purple` = **Value** checklist ("One service.\n*All of this.*" with `items`) or a single **FAQ** (alternate)
-  - `statement` / `quote` = text-light posts, `bg: "purple"` or `"vivid"` (alternate)
+  - `statement` = occasional text-light accent, `bg: "purple"` or `"vivid"` (alternate)
 - **Photo slot – layout alternates `photo` / `split`; themes from `photo_cycle`: value → news → what they don't tell you → value → differentiator → news**
   - **News & AUSTRAC updates**: the freshest item for the sector (fallback: practical compliance scenario)
   - **Value**: e.g. "Still doing AML\n*in-house*?"
@@ -66,7 +66,7 @@ Value posts come from the slot cycles above (about 30% of posts) and talk about 
 **Rules:** don't say "cheaper", "cheapest", "lowest cost" or "better than other providers", and never name or picture a competitor. "All-in-one" and "one platform, one service" are fine – the website describes "One Platform. One Service. One Solution."
 
 ## Text-light formats (giant type, few words)
-Bold oversized type with a few words is what stops the scroll on a phone, so about 2 in 5 beige/purple posts carry almost no text. The caption does the explaining.
+**Accent only.** The grid keeps its existing look (myth vs fact, split, red flag, carousel, update, big number, photo, FAQ). Text-light posts are an occasional visual break: at most 2 in any 9 posts and never two in a row. They come up once in each slot cycle, about one post in every 10–12. The caption does the explaining.
 - **`statement`** – one giant line of 3–6 words on 2–4 lines, one *word* highlighted, plus `small` (one line, max ~8 words). Optional `label` (sector) on light only. Good for a question ("Who's\n*really*\nbuying?"), a punchy truth ("Alerts\ndon't\n*sleep*.") or a deadline. No footer, no sub-paragraph.
 - **`quote`** – giant quotation mark + something people in the sector actually say (max ~8 words on 2–3 lines) + a short punchline in `reply` ("Famous last words.", "Said no one, ever.", "Not quite.", "Let's talk about that."). The quote must be a common belief or habit, never attributed to a real person or firm, and never mocking clients. The caption gives the accurate position (AUSTRAC/legislation).
 - Tone: confident and a little cheeky, like a meme, but never flippant about crime, victims or enforcement.

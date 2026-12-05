@@ -173,10 +173,11 @@
   "beige_cycle": {
     "order": [
       "myth",
-      "statement",
       "carousel",
-      "quote",
-      "light"
+      "myth",
+      "carousel",
+      "light",
+      "quote"
     ],
     "next": "myth",
     "pos": 0,
@@ -185,12 +186,13 @@
   "purple_cycle": {
     "order": [
       "redflag",
-      "statement",
       "bignum",
-      "quote",
-      "purple"
+      "redflag",
+      "bignum",
+      "purple",
+      "statement"
     ],
-    "next": "statement",
+    "next": "bignum",
     "pos": 1,
     "pos_note": "advance pos (pos+1 mod len) and set next = order[pos]"
   },
