@@ -16,8 +16,8 @@ So: purple → photo → light → photo → purple …
 ## Colour sequence (always first)
 The grid ALWAYS follows: **beige → photo → purple → photo → beige → photo → purple → photo …**
 Every second post is a photo post; the posts in between alternate beige and purple. Work out the next slot from `history` (oldest to newest) using these colour groups:
-- **beige** = `light`, `myth`, `carousel`, and `statement`/`quote` with `bg: "light"`
-- **purple** = `purple`, `bignum`, `redflag`, and `statement`/`quote` with `bg: "purple"` or `"vivid"`
+- **beige** = `light`, `myth`, `carousel`, `quote`
+- **purple** = `purple`, `bignum`, `redflag`, `statement`
 - Always record `colour` (beige / purple / photo) in each `history` entry so the slot is never ambiguous.
 - **photo** = `photo` (full-bleed) and `split` (photo on top, purple panel below) – photo slots ALTERNATE: if the last photo-group post was `photo`, use `split`, and vice versa
 Rule: if the last post was beige or purple, today is **photo**. If the last post was a photo, today is the opposite of the most recent beige/purple post.
@@ -68,14 +68,14 @@ Value posts come from the slot cycles above (about 30% of posts) and talk about 
 
 ## Text-light formats (giant type, few words)
 **Accent only.** The grid keeps its existing look (myth vs fact, split, red flag, carousel, update, big number, photo, FAQ). Text-light posts are an occasional visual break: at most 2 in any 9 posts and never two in a row. They come up once in each slot cycle, about one post in every 10–12. The caption does the explaining.
-- **`statement`** – one giant line of 3–6 words on 2–4 lines, one *word* highlighted, plus `small` (one line, max ~8 words). Optional `label` (sector) on light only. Good for a question ("Who's\n*really*\nbuying?"), a punchy truth ("Alerts\ndon't\n*sleep*.") or a deadline. No footer, no sub-paragraph.
+- **`statement`** – one giant line of 3–6 words on 2–4 lines, one *word* highlighted, plus `small` (one line, max ~8 words). Good for a question ("Who's\n*really*\nbuying?"), a punchy truth ("Alerts\ndon't\n*sleep*.") or a deadline. No footer, no sub-paragraph.
 - **`quote`** – giant quotation mark + something people in the sector actually say (max ~8 words on 2–3 lines) + a short punchline in `reply` ("Famous last words.", "Said no one, ever.", "Not quite.", "Let's talk about that."). The quote must be a common belief or habit, never attributed to a real person or firm, and never mocking clients. The caption gives the accurate position (AUSTRAC/legislation).
 - Tone: confident and a little cheeky, like a meme, but never flippant about crime, victims or enforcement.
 - Question posts: end the caption with a question to invite comments.
 - Keep every word: if the renderer warns about the footer area, cut words, don't shrink.
 
 ## Grid-concept formats
-- Purple group: `redflag`, `bignum`, `purple`, `statement`, `quote`. Beige group: `myth`, `carousel`, `light`, `statement`, `quote`. Photo group: `photo` (full-bleed) and `split` (alternate).
+- Purple group: `redflag`, `bignum`, `purple`, `statement`. Beige group: `myth`, `carousel`, `light`, `quote`. Photo group: `photo` (full-bleed) and `split` (alternate).
 - Split: `tag` pill names sector and theme (e.g. "Accounting • How we work"), headline 2 lines, sub 1–2 lines; the photo sits in the top half, so choose a photo whose subject reads well in a wide top crop.
 - Red Flag: one real-world warning sign for the sector, a 2-line "what to do" sub, never implying a red flag proves wrongdoing.
 - Big numbers must be verified figures from a primary source or the website.
@@ -155,6 +155,6 @@ Record each photo in `photo_history` with category, scene, shot, mood and Pexels
  "footer":"AML for accounting firms","website":false}
 ```
 ```json
-{"style":"statement","bg":"light","label":"Real estate","text":"Who's\n*really*\nbuying?","small":"Trusts and companies have owners too."}
-{"style":"quote","bg":"purple","quote":"It's just\nan ID check.","reply":"Famous last words."}
+{"style":"statement","bg":"purple","text":"Checks\ndon't\n*stop*.","small":"Ongoing monitoring is part of the job."}
+{"style":"quote","bg":"light","quote":"It's just\nan ID check.","reply":"Famous last words."}
 ```
