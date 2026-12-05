@@ -5,7 +5,7 @@ Usage: python3 -I tools/post_engine.py spec.json out.png
 
 Spec fields:
   style     "purple" | "light" | "photo"   (standard rotation)
-            "bignum" | "myth" | "carousel" | "redflag" | "split"   (bold formats, see STYLE.md)
+            "bignum" | "myth" | "carousel" | "redflag" | "split" | "statement" | "quote"   (concept formats, see STYLE.md)
   photo     path to a photo (photo style only)
   tone      "dark" | "light"  (photo style: dark photo -> white text, light photo -> purple text)
   focus_x   0..1 horizontal crop focus for the photo (default 0.65 keeps the subject right)
@@ -523,10 +523,86 @@ def render_carousel(spec, out):
     print("saved carousel:", " ".join(files))
 
 
+# ---------------------------------------------------------------- text-light "meme" formats
+def _bg(kind, seed):
+    if kind == "light":
+        return grain(network(light_bg(), dark=False, seed=seed), 2.5), False
+    if kind == "vivid":
+        return grain(network(Image.new("RGB", (W, H), VIVID), dark=True, seed=seed), 2.5), True
+    return grain(network(purple_bg(), dark=True, seed=seed), 2.5), True
+
+
+def _fit(d, lines, maxw, start, wght, track):
+    size = start
+    while size > 90:
+        f = font(size, wght)
+        widest = max(sum(d.textlength(c, font=f) + track * size for c in ln.replace("*", "")) for ln in lines)
+        if widest <= maxw:
+            return f
+        size -= 6
+    return font(size, wght)
+
+
+def render_statement(spec, out):
+    """Giant few-word statement. spec: bg (light|purple|vivid), label (optional), text (1-4 short lines,
+    max ~8 words, one *word* highlighted), small (one short line under it), footer"""
+    img, dark = _bg(spec.get("bg", "light"), spec.get("seed", 51))
+    d = _setup(img, dark)
+    if spec.get("bg") == "vivid":
+        global HILITE
+        HILITE = NEAR_BLACK
+    if spec.get("label"):
+        _kicker(d, spec["label"], (255, 255, 255, 220) if dark else (88, 70, 120, 255))
+    lines = spec["text"].split("\n")
+    top, bottom = 280, H - 220 - (70 if spec.get("small") else 0)
+    hmax = int((bottom - top) / (len(lines) + 0.3))
+    f = _fit(d, lines, W - 2 * M + 10, min(spec.get("size", 230), hmax), 560, -0.045)
+    lh = int(f.size * 1.0)
+    y = top + max(0, int((bottom - top - lh * len(lines) - f.size * 0.3) / 2))
+    col = (255, 255, 255) if dark else INK
+    for ln in lines:
+        tracked(d, (M - 8, y), ln, f, col, -0.045); y += lh
+    y += int(f.size * 0.3) + 20
+    if spec.get("small"):
+        d.text((M, y), spec["small"], font=font(40, 420), fill=(255, 255, 255, 230) if dark else BODY_LIGHT); y += 56
+    _check(y, H - 200)
+    badge(img, dark)
+    img.save(out, optimize=True); print("saved", out)
+
+
+def render_quote(spec, out):
+    """Giant quotation marks around a short line people say, plus a punchline.
+    spec: bg (light|purple|vivid), quote (1-3 short lines, max ~8 words), reply (punchline, e.g. "Famous last words."),
+    footer"""
+    img, dark = _bg(spec.get("bg", "purple"), spec.get("seed", 61))
+    d = _setup(img, dark)
+    qcol = LILAC if dark else VIVID
+    if spec.get("bg") == "vivid":
+        qcol = (255, 255, 255)
+    d.text((M - 40, 60), "\u201c", font=font(720, 640), fill=qcol + (255,))
+    lines = spec["quote"].split("\n")
+    y = 540
+    hmax = int((H - 220 - y - (130 if spec.get("reply") else 0)) / (len(lines) * 1.05))
+    f = _fit(d, lines, W - 2 * M, min(spec.get("size", 140), hmax), 540, -0.035)
+    col = (255, 255, 255) if dark else INK
+    for ln in lines:
+        tracked(d, (M - 4, y), ln, f, col, -0.035); y += int(f.size * 1.05)
+    y += 50
+    if spec.get("reply"):
+        rcol = ORANGE if spec.get("bg") != "light" else ACCENT
+        if spec.get("bg") == "vivid":
+            rcol = NEAR_BLACK
+        tracked(d, (M, y), spec["reply"], font(56, 560), rcol, -0.02); y += 74
+    _check(y, H - 200)
+    badge(img, dark)
+    img.save(out, optimize=True); print("saved", out)
+
+
 def render(spec, out):
     st = spec.get("style", "purple")
     fn = {"bignum": render_bignum, "redflag": render_redflag, "myth": render_myth,
-          "split": render_split, "carousel": render_carousel}.get(st, render_standard)
+          "split": render_split, "carousel": render_carousel,
+          "statement": render_statement, "quote": render_quote}.get(st, render_standard)
     fn(spec, out)
 
 

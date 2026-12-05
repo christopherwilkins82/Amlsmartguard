@@ -23,14 +23,16 @@ Rule: if the last post was beige or purple, today is **photo**. If the last post
 
 ## Formats and themes per slot (grid concepts)
 Each slot type has its own cycle in state/rotation.json. Use `next`, then advance it.
-- **Beige slot – `beige_cycle`: myth → carousel → myth → carousel → light** (concept formats 4 times out of 5)
+- **Beige slot – `beige_cycle`: myth → statement → carousel → quote → light** (concept formats 4 times out of 5; 2 of 5 are text-light)
   - `myth` = **Myth vs fact**
   - `carousel` = alternates **FAQ** ("*3 questions*\nwe hear from\n<sector>.") and a **value list** ("*5 things*\nyour AML service\nshould cover.")
   - `light` = **What they don't tell you** or a single **FAQ** (alternate)
-- **Purple slot – `purple_cycle`: redflag → bignum → redflag → bignum → purple** (concept formats 4 times out of 5)
+  - `statement` / `quote` = text-light posts (see "Text-light formats" below), `bg: "light"`
+- **Purple slot – `purple_cycle`: redflag → statement → bignum → quote → purple** (concept formats 4 times out of 5; 2 of 5 are text-light)
   - `redflag` = **Red Flag** (pill "RED FLAG FRIDAY" on a Friday, otherwise "RED FLAG")
   - `bignum` = **Differentiator** with one verified figure (e.g. "60" seconds for a client ID check with IDVerse)
   - `purple` = **Value** checklist ("One service.\n*All of this.*" with `items`) or a single **FAQ** (alternate)
+  - `statement` / `quote` = text-light posts, `bg: "purple"` or `"vivid"` (alternate)
 - **Photo slot – layout alternates `photo` / `split`; themes from `photo_cycle`: value → news → what they don't tell you → value → differentiator → news**
   - **News & AUSTRAC updates**: the freshest item for the sector (fallback: practical compliance scenario)
   - **Value**: e.g. "Still doing AML\n*in-house*?"
@@ -62,8 +64,16 @@ Value posts come from the slot cycles above (about 30% of posts) and talk about 
 **Optional icons:** standard posts can show up to 2 brand-tinted 3D icons after the headline (`"icons": ["receipt","coin"]`). Available: coin, receipt, money_bag, money_with_wings, abacus, package, puzzle_piece, balance_scale, shield, key, locked, magnifying_glass_tilted_left, clipboard, light_bulb, bar_chart, house, check_mark_button. Use them sparingly (value posts, not every post) and only where they fit; never on photo posts.
 **Rules:** don't say "cheaper", "cheapest", "lowest cost" or "better than other providers", and never name or picture a competitor. "All-in-one" and "one platform, one service" are fine – the website describes "One Platform. One Service. One Solution."
 
+## Text-light formats (giant type, few words)
+Bold oversized type with a few words is what stops the scroll on a phone, so about 2 in 5 beige/purple posts carry almost no text. The caption does the explaining.
+- **`statement`** – one giant line of 3–6 words on 2–4 lines, one *word* highlighted, plus `small` (one line, max ~8 words). Optional `label` (sector) on light only. Good for a question ("Who's\n*really*\nbuying?"), a punchy truth ("Alerts\ndon't\n*sleep*.") or a deadline. No footer, no sub-paragraph.
+- **`quote`** – giant quotation mark + something people in the sector actually say (max ~8 words on 2–3 lines) + a short punchline in `reply` ("Famous last words.", "Said no one, ever.", "Not quite.", "Let's talk about that."). The quote must be a common belief or habit, never attributed to a real person or firm, and never mocking clients. The caption gives the accurate position (AUSTRAC/legislation).
+- Tone: confident and a little cheeky, like a meme, but never flippant about crime, victims or enforcement.
+- Question posts: end the caption with a question to invite comments.
+- Keep every word: if the renderer warns about the footer area, cut words, don't shrink.
+
 ## Grid-concept formats
-- Purple group: `redflag`, `bignum`, `purple`. Beige group: `myth`, `carousel`, `light`. Photo group: `photo` (full-bleed) and `split` (alternate).
+- Purple group: `redflag`, `bignum`, `purple`, `statement`, `quote`. Beige group: `myth`, `carousel`, `light`, `statement`, `quote`. Photo group: `photo` (full-bleed) and `split` (alternate).
 - Split: `tag` pill names sector and theme (e.g. "Accounting • How we work"), headline 2 lines, sub 1–2 lines; the photo sits in the top half, so choose a photo whose subject reads well in a wide top crop.
 - Red Flag: one real-world warning sign for the sector, a 2-line "what to do" sub, never implying a red flag proves wrongdoing.
 - Big numbers must be verified figures from a primary source or the website.
@@ -141,4 +151,8 @@ Record each photo in `photo_history` with category, scene, shot, mood and Pexels
 {"style":"photo","photo":"photo.jpg","tone":"light","focus_x":0.2,
  "headline":"Who really\ncalls the shots?","sub":"Beneficial ownership includes control.",
  "footer":"AML for accounting firms","website":false}
+```
+```json
+{"style":"statement","bg":"light","label":"Real estate","text":"Who's\n*really*\nbuying?","small":"Trusts and companies have owners too."}
+{"style":"quote","bg":"purple","quote":"It's just\nan ID check.","reply":"Famous last words."}
 ```
