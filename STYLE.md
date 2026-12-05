@@ -21,6 +21,7 @@ Every second post is a photo post; the posts in between alternate beige and purp
 - Always record `colour` (beige / purple / photo) in each `history` entry so the slot is never ambiguous.
 - **photo** = `photo` (full-bleed) and `split` (photo on top, purple panel below) – photo slots ALTERNATE: if the last photo-group post was `photo`, use `split`, and vice versa
 Rule: if the last post was beige or purple, today is **photo**. If the last post was a photo, today is the opposite of the most recent beige/purple post.
+The slot colour is decided FIRST and never changes for a format. Text-light accents only fill their own colour slot: `quote` fills a beige slot (always `bg: "light"`), `statement` fills a purple slot (`bg: "purple"` or `"vivid"`). They never replace a photo post and never break beige → photo → purple → photo.
 
 ## Formats and themes per slot (grid concepts)
 Each slot type has its own cycle in state/rotation.json. Use `next`, then advance it.
