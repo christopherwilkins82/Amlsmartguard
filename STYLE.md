@@ -15,10 +15,10 @@ So: purple → photo → light → photo → purple …
 
 ## Colour sequence (always first)
 The grid ALWAYS follows: **beige → photo → purple → photo → beige → photo → purple → photo …**
-Every second post is a full-bleed photo; the posts in between alternate beige and purple. Work out the next slot from `history` (oldest to newest) using these colour groups:
+Every second post is a photo post; the posts in between alternate beige and purple. Work out the next slot from `history` (oldest to newest) using these colour groups:
 - **beige** = `light`, `myth`, `carousel`
 - **purple** = `purple`, `bignum`, `redflag`
-- **photo** = `photo` (always full-bleed – don't use `split`)
+- **photo** = `photo` (full-bleed) and `split` (photo on top, purple panel below) – photo slots ALTERNATE: if the last photo-group post was `photo`, use `split`, and vice versa
 Rule: if the last post was beige or purple, today is **photo**. If the last post was a photo, today is the opposite of the most recent beige/purple post.
 
 ## Formats and themes per slot (grid concepts)
@@ -31,7 +31,7 @@ Each slot type has its own cycle in state/rotation.json. Use `next`, then advanc
   - `redflag` = **Red Flag** (pill "RED FLAG FRIDAY" on a Friday, otherwise "RED FLAG")
   - `bignum` = **Differentiator** with one verified figure (e.g. "60" seconds for a client ID check with IDVerse)
   - `purple` = **Value** checklist ("One service.\n*All of this.*" with `items`) or a single **FAQ** (alternate)
-- **Photo slot – `photo_cycle` (themes): value → news → what they don't tell you → value → differentiator → news**
+- **Photo slot – layout alternates `photo` / `split`; themes from `photo_cycle`: value → news → what they don't tell you → value → differentiator → news**
   - **News & AUSTRAC updates**: the freshest item for the sector (fallback: practical compliance scenario)
   - **Value**: e.g. "Still doing AML\n*in-house*?"
 Important AUSTRAC news (new guidance, enforcement action, deadlines) from the last 48 hours may replace any slot's theme (keep the slot's format; don't advance that cycle).
@@ -63,7 +63,8 @@ Value posts come from the slot cycles above (about 30% of posts) and talk about 
 **Rules:** don't say "cheaper", "cheapest", "lowest cost" or "better than other providers", and never name or picture a competitor. "All-in-one" and "one platform, one service" are fine – the website describes "One Platform. One Service. One Solution."
 
 ## Grid-concept formats
-- Purple group: `redflag`, `bignum`, `purple`. Beige group: `myth`, `carousel`, `light`. Photo group: `photo` (full-bleed only).
+- Purple group: `redflag`, `bignum`, `purple`. Beige group: `myth`, `carousel`, `light`. Photo group: `photo` (full-bleed) and `split` (alternate).
+- Split: `tag` pill names sector and theme (e.g. "Accounting • How we work"), headline 2 lines, sub 1–2 lines; the photo sits in the top half, so choose a photo whose subject reads well in a wide top crop.
 - Red Flag: one real-world warning sign for the sector, a 2-line "what to do" sub, never implying a red flag proves wrongdoing.
 - Big numbers must be verified figures from a primary source or the website.
 - Carousels: cover + 3–5 slides + CTA slide, published as one Instagram carousel.

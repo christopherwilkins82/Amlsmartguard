@@ -232,5 +232,6 @@
       "reason": "not on the Instagram grid (deleted)"
     }
   ],
-  "last_photo_tone": "light"
+  "last_photo_tone": "light",
+  "last_photo_layout": "photo"
 }
