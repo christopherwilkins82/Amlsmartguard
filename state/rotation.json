@@ -52,15 +52,9 @@
       "audience": "mixed"
     },
     {
-      "date": "2026-12-04",
-      "style": "light",
-      "headline": "Tranche 1. Tranche 2. What changed?",
-      "audience": "mixed"
-    },
-    {
       "date": "2026-12-05",
-      "style": "photo",
-      "colour": "photo",
+      "style": "light",
+      "colour": "beige",
       "audience": "accounting",
       "theme": "value",
       "headline": "Advising clients, or chasing alerts?",
@@ -70,7 +64,8 @@
         "#AccountingAustralia",
         "#CharteredAccountants",
         "#ComplianceTips"
-      ]
+      ],
+      "note": "Beige redo of the 2026-12-05 photo post, which the owner deleted because two photos ended up side by side."
     }
   ],
   "photo_history": [
@@ -109,17 +104,9 @@
       "shot": "close-up",
       "mood": "fresh green, bright",
       "pexels_id": "101808"
-    },
-    {
-      "date": "2026-12-05",
-      "category": "place",
-      "scene": "curved glass office building facade against pale blue sky",
-      "shot": "from below",
-      "mood": "cool blue",
-      "pexels_id": "4067525"
     }
   ],
-  "note": "history is oldest to newest. Colour sequence: beige -> photo -> purple -> photo ... Last post was photo; most recent beige/purple was light (beige), so next is purple.",
+  "note": "history is oldest to newest and must match the live Instagram grid. Colour sequence: beige -> photo -> purple -> photo ... Last post was beige (light), so next is photo, then purple.",
   "beige_cycle": {
     "order": [
       "myth",
@@ -146,5 +133,30 @@
       "news"
     ],
     "next": "news"
-  }
+  },
+  "removed_from_grid": [
+    {
+      "date": "2026-12-04",
+      "style": "light",
+      "headline": "Tranche 1. Tranche 2. What changed?",
+      "audience": "mixed",
+      "reason": "not on the Instagram grid (deleted)"
+    },
+    {
+      "date": "2026-12-05",
+      "style": "photo",
+      "colour": "photo",
+      "audience": "accounting",
+      "theme": "value",
+      "headline": "Advising clients, or chasing alerts?",
+      "hashtags": [
+        "#AMLSmartGuard",
+        "#CustomerDueDiligence",
+        "#AccountingAustralia",
+        "#CharteredAccountants",
+        "#ComplianceTips"
+      ],
+      "reason": "not on the Instagram grid (deleted)"
+    }
+  ]
 }
