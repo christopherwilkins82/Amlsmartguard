@@ -174,17 +174,25 @@
     "order": [
       "myth",
       "carousel",
+      "myth",
+      "carousel",
       "light"
     ],
-    "next": "myth"
+    "next": "myth",
+    "pos": 0,
+    "pos_note": "advance pos (pos+1 mod len) and set next = order[pos]"
   },
   "purple_cycle": {
     "order": [
       "redflag",
       "bignum",
+      "redflag",
+      "bignum",
       "purple"
     ],
-    "next": "bignum"
+    "next": "bignum",
+    "pos": 1,
+    "pos_note": "advance pos (pos+1 mod len) and set next = order[pos]"
   },
   "photo_cycle": {
     "order": [
@@ -223,5 +231,6 @@
       ],
       "reason": "not on the Instagram grid (deleted)"
     }
-  ]
+  ],
+  "last_photo_tone": "light"
 }

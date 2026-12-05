@@ -23,11 +23,11 @@ Rule: if the last post was beige or purple, today is **photo**. If the last post
 
 ## Formats and themes per slot (grid concepts)
 Each slot type has its own cycle in state/rotation.json. Use `next`, then advance it.
-- **Beige slot – `beige_cycle`: myth → carousel → light**
+- **Beige slot – `beige_cycle`: myth → carousel → myth → carousel → light** (concept formats 4 times out of 5)
   - `myth` = **Myth vs fact**
   - `carousel` = alternates **FAQ** ("*3 questions*\nwe hear from\n<sector>.") and a **value list** ("*5 things*\nyour AML service\nshould cover.")
   - `light` = **What they don't tell you** or a single **FAQ** (alternate)
-- **Purple slot – `purple_cycle`: redflag → bignum → purple**
+- **Purple slot – `purple_cycle`: redflag → bignum → redflag → bignum → purple** (concept formats 4 times out of 5)
   - `redflag` = **Red Flag** (pill "RED FLAG FRIDAY" on a Friday, otherwise "RED FLAG")
   - `bignum` = **Differentiator** with one verified figure (e.g. "60" seconds for a client ID check with IDVerse)
   - `purple` = **Value** checklist ("One service.\n*All of this.*" with `items`) or a single **FAQ** (alternate)
@@ -129,6 +129,7 @@ Record each photo in `photo_history` with category, scene, shot, mood and Pexels
 **Quality rules.**
 - Editorial, natural light, calm and premium. People are never shown as suspects or criminals.
 - The subject sits on the right; the left 55% must be calm (wall, sky, mist, sand, blurred background) so text reads. `tone` is `dark` for dark photos (white text) and `light` for light photos (purple text). Landscapes may be mirrored with `"flip": true` to put the calm side on the left; never flip people or anything with text.
+- **Photo tone alternates:** if the last photo post used `"tone":"light"`, use `"tone":"dark"` (white text) and vice versa, and pick a photo that suits it (a light/airy photo for light tone, a richer mid-tone daylight photo for dark tone). A light-tone photo fades into cream, so too many in a row make photo slots look like beige tiles.
 - Photo posts must clearly read as PHOTOS in the grid (so the beige/photo/purple pattern is visible): avoid very dark or night shots that turn into a dark purple tile; prefer daylight, mid-to-bright images.
 - The renderer prints a text-area check. If it says TOO BUSY, change `focus_x`, `tone`, `flip` or the photo.
 - No readable screens, documents, signs, logos, brand names, flags, currency notes or public figures.
