@@ -195,7 +195,9 @@
       "differentiator",
       "news"
     ],
-    "next": "value"
+    "next": "value",
+    "pos": 3,
+    "pos_note": "'value' appears twice in order; pos is the index of next in order, so advance pos (pos+1 mod 6) rather than order.index(next)."
   },
   "removed_from_grid": [
     {
