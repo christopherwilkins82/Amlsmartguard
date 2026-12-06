@@ -78,11 +78,13 @@ def rich_layout(text, size, max_w, gap=1.28):
         lines, cur, cw = [], [], 0
         for w, hl in out:
             ww = f.getlength(w) + (size * 0.44 if hl else 0)
-            if cur and cw + sp + ww > max_w:
+            gap = 0 if (cur and hl and cur[-1][1]) else sp      # touching boxes read as one highlight
+            if cur and cw + gap + ww > max_w:
                 lines.append((cur, cw))
                 cur, cw = [], 0
-            cur.append((w, hl, cw + (sp if cur else 0), ww))
-            cw += (sp if len(cur) > 1 else 0) + ww
+                gap = sp
+            cur.append((w, hl, cw + (gap if cur else 0), ww))
+            cw += (gap if len(cur) > 1 else 0) + ww
         lines.append((cur, cw))
         return lines
     return cached(("rl", text, size, max_w), mk)
@@ -255,6 +257,8 @@ def s_reality(fr, t, s):
 
 def s_big(fr, t, s):
     a = fade(t, s["at"], s["until"], 0.0, 0.18)
+    if s.get("confetti_at"):
+        confetti(fr, t, s["confetti_at"])
     y = s.get("y", 760)
     if s.get("small"):
         p = R.prog(t, s["at"], 0.25)
@@ -423,6 +427,52 @@ def s_check(fr, t, s):
                 R.paste_c(fr, ring, ox + 60, oy + 10, a=a * (1 - tp))
 
 
+def tick_badge(d=64):
+    def mk():
+        ss = 4
+        im = Image.new("RGBA", (d * ss, d * ss), (0, 0, 0, 0))
+        dr = ImageDraw.Draw(im)
+        dr.ellipse([0, 0, d * ss - 1, d * ss - 1], fill=PURPLE + (255,))
+        c = d * ss
+        dr.line([(0.28 * c, 0.52 * c), (0.44 * c, 0.68 * c), (0.73 * c, 0.36 * c)], fill=(255, 255, 255, 255), width=int(0.11 * c), joint="curve")
+        return im.resize((d, d), Image.LANCZOS)
+    return cached(("tick", d), mk)
+
+
+def s_spec(fr, t, s):
+    """App-style 'what's included' card: title, progress bar that fills, rows that tick in one by one."""
+    a = fade(t, s["at"], s["until"], 0.25, 0.2)
+    rows = s["rows"]
+    cx, cy = W / 2, s.get("y", 960)
+    cw = 900
+    ch = 200 + len(rows) * 96 + 40
+    pk = R.eo3(R.prog(t, s["at"], 0.45))
+    if s.get("title"):
+        R.paste_c(fr, pill(s["title"], 32, (255, 255, 255), DEEP), cx, cy - ch / 2 - 90, a=a * pk)
+    R.paste_c(fr, shadow_card(cw, ch), cx, cy + (1 - pk) * 120, a=a)
+    x0, y0 = cx - cw / 2 + 60, cy - ch / 2 + (1 - pk) * 120
+    done = sum(1 for r in rows if t >= r[0])
+    frac = R.clamp((done + R.prog(t, rows[min(done, len(rows) - 1)][0], 0.3) * 0) / len(rows))
+    bw = cw - 120
+    R.paste_c(fr, D.rrect_sprite(bw, 12, 6, (230, 214, 255)), x0 + bw / 2, y0 + 70, a=a)
+    if frac > 0:
+        fw = max(2, int(bw * frac))
+        R.paste_c(fr, D.rrect_sprite(fw, 12, 6, PURPLE), x0 + fw / 2, y0 + 70, a=a)
+    if s.get("head"):
+        D.paste_l(fr, R.tsprite(s["head"], "Bold", 56, INK), x0, y0 + 145, a=a)
+    for i, (ti, text) in enumerate(rows):
+        p = R.prog(t, ti, 0.3)
+        if p <= 0:
+            continue
+        ry = y0 + 240 + i * 96
+        bk = R.clamp(R.back(p, 2.2), 0, 1.2)
+        R.paste_c(fr, tick_badge(60), x0 + 30, ry, a=a, s=max(0.01, bk))
+        sz = 40
+        while R.font("Bold", sz).getlength(text) > bw - 90 and sz > 28:
+            sz -= 2
+        D.paste_l(fr, R.tsprite(text, "Bold", sz, INK), x0 + 82 + (1 - R.eo3(p)) * 40, ry + 2, a=a * min(1, p * 2))
+
+
 def confetti(fr, t, t0, n=140, seed=5):
     p = t - t0
     if p < 0 or p > 2.4:
@@ -456,16 +506,21 @@ def s_score(fr, t, s):
         return
     lab = R.tsprite(s["label"], "Medium", 36, (120, 100, 150))
     R.paste_c(fr, lab, cx, cy - 210, a=a)
-    k = R.eo3(R.prog(t, s["at"] + 0.3, s.get("count_dur", 1.0)))
-    v = int(round(s["from"] + (s["to"] - s["from"]) * k))
-    big = R.tsprite(f"{v}", "Bold", 230, PURPLE)
+    if s.get("text"):
+        kk = R.clamp(R.back(R.prog(t, s["at"] + 0.3, 0.45), 2.0), 0, 1.15)
+        big = R.tsprite(s["text"], "Bold", s.get("text_size", 200), PURPLE)
+        big = big.resize((max(1, int(big.width * max(0.01, kk))), max(1, int(big.height * max(0.01, kk)))), Image.LANCZOS) if kk < 0.999 or kk > 1.001 else big
+    else:
+        k = R.eo3(R.prog(t, s["at"] + 0.3, s.get("count_dur", 1.0)))
+        v = int(round(s["from"] + (s["to"] - s["from"]) * k))
+        big = R.tsprite(f"{v}", "Bold", 230, PURPLE)
     of = R.tsprite(s.get("of", ""), "Bold", 80, DEEP)
     tw = big.width + of.width - 20
     R.paste_c(fr, big, cx - tw / 2 + big.width / 2, cy - 40, a=a)
     if s.get("of"):
         R.paste_c(fr, of, cx - tw / 2 + big.width - 10 + of.width / 2, cy + 20, a=a)
     if s.get("line"):
-        la = R.prog(t, s["at"] + 0.3 + s.get("count_dur", 1.0), 0.35)
+        la = R.prog(t, s["at"] + 0.3 + (0.5 if s.get("text") else s.get("count_dur", 1.0)), 0.35)
         ln = R.tsprite(s["line"], "Bold", 48, INK, 780)
         R.paste_c(fr, ln, cx, cy + 170, a=a * la)
     if s.get("note"):
@@ -534,6 +589,10 @@ def compose(src, t, u, shot, ctx):
             s_check(fr, t, s)
         elif k == "score":
             s_score(fr, t, s)
+        elif k == "spec":
+            s_spec(fr, t, s)
+        elif k == "big" and s.get("confetti_at"):
+            pass
     for fl in ctx.spec.get("flashes", []):
         p = R.prog(t, fl, 0.28)
         if 0 < p < 1:
@@ -732,10 +791,19 @@ def sfx(ctx):
                 add(st["at"], whoosh(0.2), 0.35)
                 if "tap_at" in st:
                     add(st["tap_at"], pop(760, 0.09), 0.85)
-        if s["kind"] == "score":
+        if s["kind"] == "spec":
+            for i, (ti, _) in enumerate(s["rows"]):
+                add(ti, pop(600 + 60 * i, 0.1), 0.85)
+        if s["kind"] == "big" and s.get("confetti_at"):
+            add(s["confetti_at"], ding(), 0.7)
+            add(s["confetti_at"], whoosh(0.35), 0.5)
+        if s["kind"] == "score" and s.get("text"):
             add(s["at"] + 0.05, pop(520), 0.8)
-            for k in range(s["to"] - s["from"]):
-                add(s["at"] + 0.3 + s.get("count_dur", 1.0) * (k + 1) / max(1, s["to"] - s["from"]), tick(), 0.7)
+            add(s["at"] + 0.35, pop(820, 0.1), 0.8)
+        if s["kind"] == "score" and not s.get("text"):
+            add(s["at"] + 0.05, pop(520), 0.8)
+            for k in range(min(30, s["to"] - s["from"])):
+                add(s["at"] + 0.3 + s.get("count_dur", 1.0) * (k + 1) / max(1, min(30, s["to"] - s["from"])), tick(), 0.7)
             add(s.get("confetti_at", s["at"] + 1.3), ding(), 0.7)
             add(s.get("confetti_at", s["at"] + 1.3), whoosh(0.35), 0.5)
         if s["kind"] == "end":

@@ -1,0 +1,172 @@
+{
+ "out": "AMLSG_Reel_example_The-AML-Smart-Guard-standard.mp4",
+ "duration": 28.5,
+ "clips_dir": "clips",
+ "tag_until": 25.6,
+ "flashes": [
+  2.8
+ ],
+ "shakes": [
+  {
+   "at": 2.8,
+   "dur": 0.3,
+   "amp": 18
+  }
+ ],
+ "music": {
+  "bpm": 118,
+  "drop": 2.8
+ },
+ "shots": [
+  {
+   "start": 0.0,
+   "clip": "clip_8632594.mp4",
+   "src0": 0.5,
+   "zoom": [
+    1.0,
+    1.06
+   ]
+  },
+  {
+   "start": 2.8,
+   "bg": "light"
+  },
+  {
+   "start": 23.8,
+   "clip": "clip_6563807.mp4",
+   "src0": 3.0,
+   "fx": 0.42,
+   "zoom": [
+    1.0,
+    1.06
+   ]
+  },
+  {
+   "start": 25.6,
+   "bg": "light"
+  }
+ ],
+ "scenes": [
+  {
+   "kind": "ev",
+   "at": 0.0,
+   "until": 2.8,
+   "y": 355,
+   "top": "Meet the team behind your AML.",
+   "label": "ACCOUNTANTS",
+   "label_style": "purple",
+   "big": "Our leaders include a former *AUSTRAC CEO.*",
+   "size": 88
+  },
+  {
+   "kind": "big",
+   "dark": true,
+   "at": 2.8,
+   "until": 4.95,
+   "y": 760,
+   "text": "This is the",
+   "size": 84,
+   "text2": "*AML Smart Guard standard.*",
+   "text2_at": 3.3,
+   "size2": 100
+  },
+  {
+   "kind": "spec",
+   "at": 5.0,
+   "until": 12.55,
+   "y": 980,
+   "title": "TRULY END-TO-END",
+   "head": "One service covers:",
+   "rows": [
+    [
+     5.7,
+     "Risk assessment + AML/CTF program"
+    ],
+    [
+     6.75,
+     "KYC, KYB and beneficial owners"
+    ],
+    [
+     7.8,
+     "PEP, sanctions + adverse media"
+    ],
+    [
+     8.85,
+     "Ongoing monitoring + alerts"
+    ],
+    [
+     9.9,
+     "Our team investigates alerts"
+    ],
+    [
+     10.95,
+     "Staff training + reporting"
+    ]
+   ]
+  },
+  {
+   "kind": "score",
+   "at": 12.6,
+   "until": 15.35,
+   "y": 960,
+   "label": "Client ID verification",
+   "from": 0,
+   "to": 60,
+   "of": " sec",
+   "count_dur": 0.9,
+   "line": "Powered by IDVerse.",
+   "confetti_at": 999
+  },
+  {
+   "kind": "score",
+   "at": 15.4,
+   "until": 18.15,
+   "y": 960,
+   "label": "Platform powered by",
+   "text": "LexisNexis",
+   "text_size": 130,
+   "line": "Risk Solutions: a global leader in financial crime technology.",
+   "confetti_at": 999
+  },
+  {
+   "kind": "score",
+   "at": 18.2,
+   "until": 20.95,
+   "y": 960,
+   "label": "Support",
+   "text": "24/7",
+   "text_size": 220,
+   "line": "Real people to turn to, not just software.",
+   "confetti_at": 999
+  },
+  {
+   "kind": "big",
+   "dark": true,
+   "at": 21.0,
+   "until": 23.75,
+   "y": 740,
+   "size": 104,
+   "text": "One Platform. One Service. *One Solution.*",
+   "confetti_at": 21.9
+  },
+  {
+   "kind": "big",
+   "at": 23.8,
+   "until": 25.55,
+   "y": 1040,
+   "cx": 490,
+   "max_w": 820,
+   "size": 80,
+   "text": "We worry about AML. You focus on *clients.*"
+  },
+  {
+   "kind": "end",
+   "dark": true,
+   "at": 25.6,
+   "until": 28.5,
+   "y": 560,
+   "text": "Book a free 15-minute *AML check-in.*",
+   "logo_at": 26.6
+  }
+ ]
+}
