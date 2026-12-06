@@ -41,7 +41,7 @@ def word_sprite(word, size, hl, color=WHITE, wt="Bold"):
             d = ImageDraw.Draw(im)
             d.rounded_rectangle([20, 20 + int(size * 0.10), w - 20, h - 20 - int(size * 0.02)], radius=int(size * 0.22),
                                 fill=PURPLE + (255,))
-        else:
+        elif sum(color) > 400:
             m = Image.new("L", (w, h), 0)
             ImageDraw.Draw(m).text((20, 20 + pady), word, font=f, fill=200)
             m = m.filter(ImageFilter.GaussianBlur(size * 0.10))
@@ -88,7 +88,7 @@ def rich_layout(text, size, max_w, gap=1.28):
     return cached(("rl", text, size, max_w), mk)
 
 
-def draw_rich(fr, t, text, size, cx, y, max_w, t0, a=1.0, stagger=0.055, gap=1.28, center=True, x0=None):
+def draw_rich(fr, t, text, size, cx, y, max_w, t0, a=1.0, stagger=0.055, gap=1.28, center=True, x0=None, color=WHITE):
     """Word-pop text: each word scales in with a little overshoot, staggered. Returns block height."""
     lines = rich_layout(text, size, max_w)
     lh = size * gap
@@ -100,7 +100,7 @@ def draw_rich(fr, t, text, size, cx, y, max_w, t0, a=1.0, stagger=0.055, gap=1.2
             p = R.prog(t, tw, 0.32)
             if p > 0:
                 s = max(0.01, 0.55 + 0.45 * R.back(p, 2.2)) if p < 1 else 1.0
-                sp = word_sprite(w, size, hl)
+                sp = word_sprite(w, size, hl, WHITE if hl else color)
                 R.paste_c(fr, sp, left + x + ww / 2, y + li * lh + lh / 2, a=a * min(1, p * 2.5), s=s)
             k += 1
     return len(lines) * lh
@@ -258,12 +258,13 @@ def s_big(fr, t, s):
     y = s.get("y", 760)
     if s.get("small"):
         p = R.prog(t, s["at"], 0.25)
-        sp = word_sprite(s["small"], 60, False, T3)
+        sp = word_sprite(s["small"], 60, False, PURPLE if s.get("dark") else T3)
         R.paste_c(fr, sp, s.get("cx", W / 2), y - 70, a=a * p, s=0.8 + 0.2 * R.eo3(p))
     cx = s.get("cx", W / 2)
-    hgt = draw_rich(fr, t, s["text"], s.get("size", 92), cx, y, s.get("max_w", 940), s["at"] + s.get("delay", 0.08), a=a)
+    col = INK if s.get("dark") else WHITE
+    hgt = draw_rich(fr, t, s["text"], s.get("size", 92), cx, y, s.get("max_w", 940), s["at"] + s.get("delay", 0.08), a=a, color=col)
     if s.get("text2"):
-        draw_rich(fr, t, s["text2"], s.get("size2", 84), cx, y + hgt + 30, s.get("max_w", 940), s["text2_at"], a=a)
+        draw_rich(fr, t, s["text2"], s.get("size2", 84), cx, y + hgt + 30, s.get("max_w", 940), s["text2_at"], a=a, color=col)
 
 
 def s_poll(fr, t, s, ctx):
@@ -321,14 +322,154 @@ def s_end(fr, t, s):
     p = R.prog(t, s["at"] + 0.05, 0.45)
     if p > 0:
         R.paste_c(fr, send_icon(150), W / 2, y, a=a * min(1, p * 2), s=max(0.01, R.back(p, 2.2)))
-    hgt = draw_rich(fr, t, s["text"], 86, W / 2, y + 120, 940, s["at"] + 0.25, a=a)
+    hgt = draw_rich(fr, t, s["text"], 86, W / 2, y + 120, 940, s["at"] + 0.25, a=a, color=INK if s.get("dark") else WHITE)
     lp = R.prog(t, s["logo_at"], 0.4)
     if lp > 0:
-        wm = R.tsprite("AML SMART GUARD", "Bold", 64, WHITE, None, 8)
+        wm = R.tsprite("AML SMART GUARD", "Bold", 64, DEEP if s.get("dark") else WHITE, None, 8)
         ly = y + 120 + hgt + 150
         R.paste_c(fr, D.rrect_sprite(wm.width + 60, 4, 2, PURPLE), W / 2, ly - 70, a=a * lp)
         R.paste_c(fr, wm, W / 2, ly + (1 - R.eo3(lp)) * 30, a=a * lp)
-        R.paste_c(fr, R.tsprite(s.get("sub", "amlsmartguard.com.au"), "Medium", 40, T3), W / 2, ly + 78, a=a * R.prog(t, s["logo_at"] + 0.2, 0.4))
+        R.paste_c(fr, R.tsprite(s.get("sub", "amlsmartguard.com.au"), "Medium", 40, PURPLE if s.get("dark") else T3), W / 2, ly + 78, a=a * R.prog(t, s["logo_at"] + 0.2, 0.4))
+
+
+# ------------------------------------------------------------------ light "product demo" scenes (inspired by app-style ads)
+LIGHT_BG = (246, 239, 235)
+
+
+def light_bg():
+    def mk():
+        im = Image.new("RGB", (W, H), LIGHT_BG)
+        g = Image.new("L", (W, H), 0)
+        d = ImageDraw.Draw(g)
+        d.ellipse([W * 0.35, H * 0.55, W * 1.35, H * 1.15], fill=120)
+        d.ellipse([-W * 0.5, -H * 0.1, W * 0.45, H * 0.35], fill=70)
+        g = g.filter(ImageFilter.GaussianBlur(160))
+        im.paste(Image.new("RGB", (W, H), (214, 186, 255)), (0, 0), g)
+        return im
+    return cached("lightbg", mk)
+
+
+def shadow_card(w, h, r=44):
+    def mk():
+        pad = 60
+        im = Image.new("RGBA", (w + 2 * pad, h + 2 * pad), (0, 0, 0, 0))
+        m = Image.new("L", im.size, 0)
+        ImageDraw.Draw(m).rounded_rectangle([pad, pad + 18, pad + w, pad + h + 18], radius=r, fill=70)
+        m = m.filter(ImageFilter.GaussianBlur(26))
+        sh = Image.new("RGBA", im.size, (65, 12, 140, 0))
+        sh.putalpha(m)
+        im = Image.alpha_composite(im, sh)
+        card = D.rrect_sprite(w, h, r, (255, 255, 255))
+        im.paste(card, (pad, pad), card)
+        return im
+    return cached(("scard", w, h, r), mk)
+
+
+def option_pill(text, selected, w=360, h=96):
+    def mk():
+        if selected:
+            im = D.rrect_sprite(w, h, h // 2, PURPLE).copy()
+            col = WHITE
+        else:
+            im = D.rrect_sprite(w, h, h // 2, (242, 232, 255)).copy()
+            col = DEEP
+        sp = R.tsprite(text, "Bold", 38, col)
+        im.paste(sp, ((w - sp.width) // 2, (h - sp.height) // 2 + 2), sp)
+        return im
+    return cached(("opt", text, selected, w, h), mk)
+
+
+def s_check(fr, t, s):
+    """App-style quiz card: progress bar, 'Step n of N', question, two answer pills, a tap that picks one."""
+    a = fade(t, s["at"], s["until"], 0.25, 0.2)
+    steps = s["steps"]
+    cur = max([i for i, st in enumerate(steps) if t >= st["at"]] or [0])
+    st = steps[cur]
+    cx, cy = W / 2, s.get("y", 1020)
+    cw, ch = 900, 640
+    pk = R.eo3(R.prog(t, s["at"], 0.45))
+    if s.get("title"):
+        R.paste_c(fr, pill(s["title"], 32, (255, 255, 255), DEEP), cx, cy - ch / 2 - 90, a=a * pk)
+    R.paste_c(fr, shadow_card(cw, ch), cx, cy + (1 - pk) * 120, a=a)
+    x0, y0 = cx - cw / 2 + 60, cy - ch / 2 + (1 - pk) * 120
+    n = len(steps)
+    sw = (cw - 120 - (n - 1) * 14) / n
+    for i in range(n):
+        fill = 1.0 if i < cur else (R.eo3(R.prog(t, st["at"], 0.35)) if i == cur else 0.0)
+        R.paste_c(fr, D.rrect_sprite(int(sw), 12, 6, (230, 214, 255)), x0 + i * (sw + 14) + sw / 2, y0 + 70, a=a)
+        if fill > 0:
+            fw = max(2, int(sw * fill))
+            R.paste_c(fr, D.rrect_sprite(fw, 12, 6, PURPLE), x0 + i * (sw + 14) + fw / 2, y0 + 70, a=a)
+    sa = R.eo3(R.prog(t, st["at"], 0.3))
+    slide = (1 - sa) * 60
+    lab = R.tsprite(f"Step {cur + 1} of {n}" + (f"  ·  {st['label']}" if st.get("label") else ""), "Medium", 32, (120, 100, 150))
+    D.paste_l(fr, lab, x0 + slide, y0 + 140, a=a * sa)
+    qf = R.font("Bold", 58)
+    for li, line in enumerate(R.wrap(st["q"], qf, cw - 120)):
+        D.paste_l(fr, R.tsprite(line, "Bold", 58, INK), x0 + slide, y0 + 225 + li * 72, a=a * sa)
+    opts = st.get("options", s.get("options", ["My team", "My provider"]))
+    picked = t >= st.get("tap_at", 1e9)
+    for j, o in enumerate(opts):
+        sel = picked and j == st.get("pick", 0)
+        ox = cx - 195 + j * 390
+        oy = y0 + ch - 120
+        bump = 1.0 + 0.08 * math.sin(math.pi * R.clamp((t - st.get("tap_at", 1e9)) / 0.25)) if sel else 1.0
+        R.paste_c(fr, option_pill(o, sel), ox + slide, oy, a=a * sa, s=bump)
+        if j == st.get("pick", 0):
+            tp = R.prog(t, st.get("tap_at", 1e9) - 0.25, 0.5)
+            if 0 < tp < 1:
+                rr = int(70 + 60 * tp)
+                ring = cached(("ring", rr), lambda: D.rrect_sprite(rr, rr, rr // 2, (20, 14, 30), alpha=70))
+                R.paste_c(fr, ring, ox + 60, oy + 10, a=a * (1 - tp))
+
+
+def confetti(fr, t, t0, n=140, seed=5):
+    p = t - t0
+    if p < 0 or p > 2.4:
+        return
+    rng = np.random.default_rng(seed)
+    cols = [PURPLE, DEEP, T3, (20, 14, 30), (204, 165, 255)]
+    d = ImageDraw.Draw(fr)
+    for i in range(n):
+        x0 = rng.uniform(0.1, 0.9) * W
+        vx = rng.uniform(-420, 420)
+        vy = rng.uniform(-1500, -700)
+        x = x0 + vx * p
+        y = H * 0.80 + vy * p + 1300 * p * p
+        sz = rng.uniform(10, 22)
+        ang = rng.uniform(0, 6.28) + p * rng.uniform(-8, 8)
+        if not (0 <= x < W and 0 <= y < H):
+            continue
+        c = cols[i % len(cols)]
+        dx, dy = math.cos(ang) * sz, math.sin(ang) * sz * 0.45
+        d.polygon([(x - dx, y - dy), (x + dx * 0.2, y - dy * 1.6), (x + dx, y + dy), (x - dx * 0.2, y + dy * 1.6)], fill=c)
+
+
+def s_score(fr, t, s):
+    """Result card: label, a counting number (e.g. 4 of 6), a line, then confetti."""
+    a = fade(t, s["at"], s["until"], 0.2, 0.2)
+    cx, cy = W / 2, s.get("y", 900)
+    pk = R.clamp(R.back(R.prog(t, s["at"], 0.5), 1.8), 0, 1.1)
+    confetti(fr, t, s.get("confetti_at", s["at"] + 1.3))
+    R.paste_c(fr, shadow_card(900, 620), cx, cy, a=a, s=max(0.01, pk))
+    if pk < 0.95:
+        return
+    lab = R.tsprite(s["label"], "Medium", 36, (120, 100, 150))
+    R.paste_c(fr, lab, cx, cy - 210, a=a)
+    k = R.eo3(R.prog(t, s["at"] + 0.3, s.get("count_dur", 1.0)))
+    v = int(round(s["from"] + (s["to"] - s["from"]) * k))
+    big = R.tsprite(f"{v}", "Bold", 230, PURPLE)
+    of = R.tsprite(s.get("of", ""), "Bold", 80, DEEP)
+    tw = big.width + of.width - 20
+    R.paste_c(fr, big, cx - tw / 2 + big.width / 2, cy - 40, a=a)
+    if s.get("of"):
+        R.paste_c(fr, of, cx - tw / 2 + big.width - 10 + of.width / 2, cy + 20, a=a)
+    if s.get("line"):
+        la = R.prog(t, s["at"] + 0.3 + s.get("count_dur", 1.0), 0.35)
+        ln = R.tsprite(s["line"], "Bold", 48, INK, 780)
+        R.paste_c(fr, ln, cx, cy + 170, a=a * la)
+    if s.get("note"):
+        R.paste_c(fr, R.tsprite(s["note"], "Medium", 28, (140, 120, 170)), cx, cy + 270, a=a * R.prog(t, s["at"] + 0.8, 0.4))
 
 
 # ------------------------------------------------------------------ whole frame
@@ -348,25 +489,32 @@ def compose(src, t, u, shot, ctx):
     if shot.get("punch", True) and shot["start"] > 0:
         z *= 1 + 0.10 * (1 - R.eo3(R.clamp(lt / 0.32)))
     dx, dy = shake_off(t, ctx)
-    ww, hh = SW / z, SH / z
-    cx, cy = SW / 2 + dx * SW / W / z, SH / 2 + dy * SH / H / z
-    box = (cx - ww / 2, cy - hh / 2, cx + ww / 2, cy + hh / 2)
-    fr = src.resize((W, H), Image.BICUBIC, box=box)
-    blur = shot.get("blur")
+    light = shot.get("bg") == "light"
+    if light:
+        fr = light_bg().copy()
+        if dx or dy:
+            fr = fr.transform((W, H), Image.AFFINE, (1, 0, -dx, 0, 1, -dy), resample=Image.BILINEAR, fillcolor=LIGHT_BG)
+    else:
+        ww, hh = SW / z, SH / z
+        cx, cy = SW / 2 + dx * SW / W / z, SH / 2 + dy * SH / H / z
+        box = (cx - ww / 2, cy - hh / 2, cx + ww / 2, cy + hh / 2)
+        fr = src.resize((W, H), Image.BICUBIC, box=box)
+    blur = None if light else shot.get("blur")
     if blur:
         k = R.eo3(R.prog(t, blur, 0.4))
         fr = D.blurred_dark(fr, k)
-    g = D.grad_overlay()
-    fr.paste(g, (0, 0), g)
+    if not light:
+        g = D.grad_overlay()
+        fr.paste(g, (0, 0), g)
     dim = 0.0
     for s in ctx.scenes:
         if s["kind"] in ("ev", "reality", "big") and s["at"] - 0.01 <= t <= s["until"] + 0.01:
             dim = max(dim, s.get("dim", 0.28) * fade(t, s["at"], s["until"], 0.15 if s["at"] > 0 else 0, 0.15))
-    if dim > 0:
+    if dim > 0 and not light:
         fr = Image.blend(fr, Image.new("RGB", (W, H), (14, 6, 28)), dim)
     if t < ctx.spec.get("tag_until", 99):
         tag = D.spr("AML SMART GUARD", "Bold", 26, WHITE, spacing=8)
-        R.paste_c(fr, D.rrect_sprite(tag.width + 40, 50, 25, (18, 8, 36), alpha=140), W / 2, 280)
+        R.paste_c(fr, D.rrect_sprite(tag.width + 40, 50, 25, DEEP if light else (18, 8, 36), alpha=230 if light else 140), W / 2, 280)
         R.paste_c(fr, tag, W / 2, 280, a=0.95)
     for s in ctx.scenes:
         if not (s["at"] - 0.01 <= t <= s["until"] + 0.01):
@@ -382,6 +530,10 @@ def compose(src, t, u, shot, ctx):
             s_poll(fr, t, s, ctx)
         elif k == "end":
             s_end(fr, t, s)
+        elif k == "check":
+            s_check(fr, t, s)
+        elif k == "score":
+            s_score(fr, t, s)
     for fl in ctx.spec.get("flashes", []):
         p = R.prog(t, fl, 0.28)
         if 0 < p < 1:
@@ -397,7 +549,8 @@ def render_shot(args):
     shot = ctx.shots[i]
     n = shot["n1"] - shot["n0"]
     fsz = SW * SH * 3
-    dec = subprocess.Popen(D.src_cmd(shot, ctx, n), stdout=subprocess.PIPE, bufsize=fsz * 2)
+    light = shot.get("bg") == "light"
+    dec = None if light else subprocess.Popen(D.src_cmd(shot, ctx, n), stdout=subprocess.PIPE, bufsize=fsz * 2)
     tmp = out + ".tmp.mp4"
     enc = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
                             "-i", "-", "-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p", "-c:v", "libx264",
@@ -405,19 +558,23 @@ def render_shot(args):
                             "-color_trc", "bt709", "-r", str(FPS), "-g", "30", "-an", "-f", "mp4", tmp], stdin=subprocess.PIPE)
     last = None
     for f in range(n):
-        raw = dec.stdout.read(fsz)
-        if len(raw) < fsz:
-            raw = last
-            if raw is None:
-                raise RuntimeError(f"no frames decoded for shot {i} ({shot['clip']})")
-        last = raw
-        src = Image.frombuffer("RGB", (SW, SH), raw, "raw", "RGB", 0, 1)
+        if light:
+            src = None
+        else:
+            raw = dec.stdout.read(fsz)
+            if len(raw) < fsz:
+                raw = last
+                if raw is None:
+                    raise RuntimeError(f"no frames decoded for shot {i} ({shot['clip']})")
+            last = raw
+            src = Image.frombuffer("RGB", (SW, SH), raw, "raw", "RGB", 0, 1)
         t = (shot["n0"] + f) / FPS
         enc.stdin.write(compose(src, t, f / max(1, n - 1), shot, ctx).tobytes())
     enc.stdin.close()
     enc.wait()
-    dec.stdout.close()
-    dec.wait()
+    if dec:
+        dec.stdout.close()
+        dec.wait()
     os.rename(tmp, out)
     return out
 
@@ -570,6 +727,17 @@ def sfx(ctx):
                 add(s["type_at"] + (s["type_until"] - s["type_at"] - 0.1) * k / len(s["word"]), tick(), 0.6)
             add(s["post_at"], pop(880, 0.1), 0.9)
             add(s["post_at"] + 0.1, ding(), 0.55)
+        if s["kind"] == "check":
+            for st in s["steps"]:
+                add(st["at"], whoosh(0.2), 0.35)
+                if "tap_at" in st:
+                    add(st["tap_at"], pop(760, 0.09), 0.85)
+        if s["kind"] == "score":
+            add(s["at"] + 0.05, pop(520), 0.8)
+            for k in range(s["to"] - s["from"]):
+                add(s["at"] + 0.3 + s.get("count_dur", 1.0) * (k + 1) / max(1, s["to"] - s["from"]), tick(), 0.7)
+            add(s.get("confetti_at", s["at"] + 1.3), ding(), 0.7)
+            add(s.get("confetti_at", s["at"] + 1.3), whoosh(0.35), 0.5)
         if s["kind"] == "end":
             add(s["at"] + 0.05, pop(700), 0.8)
             add(s["logo_at"], ding(), 0.6)
@@ -603,8 +771,11 @@ def cmd_frames(spec_path, times):
         f = int(round(t * FPS))
         shot = next((s for s in ctx.shots if s["n0"] <= f < s["n1"]), ctx.shots[-1])
         local = (f - shot["n0"]) / FPS
-        raw = subprocess.run(D.src_cmd(shot, ctx, 1, t0=local, one=True), capture_output=True).stdout
-        src = Image.frombuffer("RGB", (SW, SH), raw, "raw", "RGB", 0, 1)
+        if shot.get("bg") == "light":
+            src = None
+        else:
+            raw = subprocess.run(D.src_cmd(shot, ctx, 1, t0=local, one=True), capture_output=True).stdout
+            src = Image.frombuffer("RGB", (SW, SH), raw, "raw", "RGB", 0, 1)
         fr = compose(src, f / FPS, (f - shot["n0"]) / max(1, shot["n1"] - shot["n0"] - 1), shot, ctx)
         p = os.path.join(wd, f"v_{t:06.2f}.png")
         fr.save(p)
@@ -619,6 +790,8 @@ def cmd_render(spec_path):
         shutil.rmtree(wd)
     os.makedirs(wd)
     for s in ctx.shots:
+        if s.get("bg"):
+            continue
         path = os.path.join(base, spec.get("clips_dir", "clips"), s["clip"])
         d = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path],
                                  capture_output=True, text=True).stdout.strip() or 0)

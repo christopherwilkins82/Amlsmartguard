@@ -16,6 +16,13 @@ Style: lively, fast, text-driven, real stock footage, synthesised music and soun
   6. An interaction prompt with a one-character answer (comment a number, A or B, true or false) using the `poll` scene.
   7. A share prompt in the `end` scene ("Send this to the [role] who...").
 
+## 1b. Competitor learnings (a competitor's paid Reel, reviewed 6 Dec 2026)
+It was an all-motion-graphics ad: white/lilac canvas, one brand purple, a 3D mascot and 3D icons, kinetic type with a small icon inline, then a step-by-step "check" in an app-style card (progress bar, "Step 4 of 6", sliders and inputs), a result number that counts up, a confetti burst, and an end card that loops. The hook spoke to a specific moment of regret for people who already have a provider ("rushed it in July").
+Borrow: the switcher hook aimed at businesses that already set up AML; the interactive "check" that walks through steps and ends on a result; count-up numbers + confetti as the payoff; clean light canvas for UI moments; one simple ask.
+Don't borrow: prices, savings figures or any cost comparison (we never mention pricing), the competitor's wording, mascot or names. Never name or picture the competitor.
+Our version is the **Coverage Check** (see `examples/coverage_check.json`): hook over real footage, then light canvas, 6 quiz steps "Who runs X? My team / My provider" (label EXAMPLE ANSWERS), score "Your team still runs 4/6", then "With AML Smart Guard 6/6 — we run the full chain as a managed service" with confetti, one footage beat, end card asking viewers to comment their score. Every step must be inside the approved full chain (ID checks, business and owner checks, sanctions/PEP screening, ongoing monitoring, investigating alerts, escalation support). Variants: "Program health check" (is your program current, trained staff, records findable, compliance officer named, alerts reviewed, evidence kept) as an insights/FAQ Reel with no product claim until the end.
+Use a light-canvas check Reel about once a week (on a product or captivating day); keep the rest real-footage formats.
+
 ## 2. Content mix and sector
 Read `reels/state/reels.json`. Today's content type is `content_cycle[next_index]`; advance `next_index` (wrap around) after publishing.
 - **myth_vs_fact**: one common misunderstanding for the sector, struck through, then a FACT stamp and 2-4 rows. Facts about obligations must come from AUSTRAC or legislation.
@@ -57,13 +64,15 @@ Look at frames at the hook (t=0), the reveal, every cut and every text change: n
 
 Spec (times in seconds; see `examples/`):
 - top level: `out`, `duration` (24-30), `clips_dir`, `tag_until` (hide the small top tag when the end card starts), `flashes` [t], `shakes` [{at, dur, amp}], `music` {bpm, drop (the reveal time), calm_from, calm_until (quiet bed under the poll)}.
-- `shots`: [{start, clip, src0, fx?, fy?, zoom [from,to], punch? (default true), blur? (time it blurs, for poll/end)}].
+- `shots`: [{start, clip, src0, fx?, fy?, zoom [from,to], punch? (default true), blur? (time it blurs, for poll/end)}], or {start, bg: "light"} for the light lilac canvas (no footage; use `dark: true` on big/end scenes there).
 - scenes (`kind`, `at`, `until`):
   - `ev`: hook. `label` (pill text), `label_style` "purple" or default white, optional `top` line, `big` (supports *highlight*), `size` (128 default; 110 for 2 lines), optional `sub`, optional `strike_at` (strikes the big text: use for myths/expectations). Visible from frame 0.
   - `reality`: reveal. `label` (stamp text: REALITY, FACT, ANSWER...), `out_at`, `rows_y`, `items` [[time, text, optional label]] (up to 5 rows).
   - `big`: word-pop text. `text`, `size`, `y`, `cx`, `max_w`, optional `small` line above, optional `text2` + `text2_at` + `size2`.
   - `poll`: `kicker`, `question`, `q_at`, `items` (strings, or [label, text] for A/B), `items_at`, `box_at`, `box_label`, `word` (what gets typed), `type_at`, `type_until`, `post_at`.
-  - `end`: `text` (share prompt), `logo_at`, optional `sub` (default amlsmartguard.com.au).
+  - `end`: `text` (share prompt), `logo_at`, optional `sub` (default amlsmartguard.com.au), `dark` on a light shot.
+  - `check` (light shot): `title` pill, `y`, `steps` [{at, tap_at, pick (0 or 1), label, q, options? (default ["My team","My provider"])}]; about 1.9 s per step.
+  - `score` (light shot): `label`, `from`, `to`, `of` (e.g. "/6"), `count_dur`, `line`, optional `note`, `confetti_at` (999 for none).
 
 ## 6. Publish
 1. Copy the mp4 to `reels/AMLSG_Reel_<date>_<short-title>.mp4` in the repo; append today's entry to `reels/state/reels.json` history {date, content_type, format, sector, topic, hook, clips, hashtags, sources, url} and advance `next_index`; commit and push (see the daily task for the commit identity).
