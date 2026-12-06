@@ -1,0 +1,135 @@
+{
+ "out": "AMLSG_Reel_example_Still-waiting.mp4",
+ "duration": 18.0,
+ "clips_dir": "clips",
+ "tag_until": 0,
+ "flashes": [],
+ "shakes": [],
+ "music": {
+  "bpm": 118,
+  "drop": 3.0
+ },
+ "shots": [
+  {
+   "start": 0.0,
+   "clip": "clip_7534959.mp4",
+   "src0": 0.2,
+   "zoom": [
+    1.0,
+    1.05
+   ],
+   "punch": false
+  },
+  {
+   "start": 9.0,
+   "clip": "clip_7534959.mp4",
+   "src0": 0.2,
+   "zoom": [
+    1.0,
+    1.05
+   ],
+   "punch": false
+  }
+ ],
+ "scenes": [
+  {
+   "kind": "ev",
+   "at": 0.0,
+   "until": 3.0,
+   "y": 150,
+   "label": "LAW FIRMS",
+   "label_style": "purple",
+   "big": "Still waiting on a client *ID check?*",
+   "size": 88,
+   "dim": 0.12
+  },
+  {
+   "kind": "ev",
+   "at": 3.0,
+   "until": 6.0,
+   "y": 150,
+   "label": "LAW FIRMS",
+   "label_style": "purple",
+   "big": "Ours take *60 seconds.*",
+   "size": 88,
+   "dim": 0.12
+  },
+  {
+   "kind": "ev",
+   "at": 6.0,
+   "until": 9.0,
+   "y": 150,
+   "label": "AML SMART GUARD",
+   "label_style": "purple",
+   "big": "Then we keep *watching.*",
+   "size": 88,
+   "dim": 0.12
+  },
+  {
+   "kind": "ev",
+   "at": 9.0,
+   "until": 12.0,
+   "y": 150,
+   "label": "LAW FIRMS",
+   "label_style": "purple",
+   "big": "Still waiting on a client *ID check?*",
+   "size": 88,
+   "dim": 0.12
+  },
+  {
+   "kind": "ev",
+   "at": 12.0,
+   "until": 15.0,
+   "y": 150,
+   "label": "LAW FIRMS",
+   "label_style": "purple",
+   "big": "Ours take *60 seconds.*",
+   "size": 88,
+   "dim": 0.12
+  },
+  {
+   "kind": "ev",
+   "at": 15.0,
+   "until": 18.0,
+   "y": 150,
+   "label": "AML SMART GUARD",
+   "label_style": "purple",
+   "big": "Then we keep *watching.*",
+   "size": 88,
+   "dim": 0.12
+  },
+  {
+   "kind": "status",
+   "at": 0.0,
+   "until": 18.0,
+   "y": 1150,
+   "client": "New matter client (sample)",
+   "sent": "9:41 am",
+   "states": [
+    [
+     0.0,
+     "pending"
+    ],
+    [
+     3.0,
+     "verified"
+    ],
+    [
+     9.0,
+     "pending"
+    ],
+    [
+     12.0,
+     "verified"
+    ]
+   ]
+  },
+  {
+   "kind": "ctapill",
+   "at": 6.0,
+   "until": 18.0,
+   "y": 1470,
+   "text": "Book a free 15-min AML check-in"
+  }
+ ]
+}

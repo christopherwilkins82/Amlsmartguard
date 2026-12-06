@@ -23,6 +23,11 @@ Style: lively, fast, text-driven, real stock footage, synthesised music and soun
 **Showcase template:** `examples/aml_smart_guard_standard.json` (hook "Our leaders include a former AUSTRAC CEO" over footage -> "This is the AML Smart Guard standard" -> `spec` card "Truly end-to-end" with 6 ticking rows -> `score` cards 60 sec / LexisNexis / 24/7 -> "One Platform. One Service. One Solution." with confetti -> footage beat -> end card "Book a free 15-minute AML check-in"). Reuse the structure with different proof points and sector-specific hooks so no two showcase Reels look the same.
 **Use the light app design in most product and captivating Reels**, and for FAQ answers or "by the numbers" insights (count-ups of verified figures only). Myth vs fact and news can stay mainly on footage. Even on myth/FAQ/insight Reels, the ending shows AML Smart Guard confidently (a proof point, then the CTA).
 
+**Two more styles the owner wants used (from competitor ads reviewed 6 Dec 2026; never copy their wording, illustrations, names or prices):**
+- **"The short version" sticker explainer** (`examples/tranche2_short_version.json`): light lilac canvas with outline doodles (`bg: "light", doodles: true`), hook "Tranche 2 in 20 seconds" for one sector, a `checklist` of big sticker boxes that get hand-drawn ticks (the sector's ongoing obligations, sourced from AUSTRAC), one footage beat ("Or let one team run it for you"), then `chips`: sticker tags that pop in one by one with AML Smart Guard proof points, then the check-in CTA. Bold ink outlines with a hard deep-purple offset shadow.
+- **"Waiting -> done" loop over footage** (`examples/still_waiting_loop.json`): one person on screen (looking at a phone/laptop, not at camera), a white app `status` card over the lower half that flips between Pending and Verified, headline toggling every 3 s ("Still waiting on a client ID check?" -> "Ours take 60 seconds." -> a third proof line), a persistent `ctapill`, 15-20 s so it loops cleanly. Card details are samples (label them "(sample)"); every figure must be on amlsmartguard.com.au (e.g. 60-second ID verification via IDVerse).
+Rotate across all styles (showcase, short version, waiting loop, real-footage formats) so consecutive Reels never use the same one.
+
 ## 2. Content mix and sector
 Read `reels/state/reels.json`. Today's content type is `content_cycle[next_index]`; advance `next_index` (wrap around) after publishing.
 - **myth_vs_fact**: one common misunderstanding for the sector, struck through, then a FACT stamp and 2-4 rows. Facts about obligations must come from AUSTRAC or legislation.
@@ -75,6 +80,11 @@ Spec (times in seconds; see `examples/`):
   - `score` (light shot): `label`, then either a count (`from`, `to`, `of` e.g. " sec", `count_dur`) or a static `text` (+ `text_size`), `line`, optional `note`, `confetti_at` (999 for none).
   - `spec` (light shot): `title` pill, `head`, `rows` [[time, text]] (up to 6, ~1.05 s apart); progress bar fills as rows tick in.
   - `big` also takes `confetti_at` for a payoff line. Consecutive *highlighted* words join into one highlight.
+  - `checklist` (light shot): `title` (+`title_size`), `y`, `items` [[appear_time, tick_time, text]] (up to 6, ~1 s apart), optional `w`, `h`, `gap`.
+  - `chips` (light shot): `title`, `title_y`, `x`, `y`, `gap`, `size`, `items` [[time, text]] (up to 7).
+  - `status` (over footage): `y`, `title`, `via`, `client`, `sent`, `result_pending`, `result_done`, `done_bar`, `states` [[time, "pending"|"verified"]].
+  - `ctapill`: `text`, `at`, `until`, `x`, `y`.
+  - `ev` takes `dark: true` on a light shot; `tag_until: 0` hides the small top tag (use it when a face fills the frame and the headline must sit higher, `y` ~150).
 
 ## 6. Publish
 1. Copy the mp4 to `reels/AMLSG_Reel_<date>_<short-title>.mp4` in the repo; append today's entry to `reels/state/reels.json` history {date, content_type, format, sector, topic, hook, clips, hashtags, sources, url} and advance `next_index`; commit and push (see the daily task for the commit identity).

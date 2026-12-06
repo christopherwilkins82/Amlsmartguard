@@ -1,0 +1,152 @@
+{
+ "out": "AMLSG_Reel_example_Tranche-2-in-20-seconds.mp4",
+ "duration": 27.0,
+ "clips_dir": "clips",
+ "tag_until": 23.0,
+ "flashes": [],
+ "shakes": [
+  {
+   "at": 11.0,
+   "dur": 0.3,
+   "amp": 16
+  }
+ ],
+ "music": {
+  "bpm": 118,
+  "drop": 3.0
+ },
+ "shots": [
+  {
+   "start": 0.0,
+   "bg": "light",
+   "doodles": true
+  },
+  {
+   "start": 11.0,
+   "clip": "clip_7646611.mp4",
+   "src0": 6.0,
+   "zoom": [
+    1.0,
+    1.08
+   ]
+  },
+  {
+   "start": 13.6,
+   "bg": "light",
+   "doodles": true
+  }
+ ],
+ "scenes": [
+  {
+   "kind": "ev",
+   "dark": true,
+   "at": 0.0,
+   "until": 3.0,
+   "y": 560,
+   "top": "Real estate agents:",
+   "label": "THE SHORT VERSION",
+   "big": "Tranche 2 in *20 seconds.*",
+   "size": 112,
+   "label_style": "purple"
+  },
+  {
+   "kind": "checklist",
+   "at": 3.0,
+   "until": 10.95,
+   "y": 660,
+   "title": "Your *AML jobs:*",
+   "title_size": 88,
+   "items": [
+    [
+     3.3,
+     4.0,
+     "Enrolled with AUSTRAC"
+    ],
+    [
+     4.3,
+     5.0,
+     "AML/CTF program in place"
+    ],
+    [
+     5.3,
+     6.0,
+     "Check + screen every client"
+    ],
+    [
+     6.3,
+     7.0,
+     "Monitor + act on alerts"
+    ],
+    [
+     7.3,
+     8.0,
+     "Train your staff"
+    ],
+    [
+     8.3,
+     9.0,
+     "Keep records for 7 years"
+    ]
+   ]
+  },
+  {
+   "kind": "big",
+   "at": 11.0,
+   "until": 13.55,
+   "y": 1040,
+   "cx": 490,
+   "max_w": 820,
+   "size": 86,
+   "text": "Or let one team run it *for you.*"
+  },
+  {
+   "kind": "chips",
+   "at": 13.6,
+   "until": 22.95,
+   "title": "One team. *All of it.*",
+   "title_y": 400,
+   "y": 640,
+   "gap": 114,
+   "items": [
+    [
+     14.4,
+     "60-second ID checks"
+    ],
+    [
+     15.3,
+     "KYC + KYB + beneficial owners"
+    ],
+    [
+     16.2,
+     "Sanctions \u00b7 PEP \u00b7 Adverse media"
+    ],
+    [
+     17.1,
+     "Ongoing monitoring + alerts"
+    ],
+    [
+     18.0,
+     "Our team investigates alerts"
+    ],
+    [
+     18.9,
+     "24/7 support"
+    ],
+    [
+     19.8,
+     "Powered by LexisNexis"
+    ]
+   ],
+   "size": 46
+  },
+  {
+   "kind": "end",
+   "dark": true,
+   "at": 23.0,
+   "until": 27.0,
+   "y": 560,
+   "text": "Book a free 15-minute *AML check-in.*",
+   "logo_at": 24.0
+  }
+ ]
+}

@@ -214,8 +214,9 @@ def s_ev(fr, t, s):
     """Expectation: on screen from frame 0 (no fade-in: the hook has to read in the first second)."""
     a = 1 - R.prog(t, s["until"] - 0.12, 0.12)
     y = s.get("y", 470)
+    dark = s.get("dark", False)
     if s.get("top"):
-        R.paste_c(fr, word_sprite(s["top"], 56, False), W / 2, y, a=a)
+        R.paste_c(fr, word_sprite(s["top"], 56, False, INK if dark else WHITE), W / 2, y, a=a)
     p = pill(s["label"], 34, PURPLE, WHITE) if s.get("label_style") == "purple" else pill(s["label"], 34, (255, 255, 255), DEEP)
     pk = 1.0 if t > 0.25 else 0.9 + 0.1 * R.eo3(t / 0.25)
     R.paste_c(fr, p, W / 2, y + 100, a=a, s=pk)
@@ -223,9 +224,9 @@ def s_ev(fr, t, s):
     bs = s.get("size", 128)
     lines = rich_layout(big, bs, 960)
     lw = lines[0][1]
-    draw_rich(fr, t, big, bs, W / 2, y + 160, 960, -1.0, a=a)
+    draw_rich(fr, t, big, bs, W / 2, y + 160, 960, -1.0, a=a, color=INK if dark else WHITE)
     if s.get("sub"):
-        R.paste_c(fr, word_sprite(s["sub"], 48, False, T3), W / 2, y + 160 + len(lines) * bs * 1.28 + 50, a=a)
+        R.paste_c(fr, word_sprite(s["sub"], 48, False, DEEP if dark else T3), W / 2, y + 160 + len(lines) * bs * 1.28 + 50, a=a)
     if "strike_at" in s:
         for li, (_, lwi) in enumerate(lines):
             k = R.eo3(R.prog(t, s["strike_at"] + li * 0.12, 0.28))
@@ -527,6 +528,189 @@ def s_score(fr, t, s):
         R.paste_c(fr, R.tsprite(s["note"], "Medium", 28, (140, 120, 170)), cx, cy + 270, a=a * R.prog(t, s["at"] + 0.8, 0.4))
 
 
+# ------------------------------------------------------------------ sticker / explainer scenes (inspired by illustrated "short version" ads)
+def sticker_box(w, h, r=22, off=10, ow=5):
+    """White box with a bold ink outline and a hard offset shadow in deep purple."""
+    def mk():
+        im = Image.new("RGBA", (w + off + 4, h + off + 4), (0, 0, 0, 0))
+        sh = D.rrect_sprite(w, h, r, DEEP)
+        im.paste(sh, (off, off), sh)
+        box = D.rrect_sprite(w, h, r, (255, 255, 255), outline=INK, ow=ow)
+        im.paste(box, (0, 0), box)
+        return im
+    return cached(("stk", w, h, r, off, ow), mk)
+
+
+def draw_tick(fr, cx, cy, size, k, color=PURPLE, width=None):
+    """Hand-drawn style tick drawn progressively (k 0-1)."""
+    if k <= 0:
+        return
+    width = width or max(6, int(size * 0.16))
+    p0, p1, p2 = (cx - size * 0.42, cy + size * 0.02), (cx - size * 0.12, cy + size * 0.34), (cx + size * 0.5, cy - size * 0.42)
+    d = ImageDraw.Draw(fr)
+    k1 = min(1, k / 0.35)
+    q = (p0[0] + (p1[0] - p0[0]) * k1, p0[1] + (p1[1] - p0[1]) * k1)
+    d.line([p0, q], fill=color, width=width, joint="curve")
+    if k > 0.35:
+        k2 = (k - 0.35) / 0.65
+        q2 = (p1[0] + (p2[0] - p1[0]) * k2, p1[1] + (p2[1] - p1[1]) * k2)
+        d.line([p1, q2], fill=color, width=width, joint="curve")
+    r = width // 2
+    for pt in ([p0, q] + ([q2] if k > 0.35 else [])):
+        d.ellipse([pt[0] - r, pt[1] - r, pt[0] + r, pt[1] + r], fill=color)
+
+
+def s_checklist(fr, t, s):
+    """Big sticker boxes with empty checkboxes that get hand-drawn ticks."""
+    a = fade(t, s["at"], s["until"], 0.0, 0.2)
+    y0 = s.get("y", 560)
+    if s.get("title"):
+        draw_rich(fr, t, s["title"], s.get("title_size", 76), W / 2, y0 - 190, 960, s["at"] - 1 if s.get("title_now") else s["at"], a=a, color=INK)
+    bw, bh, gap = s.get("w", 820), s.get("h", 104), s.get("gap", 128)
+    for i, it in enumerate(s["items"]):
+        ta, tt, text = it[0], it[1], it[2]
+        p = R.prog(t, ta, 0.32)
+        if p <= 0:
+            continue
+        cy = y0 + i * gap
+        sc = max(0.01, 0.7 + 0.3 * R.back(p, 2.2)) if p < 1 else 1.0
+        box = sticker_box(bw, bh)
+        R.paste_c(fr, box, W / 2 - 20 + 5, cy + 5, a=a * min(1, p * 2.5), s=sc)
+        if p >= 1:
+            cb = cached(("cb",), lambda: D.rrect_sprite(64, 64, 12, (255, 255, 255), outline=INK, ow=5))
+            bx = W / 2 - 20 - bw / 2 + 62
+            R.paste_c(fr, cb, bx, cy, a=a)
+            sz = 46
+            while R.font("Bold", sz).getlength(text) > bw - 150 and sz > 30:
+                sz -= 2
+            D.paste_l(fr, R.tsprite(text, "Bold", sz, INK), bx + 62, cy + 2, a=a)
+            if a > 0.5:
+                draw_tick(fr, bx + 6, cy - 6, 70, R.eo3(R.prog(t, tt, 0.35)))
+
+
+def chip_sprite(text, size=40):
+    def mk():
+        f = R.font("Bold", size)
+        tw = int(f.getlength(text))
+        h = int(size * 1.9)
+        w = tw + h + 40
+        im = sticker_box(w, h, r=16, off=6, ow=4).copy()
+        tk = cached(("tkb", h), lambda: tick_badge(int(h * 0.62)))
+        im.paste(tk, (int(h * 0.22), (h - tk.height) // 2), tk)
+        sp = R.tsprite(text, "Bold", size, INK)
+        im.paste(sp, (int(h * 0.22) + tk.width + 14 - 8, (h - sp.height) // 2 + 1), sp)
+        return im
+    return cached(("chip", text, size), mk)
+
+
+def s_chips(fr, t, s):
+    """Sticker chips that pop in one by one, left-aligned, with a little wobble."""
+    a = fade(t, s["at"], s["until"], 0.0, 0.2)
+    if s.get("title"):
+        draw_rich(fr, t, s["title"], s.get("title_size", 84), W / 2, s.get("title_y", 380), 960, s["at"] + 0.05, a=a, color=INK)
+    x0, y0, gap = s.get("x", 70), s.get("y", 640), s.get("gap", 96)
+    for i, (ti, text) in enumerate(s["items"]):
+        p = R.prog(t, ti, 0.35)
+        if p <= 0:
+            continue
+        sp = chip_sprite(text, s.get("size", 40))
+        ang = (1 - R.eo3(p)) * (8 if i % 2 else -8)
+        if abs(ang) > 0.2:
+            sp = sp.rotate(ang, resample=Image.BICUBIC, expand=True)
+        sc = max(0.01, 0.6 + 0.4 * R.back(p, 2.4)) if p < 1 else 1.0
+        R.paste_c(fr, sp, x0 + sp.width / 2, y0 + i * gap, a=a * min(1, p * 3), s=sc)
+
+
+def doodles(fr, t, seed=11):
+    """Small outline sparkles, circles and plus signs around the edges of the light canvas, gently bobbing."""
+    rng = np.random.default_rng(seed)
+    d = ImageDraw.Draw(fr)
+    spots = [(60, 420), (1010, 360), (40, 980), (1030, 860), (90, 1560), (990, 1600), (520, 1720), (960, 1180), (130, 1280), (300, 330), (800, 1760)]
+    for i, (x, y) in enumerate(spots):
+        kind = i % 3
+        bob = math.sin(t * 1.6 + i) * 8
+        y = y + bob
+        col = PURPLE if i % 2 else DEEP
+        r = 16 + (i % 4) * 4
+        if kind == 0:   # four-point sparkle
+            pts = [(x, y - r * 1.6), (x + r * 0.35, y - r * 0.35), (x + r * 1.6, y), (x + r * 0.35, y + r * 0.35),
+                   (x, y + r * 1.6), (x - r * 0.35, y + r * 0.35), (x - r * 1.6, y), (x - r * 0.35, y - r * 0.35)]
+            d.polygon(pts, outline=col, fill=None, width=4)
+        elif kind == 1:
+            d.ellipse([x - r, y - r, x + r, y + r], outline=col, width=4)
+        else:
+            d.line([(x - r, y), (x + r, y)], fill=col, width=5)
+            d.line([(x, y - r), (x, y + r)], fill=col, width=5)
+
+
+# ------------------------------------------------------------------ app status card over footage (inspired by "waiting -> done" ads)
+AMBER, GREEN = (255, 190, 60), (46, 204, 143)
+
+
+def status_pill(text, col, txtcol=INK):
+    def mk():
+        sp = R.tsprite(text, "Bold", 28, txtcol)
+        w, h = sp.width + 24, 46
+        im = D.rrect_sprite(w, h, 23, col).copy()
+        im.paste(sp, ((w - sp.width) // 2, (h - sp.height) // 2 + 1), sp)
+        return im
+    return cached(("spill", text, col, txtcol), mk)
+
+
+def s_status(fr, t, s):
+    """A white app card: header, client row, sent row with a status pill, result row, bottom bar. States switch over time."""
+    a = fade(t, s["at"], s["until"], 0.25 if s["at"] > 0 else 0, 0.2)
+    state, st_at = "pending", s["at"]
+    for at, name in s["states"]:
+        if t >= at:
+            state, st_at = name, at
+    cx, cy = W / 2 - 30, s.get("y", 1180)
+    cw, ch = 780, 470
+    bump = 1.0 + 0.05 * math.sin(math.pi * R.clamp((t - st_at) / 0.3)) if st_at > s["at"] else 1.0
+    card = shadow_card(cw, ch, 36).copy()
+    d = ImageDraw.Draw(card)
+    pad = 60
+    x0, y0 = pad + 40, pad + 34
+    hdr = R.tsprite(s.get("title", "Client ID check"), "Bold", 36, INK)
+    card.paste(hdr, (x0 - 8, y0 - 8), hdr)
+    sub = R.tsprite(s.get("via", "via IDVerse"), "Medium", 26, (130, 110, 160))
+    card.paste(sub, (pad + cw - 40 - sub.width + 8, y0), sub)
+    rows = [("Client", s.get("client", "New client (sample)")), ("Link sent", s.get("sent", "9:41 am"))]
+    res = s.get("result_pending", "Still waiting") if state == "pending" else s.get("result_done", "9:42 am, about 60 sec")
+    rows.append(("Result", res))
+    for i, (lab, val) in enumerate(rows):
+        ry = y0 + 78 + i * 92
+        box = D.rrect_sprite(cw - 80, 78, 18, (247, 243, 252))
+        card.paste(box, (pad + 40, ry), box)
+        l = R.tsprite(lab, "Medium", 22, (140, 120, 170))
+        card.paste(l, (pad + 58, ry + 6), l)
+        v = R.tsprite(val + ("." * (int(t * 3) % 4) if (lab == "Result" and state == "pending") else ""), "Bold", 30, INK)
+        card.paste(v, (pad + 58, ry + 32), v)
+        if lab == "Link sent":
+            pl = status_pill("Pending", AMBER) if state == "pending" else status_pill("Verified", GREEN, WHITE)
+            card.paste(pl, (pad + cw - 60 - pl.width, ry + 16), pl)
+    by = y0 + 78 + 3 * 92 + 4
+    if state == "pending":
+        bar = D.rrect_sprite(cw - 80, 56, 18, (236, 228, 246))
+        card.paste(bar, (pad + 40, by), bar)
+        sh_x = int(((t * 0.8) % 1.0) * (cw - 80))
+        glint = D.rrect_sprite(90, 56, 18, (255, 255, 255), alpha=150)
+        card.paste(glint, (pad + 40 + min(sh_x, cw - 170), by), glint)
+        bt = R.tsprite("Waiting for result", "Medium", 26, (130, 110, 160))
+    else:
+        bar = D.rrect_sprite(cw - 80, 56, 18, PURPLE)
+        card.paste(bar, (pad + 40, by), bar)
+        bt = R.tsprite(s.get("done_bar", "Verified in about 60 seconds"), "Bold", 28, WHITE)
+    card.paste(bt, (pad + 40 + (cw - 80 - bt.width) // 2, by + (56 - bt.height) // 2 + 1), bt)
+    R.paste_c(fr, card, cx, cy, a=a, s=bump)
+
+
+def s_ctapill(fr, t, s):
+    a = fade(t, s["at"], s["until"], 0.3, 0.2)
+    p = pill(s["text"], 34, (255, 255, 255), DEEP, padx=34, h=80, wt="Bold", spacing=0)
+    R.paste_c(fr, p, s.get("x", W / 2 - 30), s.get("y", 1480), a=a, s=1.0 + 0.03 * math.sin(t * 4))
+
+
 # ------------------------------------------------------------------ whole frame
 def shake_off(t, ctx):
     for sh in ctx.spec.get("shakes", []):
@@ -547,6 +731,8 @@ def compose(src, t, u, shot, ctx):
     light = shot.get("bg") == "light"
     if light:
         fr = light_bg().copy()
+        if shot.get("doodles"):
+            doodles(fr, t)
         if dx or dy:
             fr = fr.transform((W, H), Image.AFFINE, (1, 0, -dx, 0, 1, -dy), resample=Image.BILINEAR, fillcolor=LIGHT_BG)
     else:
@@ -591,6 +777,14 @@ def compose(src, t, u, shot, ctx):
             s_score(fr, t, s)
         elif k == "spec":
             s_spec(fr, t, s)
+        elif k == "checklist":
+            s_checklist(fr, t, s)
+        elif k == "chips":
+            s_chips(fr, t, s)
+        elif k == "status":
+            s_status(fr, t, s)
+        elif k == "ctapill":
+            s_ctapill(fr, t, s)
         elif k == "big" and s.get("confetti_at"):
             pass
     for fl in ctx.spec.get("flashes", []):
@@ -791,6 +985,18 @@ def sfx(ctx):
                 add(st["at"], whoosh(0.2), 0.35)
                 if "tap_at" in st:
                     add(st["tap_at"], pop(760, 0.09), 0.85)
+        if s["kind"] == "checklist":
+            for i, it in enumerate(s["items"]):
+                add(it[0], pop(520 + 50 * i, 0.1), 0.75)
+                add(it[1], tick(), 0.9)
+                add(it[1] + 0.05, pop(900, 0.08), 0.6)
+        if s["kind"] == "chips":
+            for i, (ti, _) in enumerate(s["items"]):
+                add(ti, pop(640 + 40 * i, 0.1), 0.85)
+        if s["kind"] == "status":
+            for at, name in s["states"]:
+                if at > s["at"]:
+                    add(at, ding(0.5) if name != "pending" else whoosh(0.2), 0.55)
         if s["kind"] == "spec":
             for i, (ti, _) in enumerate(s["rows"]):
                 add(ti, pop(600 + 60 * i, 0.1), 0.85)
