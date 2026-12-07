@@ -113,6 +113,21 @@
         "#AustralianRealEstate",
         "#ComplianceTips"
       ]
+    },
+    {
+      "date": "2026-12-07",
+      "style": "myth",
+      "colour": "beige",
+      "audience": "accounting",
+      "theme": "myth vs fact",
+      "headline": "AML covers every job in our practice. / Only designated services are.",
+      "hashtags": [
+        "#AMLSmartGuard",
+        "#AMLCTF",
+        "#AustralianAccountants",
+        "#CPAAustralia",
+        "#MythVsFact"
+      ]
     }
   ],
   "photo_history": [
@@ -169,7 +184,7 @@
       "pexels_id": "7579208"
     }
   ],
-  "note": "history is oldest to newest and must match the live Instagram grid. Colour sequence: beige -> photo -> purple -> photo ... Last post was photo, most recent beige/purple was purple (redflag), so next is beige.",
+  "note": "history is oldest to newest and must match the live Instagram grid. Colour sequence: beige -> photo -> purple -> photo ... Last post was beige (myth, 2026-12-07), so next is a photo slot (split, tone n/a; last full-bleed tone light).",
   "beige_cycle": {
     "order": [
       "myth",
@@ -179,8 +194,8 @@
       "light",
       "quote"
     ],
-    "next": "myth",
-    "pos": 0,
+    "next": "carousel",
+    "pos": 1,
     "pos_note": "advance pos (pos+1 mod len) and set next = order[pos]"
   },
   "purple_cycle": {
