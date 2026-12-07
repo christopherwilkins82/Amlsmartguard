@@ -1,12 +1,79 @@
 {
  "history": [
-  {"date": "2026-12-05", "content_type": "captivating", "format": "expectation_vs_reality", "sector": "real estate",
+  {
+   "date": "2026-12-05",
+   "content_type": "captivating",
+   "format": "expectation_vs_reality",
+   "sector": "real estate",
    "topic": "Real estate in 2026: sell houses vs the AML to-do list; AML Smart Guard runs the full chain",
    "hook": "Real estate in 2026. Expectation: sell houses.",
-   "clips": ["7646611","8632594","5717284","6558514","8141182","7792232","7817209","6563807","7687773","8814190","7347595"],
-   "hashtags": ["#AMLSmartGuard","#AMLCTF","#RealEstateAustralia","#RealEstateAgentsAustralia","#Tranche2"],
-   "url": "https://www.instagram.com/reel/Dgjj0o0Bp6N/", "shared_to_grid": true}
+   "clips": [
+    "7646611",
+    "8632594",
+    "5717284",
+    "6558514",
+    "8141182",
+    "7792232",
+    "7817209",
+    "6563807",
+    "7687773",
+    "8814190",
+    "7347595"
+   ],
+   "hashtags": [
+    "#AMLSmartGuard",
+    "#AMLCTF",
+    "#RealEstateAustralia",
+    "#RealEstateAgentsAustralia",
+    "#Tranche2"
+   ],
+   "url": "https://www.instagram.com/reel/Dgjj0o0Bp6N/",
+   "shared_to_grid": true
+  },
+  {
+   "date": "2026-12-07",
+   "content_type": "myth_vs_fact",
+   "format": "myth_vs_fact",
+   "sector": "legal",
+   "topic": "Law firms: AML/CTF isn't only for big firms; it depends on the designated services you provide (property, companies/trusts, client money for a transaction)",
+   "hook": "Law firms: AML only applies to big firms.",
+   "clips": [
+    "8061600",
+    "8061570",
+    "8061567",
+    "8061747",
+    "8061753"
+   ],
+   "hashtags": [
+    "#AMLSmartGuard",
+    "#AMLCTF",
+    "#AustralianLawyers",
+    "#LawFirmAustralia",
+    "#MythVsFact"
+   ],
+   "sources": [
+    {
+     "title": "AUSTRAC \u2013 Professional designated services",
+     "url": "https://www.austrac.gov.au/new-austrac/designated-services-newly-regulated-entities/professional-designated-services",
+     "published": "last updated 25 Sep 2026",
+     "checked": "2026-12-07"
+    }
+   ],
+   "url": null,
+   "shared_to_grid": false
+  }
  ],
- "content_cycle": ["myth_vs_fact", "product", "insights", "faq", "captivating", "product", "myth_vs_fact", "insights", "faq", "captivating"],
- "next_index": 0
+ "content_cycle": [
+  "myth_vs_fact",
+  "product",
+  "insights",
+  "faq",
+  "captivating",
+  "product",
+  "myth_vs_fact",
+  "insights",
+  "faq",
+  "captivating"
+ ],
+ "next_index": 1
 }
