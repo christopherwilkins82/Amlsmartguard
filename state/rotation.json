@@ -128,6 +128,21 @@
         "#CPAAustralia",
         "#MythVsFact"
       ]
+    },
+    {
+      "date": "2026-12-08",
+      "style": "split",
+      "colour": "photo",
+      "audience": "real estate",
+      "theme": "value",
+      "headline": "Paying for AML in pieces?",
+      "hashtags": [
+        "#AMLSmartGuard",
+        "#AMLCompliance",
+        "#RealEstateAustralia",
+        "#AustralianRealEstate",
+        "#ComplianceTips"
+      ]
     }
   ],
   "photo_history": [
@@ -182,9 +197,19 @@
       "shot": "wide interior",
       "mood": "bright white daylight",
       "pexels_id": "7579208"
+    },
+    {
+      "date": "2026-12-08",
+      "layout": "split",
+      "category": "detail",
+      "scene": "white jigsaw pieces joining on a plain blue surface",
+      "shot": "overhead",
+      "mood": "cool blue",
+      "tone": "n/a (split)",
+      "pexels_id": "5505122"
     }
   ],
-  "note": "history is oldest to newest and must match the live Instagram grid. Colour sequence: beige -> photo -> purple -> photo ... Last post was beige (myth, 2026-12-07), so next is a photo slot (split, tone n/a; last full-bleed tone light).",
+  "note": "history is oldest to newest and must match the live Instagram grid. Colour sequence: beige -> photo -> purple -> photo ... Last post was photo (split, 2026-12-08) after beige (myth, 2026-12-07), so next is a purple slot (bignum). Next photo slot is full-bleed photo with tone dark (last full-bleed tone light).",
   "beige_cycle": {
     "order": [
       "myth",
@@ -220,8 +245,8 @@
       "differentiator",
       "news"
     ],
-    "next": "value",
-    "pos": 3,
+    "next": "differentiator",
+    "pos": 4,
     "pos_note": "'value' appears twice in order; pos is the index of next in order, so advance pos (pos+1 mod 6) rather than order.index(next)."
   },
   "removed_from_grid": [
@@ -250,5 +275,5 @@
     }
   ],
   "last_photo_tone": "light",
-  "last_photo_layout": "photo"
+  "last_photo_layout": "split"
 }
