@@ -936,13 +936,16 @@ def s_quiz(fr, t, s):
             continue
         right = i == s["answer"]
         w, h = 840, 124
+        osz = 48
+        while R.font("Bold", osz).getlength(o) > w - 160 and osz > 34:
+            osz -= 2
         if rev > 0 and right:
             im = D.rrect_sprite(w, h, 34, PURPLE).copy()
-            sp = R.tsprite(o, "Bold", 48, WHITE)
+            sp = R.tsprite(o, "Bold", osz, WHITE)
             b = tick_badge(76)
         else:
             im = D.rrect_sprite(w, h, 34, (255, 255, 255), alpha=245).copy()
-            sp = R.tsprite(o, "Bold", 48, INK)
+            sp = R.tsprite(o, "Bold", osz, INK)
             b = num_badge("ABCD"[i], 76)
         im.paste(b, (24, (h - 76) // 2), b)
         im.paste(sp, (124 - 8, (h - sp.height) // 2 + 2), sp)
@@ -1002,6 +1005,8 @@ def compose(src, t, u, shot, ctx):
     else:
         ww, hh = SW / z, SH / z
         cx, cy = SW / 2 + dx * SW / W / z, SH / 2 + dy * SH / H / z
+        cx = min(max(cx, ww / 2), SW - ww / 2)      # keep the crop inside the frame when a shake lands on zoom ~1.0
+        cy = min(max(cy, hh / 2), SH - hh / 2)
         box = (cx - ww / 2, cy - hh / 2, cx + ww / 2, cy + hh / 2)
         fr = src.resize((W, H), Image.BICUBIC, box=box)
     blur = None if light else shot.get("blur")
@@ -1014,7 +1019,7 @@ def compose(src, t, u, shot, ctx):
     dim = 0.0
     for s in ctx.scenes:
         if s["kind"] in ("ev", "reality", "big", "swipe", "quiz") and s["at"] - 0.01 <= t <= s["until"] + 0.01:
-            dim = max(dim, s.get("dim", 0.42 if s["kind"] in ("swipe", "quiz") else 0.28) * fade(t, s["at"], s["until"], 0.15 if s["at"] > 0 else 0, 0.15))
+            dim = max(dim, s.get("dim", 0.5 if s["kind"] == "quiz" else 0.42 if s["kind"] == "swipe" else 0.28) * fade(t, s["at"], s["until"], 0.15 if s["at"] > 0 else 0, 0.15))
     if dim > 0 and not light:
         fr = Image.blend(fr, Image.new("RGB", (W, H), (14, 6, 28)), dim)
     if ctx.spec.get("tag_from", 0) <= t < ctx.spec.get("tag_until", 99):
