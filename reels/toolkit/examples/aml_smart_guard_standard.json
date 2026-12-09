@@ -121,8 +121,7 @@
    "kind": "partner",
    "at": 15.4,
    "until": 18.15,
-   "y": 960,
-   "label": "Our platform"
+   "y": 960
   },
   {
    "kind": "score",

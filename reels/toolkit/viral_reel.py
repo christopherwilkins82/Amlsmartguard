@@ -529,10 +529,10 @@ def s_score(fr, t, s):
 
 
 # ------------------------------------------------------------------ LexisNexis partner mark (owner, 9 Dec 2026)
-# Always the supplied LexisNexis Risk Solutions logo, unaltered (no recolouring, stretching or cropping into it),
-# on white, with the exact wording below. Never write "Powered by LexisNexis" or show the name as plain text instead.
+# On screen: only "Enabled by" followed by the supplied LexisNexis Risk Solutions logo, unaltered (no recolouring,
+# stretching or cropping into it), on white. No other LexisNexis text on screen (no "RiskNarrative", never "Powered by").
 LN_LOGO = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "assets", "lexisnexis_risk_solutions_logo.png")
-LN_WORDING = "Enabled by LexisNexis® RiskNarrative®"
+LN_LEAD = "Enabled by"
 
 
 def ln_logo(w):
@@ -543,14 +543,14 @@ def ln_logo(w):
 
 
 def partner_badge(h=84):
-    """White pill: LexisNexis Risk Solutions logo + 'Enabled by LexisNexis® RiskNarrative®'."""
+    """White pill: "Enabled by" + the LexisNexis Risk Solutions logo."""
     def mk():
         lh = int(h * 0.66)
         lg = Image.open(LN_LOGO).convert("RGBA")
         lg = lg.resize((round(lg.width * lh / lg.height), lh), Image.LANCZOS)
-        tx = R.tsprite(LN_WORDING, "Medium", int(h * 0.3), INK)
-        pad, gap = int(h * 0.32), int(h * 0.24)
-        w = pad + lg.width + gap + 2 + gap + tx.width - 8 + pad
+        tx = R.tsprite(LN_LEAD, "Medium", int(h * 0.32), (60, 45, 95))
+        pad, gap = int(h * 0.34), int(h * 0.16)
+        w = pad + tx.width - 8 + gap + lg.width + pad
         im = Image.new("RGBA", (w + 40, h + 40), (0, 0, 0, 0))
         m = Image.new("L", im.size, 0)
         ImageDraw.Draw(m).rounded_rectangle([20, 26, 20 + w, 26 + h], radius=h // 2, fill=60)
@@ -559,40 +559,30 @@ def partner_badge(h=84):
         im = Image.alpha_composite(im, sh)
         pill_ = D.rrect_sprite(w, h, h // 2, (255, 255, 255))
         im.paste(pill_, (20, 20), pill_)
-        im.paste(lg, (20 + pad, 20 + (h - lh) // 2), lg)
-        x = 20 + pad + lg.width + gap
-        ImageDraw.Draw(im).rectangle([x, 20 + h * 0.25, x + 1, 20 + h * 0.75], fill=(210, 200, 225, 255))
-        im.paste(tx, (x + 2 + gap - 8, 20 + (h - tx.height) // 2), tx)
+        im.paste(tx, (20 + pad - 4, 20 + (h - tx.height) // 2), tx)
+        im.paste(lg, (20 + pad + tx.width - 8 + gap, 20 + (h - lh) // 2), lg)
         return im
     return cached(("lnbadge", h), mk)
 
 
 def s_partner(fr, t, s):
-    """Partner card: optional label, the LexisNexis Risk Solutions logo, the approved wording, optional line."""
+    """Partner card: "Enabled by" above the LexisNexis Risk Solutions logo. Nothing else on the card."""
     a = fade(t, s["at"], s["until"], 0.2, 0.2)
     cx, cy = W / 2, s.get("y", 900)
     pk = R.clamp(R.back(R.prog(t, s["at"], 0.5), 1.8), 0, 1.1)
-    hh = 620 if s.get("line") else 540
-    R.paste_c(fr, shadow_card(900, hh), cx, cy, a=a, s=max(0.01, pk))
+    R.paste_c(fr, shadow_card(900, 460), cx, cy, a=a, s=max(0.01, pk))
     if pk < 0.95:
         return
-    top = cy - hh / 2
-    if s.get("label"):
-        R.paste_c(fr, R.tsprite(s["label"], "Medium", 36, (120, 100, 150)), cx, top + 80, a=a)
+    R.paste_c(fr, R.tsprite(LN_LEAD, "Medium", 44, (120, 100, 150)), cx, cy - 130, a=a)
     kk = R.clamp(R.back(R.prog(t, s["at"] + 0.3, 0.45), 2.0), 0, 1.15)
-    lg = ln_logo(720)
+    lg = ln_logo(740)
     if abs(kk - 1) > 0.001:
         lg = lg.resize((max(1, int(lg.width * max(0.01, kk))), max(1, int(lg.height * max(0.01, kk)))), Image.LANCZOS)
-    ly = top + (230 if s.get("label") else 200)
-    R.paste_c(fr, lg, cx, ly, a=a)
-    la = R.prog(t, s["at"] + 0.8, 0.35)
-    R.paste_c(fr, R.tsprite(LN_WORDING, "Bold", 40, INK), cx, ly + 150, a=a * la)
-    if s.get("line"):
-        R.paste_c(fr, R.tsprite(s["line"], "Medium", 32, (110, 95, 140), 780), cx, ly + 250, a=a * R.prog(t, s["at"] + 1.1, 0.35))
+    R.paste_c(fr, lg, cx, cy + 40, a=a)
 
 
 def s_partnerbadge(fr, t, s):
-    """Small white partner pill (logo + wording) that pops in at x, y (centre), or left-aligned at x0."""
+    """Small white "Enabled by" + logo pill that pops in at x, y (centre), or left-aligned at x0."""
     a = fade(t, s["at"], s["until"], 0.0, 0.2)
     p = R.prog(t, s["at"], 0.35)
     if p <= 0:
