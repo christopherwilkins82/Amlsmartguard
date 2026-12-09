@@ -148,6 +148,21 @@
         "image": "AMLSG_Post_2026-12-08b.png",
         "reason": "owner asked to repost with the updated LexisNexis badge"
       }
+    },
+    {
+      "date": "2026-12-09",
+      "style": "bignum",
+      "colour": "purple",
+      "audience": "accounting",
+      "theme": "differentiator",
+      "headline": "60 seconds. A client ID check through IDVerse.",
+      "hashtags": [
+        "#AMLSmartGuard",
+        "#KYC",
+        "#CharteredAccountants",
+        "#CPAAustralia",
+        "#CustomerDueDiligence"
+      ]
     }
   ],
   "photo_history": [
@@ -214,7 +229,7 @@
       "pexels_id": "5505122"
     }
   ],
-  "note": "history is oldest to newest and must match the live Instagram grid. Colour sequence: beige -> photo -> purple -> photo ... Last post was photo (split, 2026-12-08) after beige (myth, 2026-12-07), so next is a purple slot (bignum). Next photo slot is full-bleed photo with tone dark (last full-bleed tone light).",
+  "note": "history is oldest to newest and must match the live Instagram grid. Colour sequence: beige -> photo -> purple -> photo ... Last post was purple (bignum, 2026-12-09), so next is a photo slot: full-bleed photo with tone dark (last full-bleed tone light), theme from photo_cycle.",
   "beige_cycle": {
     "order": [
       "myth",
@@ -237,8 +252,8 @@
       "purple",
       "statement"
     ],
-    "next": "bignum",
-    "pos": 1,
+    "next": "redflag",
+    "pos": 2,
     "pos_note": "advance pos (pos+1 mod len) and set next = order[pos]"
   },
   "photo_cycle": {
