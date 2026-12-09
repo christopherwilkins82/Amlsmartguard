@@ -219,10 +219,11 @@ def logo(img, white):
 
 
 def badge(img, dark):
-    """'Enabled by' + LexisNexis Risk Solutions logo (assets/lexisnexis_rs_dark.png, original colours, unaltered)
-    on a white pill, the same on every background."""
+    """'Enabled by' + LexisNexis Risk Solutions logo, coloured to suit the background:
+    dark backgrounds -> white text and white wordmark (assets/lexisnexis_rs_white.png, red sphere kept);
+    light backgrounds -> original logo colours (assets/lexisnexis_rs_dark.png)."""
     y_bottom = H - 84
-    mark = Image.open(A("lexisnexis_rs_dark.png")).convert("RGBA")
+    mark = Image.open(A("lexisnexis_rs_white.png" if dark else "lexisnexis_rs_dark.png")).convert("RGBA")
     h = 72
     f = font(22, 500)
     d = ImageDraw.Draw(img, "RGBA")
@@ -232,10 +233,11 @@ def badge(img, dark):
     tw = d.textlength(t1, font=f)
     w = 28 + tw + 14 + mark.width + 28
     y0 = y_bottom - h
-    fill = (255, 255, 255, 255)
-    line = (255, 255, 255, 255) if dark else (205, 192, 220, 255)
+    fill = (255, 255, 255, 18) if dark else (255, 255, 255, 140)
+    line = (255, 255, 255, 150) if dark else (205, 192, 220, 255)
     d.rounded_rectangle([M, y0, M + w, y0 + h], radius=h // 2, fill=fill, outline=line, width=2)
-    d.text((M + 28, y0 + h / 2), t1, font=f, fill=(60, 45, 95, 255), anchor="lm")
+    tc = (255, 255, 255, 235) if dark else (60, 45, 95, 255)
+    d.text((M + 28, y0 + h / 2), t1, font=f, fill=tc, anchor="lm")
     img.paste(mark, (int(M + 28 + tw + 14), int(y0 + (h - mh) / 2)), mark)
 
 
