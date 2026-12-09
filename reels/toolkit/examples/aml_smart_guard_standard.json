@@ -118,15 +118,11 @@
    "confetti_at": 999
   },
   {
-   "kind": "score",
+   "kind": "partner",
    "at": 15.4,
    "until": 18.15,
    "y": 960,
-   "label": "Enabled by",
-   "text": "LexisNexis®",
-   "text_size": 130,
-   "line": "RiskNarrative® platform from LexisNexis Risk Solutions.",
-   "confetti_at": 999
+   "label": "Our platform"
   },
   {
    "kind": "score",

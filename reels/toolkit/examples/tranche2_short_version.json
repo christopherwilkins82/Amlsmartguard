@@ -118,7 +118,7 @@
     ],
     [
      16.2,
-     "Sanctions \u00b7 PEP \u00b7 Adverse media"
+     "Sanctions · PEP · Adverse media"
     ],
     [
      17.1,
@@ -131,13 +131,17 @@
     [
      18.9,
      "24/7 support"
-    ],
-    [
-     19.8,
-     "Enabled by LexisNexis® RiskNarrative®"
     ]
    ],
    "size": 46
+  },
+  {
+   "kind": "partnerbadge",
+   "at": 19.8,
+   "until": 22.95,
+   "y": 1350,
+   "h": 96,
+   "x0": 70
   },
   {
    "kind": "end",
