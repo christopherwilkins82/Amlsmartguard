@@ -1,0 +1,218 @@
+{
+ "out": "AMLSG_Reel_example_Flag-or-fine.mp4",
+ "duration": 21.5,
+ "clips_dir": "clips",
+ "tag_until": 2.0,
+ "flashes": [
+  2.0
+ ],
+ "shakes": [
+  {
+   "at": 2.0,
+   "dur": 0.4,
+   "amp": 24
+  },
+  {
+   "at": 8.7,
+   "dur": 0.3,
+   "amp": 16
+  },
+  {
+   "at": 12.6,
+   "dur": 0.3,
+   "amp": 16
+  }
+ ],
+ "music": {
+  "bpm": 124,
+  "drop": 2.0,
+  "calm_from": 18.6,
+  "calm_until": 21.6
+ },
+ "shots": [
+  {
+   "start": 0.0,
+   "clip": "clip_7646611.mp4",
+   "src0": 1.0,
+   "zoom": [
+    1.0,
+    1.07
+   ]
+  },
+  {
+   "start": 2.0,
+   "clip": "clip_7817209.mp4",
+   "src0": 2.0,
+   "zoom": [
+    1.0,
+    1.06
+   ]
+  },
+  {
+   "start": 3.6,
+   "clip": "clip_8814190.mp4",
+   "src0": 2.0,
+   "zoom": [
+    1.06,
+    1.0
+   ]
+  },
+  {
+   "start": 5.9,
+   "clip": "clip_7347595.mp4",
+   "src0": 5.0,
+   "zoom": [
+    1.0,
+    1.06
+   ]
+  },
+  {
+   "start": 7.5,
+   "clip": "clip_8632594.mp4",
+   "src0": 0.6,
+   "zoom": [
+    1.05,
+    1.0
+   ]
+  },
+  {
+   "start": 9.8,
+   "clip": "clip_6563807.mp4",
+   "src0": 3.0,
+   "fx": 0.42,
+   "zoom": [
+    1.0,
+    1.06
+   ]
+  },
+  {
+   "start": 11.4,
+   "clip": "clip_7646611.mp4",
+   "src0": 6.0,
+   "zoom": [
+    1.06,
+    1.0
+   ]
+  },
+  {
+   "start": 13.7,
+   "clip": "clip_8814190.mp4",
+   "src0": 6.0,
+   "zoom": [
+    1.0,
+    1.07
+   ]
+  },
+  {
+   "start": 16.0,
+   "bg": "light",
+   "doodles": true
+  },
+  {
+   "start": 18.6,
+   "clip": "clip_7347595.mp4",
+   "src0": 9.0,
+   "zoom": [
+    1.0,
+    1.05
+   ],
+   "blur": 18.6
+  }
+ ],
+ "scenes": [
+  {
+   "kind": "ev",
+   "at": 0.0,
+   "until": 2.0,
+   "y": 450,
+   "label": "GAME",
+   "label_style": "purple",
+   "big": "Flag or *fine?*",
+   "size": 132,
+   "sub": "3 rounds. Pause if you need to.",
+   "sub_pill": true
+  },
+  {
+   "kind": "rounds",
+   "at": 2.0,
+   "until": 13.75,
+   "marks": [
+    2.0,
+    5.9,
+    9.8
+   ],
+   "y": 370
+  },
+  {
+   "kind": "swipe",
+   "at": 2.0,
+   "until": 13.75,
+   "y": 860,
+   "count": 3,
+   "cards": [
+    {
+     "at": 2.0,
+     "decide_at": 4.8,
+     "out_at": 5.55,
+     "verdict": "fine",
+     "text": "Buyer books a second inspection before making an offer.",
+     "note": "Normal buyer behaviour"
+    },
+    {
+     "at": 5.9,
+     "decide_at": 8.7,
+     "out_at": 9.45,
+     "verdict": "flag",
+     "text": "Buyer offers well above market value. Doesn't seem to care.",
+     "note": "An AUSTRAC risk indicator"
+    },
+    {
+     "at": 9.8,
+     "decide_at": 12.6,
+     "out_at": 13.35,
+     "verdict": "flag",
+     "text": "Buyer hasn't inspected the place and won't meet in person.",
+     "note": "Two AUSTRAC risk indicators"
+    }
+   ]
+  },
+  {
+   "kind": "big",
+   "at": 13.75,
+   "until": 16.0,
+   "y": 700,
+   "text": "One flag isn't proof.",
+   "size": 96,
+   "text2": "It means *look closer.*",
+   "text2_at": 14.5,
+   "size2": 96
+  },
+  {
+   "kind": "big",
+   "at": 16.0,
+   "until": 18.6,
+   "y": 620,
+   "dark": true,
+   "small": "Alert fired?",
+   "text": "Our *Line 1 and Line 2* team investigates it.",
+   "size": 90,
+   "max_w": 900
+  },
+  {
+   "kind": "partnerbadge",
+   "at": 17.0,
+   "until": 18.6,
+   "y": 1080,
+   "x": 540
+  },
+  {
+   "kind": "end",
+   "at": 18.6,
+   "until": 21.5,
+   "y": 520,
+   "text": "Got *3/3?* Send it to someone who'd get *0/3.*",
+   "logo_at": 19.6,
+   "sub": "Free 15-min AML check-in: amlsmartguard.com.au"
+  }
+ ]
+}

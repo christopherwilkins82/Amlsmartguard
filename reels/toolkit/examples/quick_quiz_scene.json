@@ -1,0 +1,6 @@
+{"out": "quiz_test.mp4", "duration": 6.0, "clips_dir": "clips", "tag_until": 0,
+ "music": {"bpm": 124, "drop": 0.5},
+ "shots": [{"start": 0.0, "clip": "clip_8632594.mp4", "src0": 0.6, "zoom": [1.0, 1.06]}],
+ "scenes": [{"kind": "quiz", "at": 0.0, "until": 6.0, "y": 520, "kicker": "QUICK QUIZ", "q": "How long does our *ID check* take?",
+   "options": ["2 days", "2 hours", "60 seconds"], "answer": 2, "timer_at": 0.8, "reveal_at": 3.2, "pause_hint": "Pause. Pick one.",
+   "note": "Via IDVerse", "note_at": 3.7}]}

@@ -225,7 +225,9 @@ def s_ev(fr, t, s):
     lines = rich_layout(big, bs, 960)
     lw = lines[0][1]
     draw_rich(fr, t, big, bs, W / 2, y + 160, 960, -1.0, a=a, color=INK if dark else WHITE)
-    if s.get("sub"):
+    if s.get("sub") and s.get("sub_pill"):
+        R.paste_c(fr, pill(s["sub"], 40, (18, 8, 36), WHITE, padx=30), W / 2, y + 160 + len(lines) * bs * 1.28 + 60, a=a)
+    elif s.get("sub"):
         R.paste_c(fr, word_sprite(s["sub"], 48, False, DEEP if dark else T3), W / 2, y + 160 + len(lines) * bs * 1.28 + 50, a=a)
     if "strike_at" in s:
         for li, (_, lwi) in enumerate(lines):
@@ -776,6 +778,203 @@ def s_ctapill(fr, t, s):
     R.paste_c(fr, p, s.get("x", W / 2 - 30), s.get("y", 1480), a=a, s=1.0 + 0.03 * math.sin(t * 4))
 
 
+
+# ------------------------------------------------------------------ interactive game scenes (added 9 Dec 2026)
+# Research (9 Dec 2026): interactive "guess before reveal" / quiz Reels earn more completion and comments; Instagram ranks on
+# watch time + replays + sends. These scenes put a decision in front of the viewer every 3-4 s with a visible countdown,
+# a reveal stamp and a running round counter, so people stay to see if they were right and comment their score.
+FLAG_COL = (255, 77, 109)      # coral "flag" accent (used only for the FLAG verdict)
+FINE_COL = (255, 255, 255)
+
+
+def timer_sprite(num, frac, d=150):
+    """Countdown bubble: white disc, depleting purple arc, big number."""
+    fb = round(frac * 48) / 48
+    def mk():
+        ss = 3
+        S = d * ss
+        lw = int(S * 0.085)
+        im = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+        dr = ImageDraw.Draw(im)
+        dr.ellipse([0, 0, S - 1, S - 1], fill=(255, 255, 255, 255))
+        dr.ellipse([lw, lw, S - lw, S - lw], outline=(236, 224, 255, 255), width=lw)
+        if fb > 0:
+            dr.arc([lw, lw, S - lw, S - lw], -90, -90 + 360 * fb, fill=PURPLE + (255,), width=lw)
+        im = im.resize((d, d), Image.LANCZOS)
+        sp = R.tsprite(str(num), "Bold", int(d * 0.5), DEEP)
+        im.paste(sp, ((d - sp.width) // 2, (d - sp.height) // 2 + 2), sp)
+        return im
+    return cached(("timer", num, fb, d), mk)
+
+
+def draw_timer(fr, t, t0, t1, cx, cy, a=1.0, d=150, count=3):
+    """count-down (3-2-1 by default) spread evenly between t0 and t1; each number pops in."""
+    if not (t0 <= t < t1 + 0.14):
+        return
+    n0 = max(1, int(count))
+    step = (t1 - t0) / n0
+    u = min(t - t0, t1 - t0 - 1e-3)
+    sec = int(u / step)
+    local = (u - sec * step) / step
+    out = R.prog(t, t1, 0.12)
+    pk = 1.0 + 0.18 * (1 - R.eo3(R.clamp(local * step / 0.22)))
+    R.paste_c(fr, timer_sprite(n0 - sec, 1 - (sec + local) / n0, d), cx, cy, a=a * R.eo3(R.prog(t, t0, 0.18)) * (1 - out), s=pk * (1 - 0.4 * out))
+
+
+def game_card(text, w=840, h=360, label=None):
+    def mk():
+        pad = 60
+        base = shadow_card(w, h, 48).copy()
+        f = R.font("Bold", 60)
+        sz = 60
+        lines = R.wrap(text, f, w - 110)
+        while len(lines) > 3 and sz > 44:
+            sz -= 4
+            f = R.font("Bold", sz)
+            lines = R.wrap(text, f, w - 110)
+        lh = sz * 1.22
+        top = pad + (h - len(lines) * lh) / 2 + (22 if label else 0)
+        if label:
+            lp = pill(label, 26, (242, 232, 255), DEEP, padx=20)
+            base.paste(lp, (pad + 50, pad + 34), lp)
+        for i, ln in enumerate(lines):
+            sp = R.tsprite(ln, "Bold", sz, INK)
+            base.paste(sp, (pad + 55 - 8, int(top + i * lh)), sp)
+        return base
+    return cached(("gcard", text, w, h, label), mk)
+
+
+def verdict_stamp(text, col, size=92, angle=-8):
+    def mk():
+        txtcol = WHITE if col != FINE_COL else DEEP
+        sp = R.tsprite(text, "Bold", size, txtcol, None, 6)
+        w, h = sp.width + 70, int(size * 1.6)
+        im = D.rrect_sprite(w, h, 26, col).copy()
+        bd = D.rrect_sprite(w - 20, h - 20, 20, (0, 0, 0), alpha=0, outline=txtcol, ow=4)
+        im.paste(bd, (10, 10), bd)
+        im.paste(sp, ((w - sp.width) // 2, (h - sp.height) // 2 + 3), sp)
+        return im.rotate(angle, resample=Image.BICUBIC, expand=True)
+    return cached(("vstamp", text, col, size, angle), mk)
+
+
+def s_swipe(fr, t, s):
+    """'Flag or fine?' swipe game. cards: [{at, text, verdict 'flag'|'fine', decide_at, out_at, note?, label?}].
+    Each card drops in, a 3-2-1 timer runs, the verdict stamp lands, the matching side pill pulses, the card flies off
+    to that side and an optional note line explains why."""
+    y = s.get("y", 880)
+    cx = s.get("cx", 500)
+    left, right = s.get("left", "FINE"), s.get("right", "FLAG IT")
+    flag_txt, fine_txt = s.get("flag_stamp", "FLAG IT"), s.get("fine_stamp", "FINE")
+    a_all = fade(t, s["at"], s["until"], 0.15, 0.2)
+    cur = None
+    for c in s["cards"]:
+        if c["at"] <= t < c.get("next", c["out_at"] + 0.9):
+            cur = c
+    # side pills (always visible during the game)
+    sy = s.get("sides_y", 1290)
+    for side, txt in (("fine", left), ("flag", right)):
+        x = cx - 215 if side == "fine" else cx + 215
+        hot = cur is not None and cur["verdict"] == side and t >= cur["decide_at"]
+        pp = R.prog(t, cur["decide_at"], 0.35) if hot else 0
+        bump = 1.0 + 0.16 * math.sin(math.pi * pp) if 0 < pp < 1 else 1.0
+        col = (FLAG_COL if side == "flag" else (255, 255, 255)) if hot else (255, 255, 255)
+        tc = WHITE if (hot and side == "flag") else DEEP
+        arrow = txt   # Poppins has no arrow glyphs
+        R.paste_c(fr, pill(arrow, 40, col, tc, padx=34), x, sy, a=a_all * (1.0 if hot or cur is None or t < cur["decide_at"] else 0.55), s=bump)
+    for c in s["cards"]:
+        if not (c["at"] <= t < c["out_at"] + 0.6):
+            continue
+        pin = R.prog(t, c["at"], 0.38)
+        pout = R.prog(t, c["out_at"], 0.45)
+        card = game_card(c["text"], label=c.get("label"))
+        dirn = 1 if c["verdict"] == "flag" else -1
+        lean = 0.0
+        if t >= c["decide_at"]:
+            lean = 4.0 * R.eo3(R.prog(t, c["decide_at"], 0.3)) * dirn
+        ang = -(lean + 22 * R.eo3(pout) * dirn) + (1 - R.eo3(pin)) * 6
+        x = cx + dirn * R.eo3(pout) * 900 + lean * 6
+        yy = y + (1 - R.eo3(pin)) * 520 + 40 * R.eo3(pout)
+        sc = 0.86 + 0.14 * R.back(pin, 1.8) if pin < 1 else 1.0
+        im = card
+        if abs(ang) > 0.05:
+            im = im.rotate(ang, resample=Image.BICUBIC, expand=True)
+        ca = a_all * min(1, pin * 2.5) * (1 - R.eo3(pout) * 0.6)
+        R.paste_c(fr, im, x, yy, a=ca, s=sc)
+        stp = R.prog(t, c["decide_at"], 0.28)
+        if stp > 0:
+            st = verdict_stamp(flag_txt if c["verdict"] == "flag" else fine_txt, FLAG_COL if c["verdict"] == "flag" else (120, 220, 160),
+                               angle=-8 - ang * 0.6)
+            k = 2.2 - 1.2 * R.eo3(stp) if stp < 1 else 1.0
+            R.paste_c(fr, st, x + 250 + dirn * 0, yy - 215, a=ca * min(1, stp * 3), s=k)
+        # countdown above the card
+        draw_timer(fr, t, c.get("timer_at", c["at"] + 0.4), c["decide_at"], cx, y - 300, a=a_all, count=s.get("count", 3))
+        # note under the card once decided
+        if c.get("note"):
+            npg = R.prog(t, c["decide_at"] + 0.25, 0.3)
+            na = npg * (1 - R.prog(t, c["out_at"] + 0.1, 0.25))
+            if na > 0:
+                nsp = pill(c["note"], 36, (18, 8, 36), WHITE, padx=30)
+                R.paste_c(fr, nsp, cx, y + 270, a=a_all * na, s=0.9 + 0.1 * R.eo3(npg))
+
+
+def s_quiz(fr, t, s):
+    """Timed quiz: question, 2-4 big answer rows (A/B/C), 3-2-1 timer, reveal (right answer turns purple with a tick,
+    the others fade). Keys: q, options [text...], answer (index), timer_at, reveal_at, y, optional note + note_at, kicker."""
+    a = fade(t, s["at"], s["until"], 0.0, 0.2)
+    y = s.get("y", 430)
+    dark = s.get("dark", False)
+    col = INK if dark else WHITE
+    if s.get("kicker"):
+        R.paste_c(fr, pill(s["kicker"], 32, PURPLE, WHITE), W / 2, y - 80, a=a)
+    qh = draw_rich(fr, t, s["q"], s.get("q_size", 76), W / 2, y, 960, s["at"] + 0.05, a=a, color=col)
+    ry = y + qh + 70
+    rev = R.prog(t, s["reveal_at"], 0.3)
+    opts = s["options"]
+    for i, o in enumerate(opts):
+        p = R.prog(t, s["at"] + 0.25 + i * 0.12, 0.3)
+        if p <= 0:
+            continue
+        right = i == s["answer"]
+        w, h = 840, 124
+        if rev > 0 and right:
+            im = D.rrect_sprite(w, h, 34, PURPLE).copy()
+            sp = R.tsprite(o, "Bold", 48, WHITE)
+            b = tick_badge(76)
+        else:
+            im = D.rrect_sprite(w, h, 34, (255, 255, 255), alpha=245).copy()
+            sp = R.tsprite(o, "Bold", 48, INK)
+            b = num_badge("ABCD"[i], 76)
+        im.paste(b, (24, (h - 76) // 2), b)
+        im.paste(sp, (124 - 8, (h - sp.height) // 2 + 2), sp)
+        oa = 1.0 if (rev <= 0 or right) else 1 - 0.6 * rev
+        bump = 1.0 + 0.10 * math.sin(math.pi * rev) if (right and 0 < rev < 1) else 1.0
+        R.paste_c(fr, im, s.get("cx", 500), ry + i * 148, a=a * oa * min(1, p * 2.5), s=bump * (max(0.01, 0.75 + 0.25 * R.back(p, 2.0)) if p < 1 else 1.0))
+    draw_timer(fr, t, s["timer_at"], s["reveal_at"], W / 2, ry + len(opts) * 148 + 60, a=a, count=s.get("count", 3))
+    if s.get("pause_hint") and t < s["reveal_at"]:
+        hp = R.prog(t, s["at"] + 0.4, 0.3)
+        R.paste_c(fr, pill(s["pause_hint"], 34, (18, 8, 36), WHITE, padx=28), W / 2, ry + len(opts) * 148 + 175, a=a * hp * (0.8 + 0.2 * math.sin(t * 6)))
+    if s.get("note"):
+        npg = R.prog(t, s.get("note_at", s["reveal_at"] + 0.5), 0.3)
+        if npg > 0:
+            R.paste_c(fr, pill(s["note"], 36, (18, 8, 36), WHITE, padx=30), W / 2, ry + len(opts) * 148 + 60, a=a * npg, s=0.9 + 0.1 * R.eo3(npg))
+
+
+def s_rounds(fr, t, s):
+    """Round counter pill, e.g. 'ROUND 2/3' with progress dots. marks: [t_round1, t_round2, ...]."""
+    a = fade(t, s["at"], s["until"], 0.2, 0.2)
+    marks = s["marks"]
+    n = len(marks)
+    cur = max([i for i, m in enumerate(marks) if t >= m] or [0])
+    lab = s.get("label", "ROUND")
+    sp = pill(f"{lab} {cur + 1}/{n}", 32, (255, 255, 255), DEEP, padx=28)
+    pk = R.prog(t, marks[cur], 0.3)
+    R.paste_c(fr, sp, W / 2, s.get("y", 380), a=a, s=1.0 + 0.12 * math.sin(math.pi * pk) if 0 < pk < 1 else 1.0)
+    for i in range(n):
+        on = i <= cur
+        R.paste_c(fr, D.rrect_sprite(40 if on else 18, 12, 6, PURPLE if on else (255, 255, 255), alpha=255 if on else 150),
+                  W / 2 + (i - (n - 1) / 2) * 52, s.get("y", 380) + 52, a=a)
+
+
 # ------------------------------------------------------------------ whole frame
 def shake_off(t, ctx):
     for sh in ctx.spec.get("shakes", []):
@@ -814,8 +1013,8 @@ def compose(src, t, u, shot, ctx):
         fr.paste(g, (0, 0), g)
     dim = 0.0
     for s in ctx.scenes:
-        if s["kind"] in ("ev", "reality", "big") and s["at"] - 0.01 <= t <= s["until"] + 0.01:
-            dim = max(dim, s.get("dim", 0.28) * fade(t, s["at"], s["until"], 0.15 if s["at"] > 0 else 0, 0.15))
+        if s["kind"] in ("ev", "reality", "big", "swipe", "quiz") and s["at"] - 0.01 <= t <= s["until"] + 0.01:
+            dim = max(dim, s.get("dim", 0.42 if s["kind"] in ("swipe", "quiz") else 0.28) * fade(t, s["at"], s["until"], 0.15 if s["at"] > 0 else 0, 0.15))
     if dim > 0 and not light:
         fr = Image.blend(fr, Image.new("RGB", (W, H), (14, 6, 28)), dim)
     if ctx.spec.get("tag_from", 0) <= t < ctx.spec.get("tag_until", 99):
@@ -854,6 +1053,12 @@ def compose(src, t, u, shot, ctx):
             s_partner(fr, t, s)
         elif k == "partnerbadge":
             s_partnerbadge(fr, t, s)
+        elif k == "swipe":
+            s_swipe(fr, t, s)
+        elif k == "quiz":
+            s_quiz(fr, t, s)
+        elif k == "rounds":
+            s_rounds(fr, t, s)
         elif k == "big" and s.get("confetti_at"):
             pass
     for fl in ctx.spec.get("flashes", []):
@@ -1089,6 +1294,30 @@ def sfx(ctx):
         if s["kind"] == "end":
             add(s["at"] + 0.05, pop(700), 0.8)
             add(s["logo_at"], ding(), 0.6)
+        if s["kind"] == "swipe":
+            for c in s["cards"]:
+                add(c["at"], whoosh(0.24), 0.55)
+                add(c["at"] + 0.3, pop(520, 0.1), 0.6)
+                t0, t1 = c.get("timer_at", c["at"] + 0.4), c["decide_at"]
+                nn = max(1, int(s.get("count", 3)))
+                for k in range(nn):
+                    add(t0 + k * (t1 - t0) / nn, pop(980, 0.07), 0.55)
+                    add(t0 + k * (t1 - t0) / nn, tick(), 0.8)
+                add(t1, thud(), 0.75 if c["verdict"] == "flag" else 0.4)
+                add(t1 + 0.02, ding(0.5) if c["verdict"] == "fine" else pop(300, 0.2), 0.6)
+                add(c["out_at"], whoosh(0.3), 0.6)
+        if s["kind"] == "quiz":
+            nn = max(1, int(s.get("count", 3)))
+            for k in range(nn):
+                add(s["timer_at"] + k * (s["reveal_at"] - s["timer_at"]) / nn, pop(980, 0.07), 0.55)
+                add(s["timer_at"] + k * (s["reveal_at"] - s["timer_at"]) / nn, tick(), 0.8)
+            for i in range(len(s["options"])):
+                add(s["at"] + 0.25 + i * 0.12, pop(560 + 60 * i, 0.09), 0.6)
+            add(s["reveal_at"], ding(), 0.7)
+            add(s["reveal_at"], thud(), 0.45)
+        if s["kind"] == "rounds":
+            for m in s["marks"][1:]:
+                add(m, pop(760, 0.09), 0.6)
         if s["kind"] == "ev" and "strike_at" in s:
             add(s["strike_at"], whoosh(0.22), 0.6)
     return out

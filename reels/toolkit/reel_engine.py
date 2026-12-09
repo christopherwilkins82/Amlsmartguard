@@ -1059,8 +1059,8 @@ def cmd_qc(path):
           f"duration {dur:.2f}s; size {int(j['format']['size']) / 1e6:.1f} MB")
     if (v["width"], v["height"]) != (W, H):
         print("WARNING: not 1080x1920")
-    if not 25 <= dur <= 40:
-        print("WARNING: duration outside 25-40 s")
+    if not 15 <= dur <= 40:
+        print("WARNING: duration outside 15-40 s")
     if a:
         err = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", path, "-af", "ebur128=peak=true", "-f", "null", "-"],
                              capture_output=True, text=True).stderr

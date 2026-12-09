@@ -6,7 +6,7 @@ Style: lively, fast, text-driven, real stock footage, synthesised music and soun
 ## 1. What makes a Reel perform (research, 5 Dec 2026)
 - Instagram ranks Reels mainly on watch time, likes per reach and sends per reach (DM shares). Sends matter most for reaching non-followers.
 - Viewers decide in about 1-2 seconds. The best hook in 2026 samples was an on-screen text claim, then a relatable scenario.
-- 15-30 s performs best. Aim for 24-30 s.
+- Shorter wins: completion and replays outrank length. Aim for **15-22 s** (see 1c).
 - Build every Reel from these parts:
   1. Hook text visible from frame 0 (never fade it in), with a pill label naming the format (MYTH, FAQ, AUSTRAC UPDATE, POV, PRODUCT, PLOT TWIST...).
   2. A recognisable format (myth vs fact, FAQ, expectation vs reality, POV, A or B, pop quiz, "things nobody tells you", "3 questions").
@@ -27,6 +27,25 @@ Style: lively, fast, text-driven, real stock footage, synthesised music and soun
 - **"The short version" sticker explainer** (`examples/tranche2_short_version.json`): light lilac canvas with outline doodles (`bg: "light", doodles: true`), hook "Tranche 2 in 20 seconds" for one sector, a `checklist` of big sticker boxes that get hand-drawn ticks (the sector's ongoing obligations, sourced from AUSTRAC), one footage beat ("Or let one team run it for you"), then `chips`: sticker tags that pop in one by one with AML Smart Guard proof points, then the check-in CTA. Bold ink outlines with a hard deep-purple offset shadow.
 - **"Waiting -> done" loop over footage** (`examples/still_waiting_loop.json`): one person on screen (looking at a phone/laptop, not at camera), a white app `status` card over the lower half that flips between Pending and Verified, headline toggling every 3 s ("Still waiting on a client ID check?" -> "Ours take 60 seconds." -> a third proof line), a persistent `ctapill`, 15-20 s so it loops cleanly. Card details are samples (label them "(sample)"); every figure must be on amlsmartguard.com.au (e.g. 60-second ID verification via IDVerse).
 Rotate across all styles (showcase, short version, waiting loop, real-footage formats) so consecutive Reels never use the same one.
+
+## 1c. HIGH-IMPACT INTERACTIVE REELS (owner, 9 Dec 2026: overrides anything softer above)
+The owner wants every Reel **more exciting and interactive**, modelled on high-impact Reels and the competitor Reels he shared. Research (9 Dec 2026): Instagram ranks Reels on watch time/completion, replays and sends; quiz and "guess before reveal" Reels hold viewers because they stay to see if they were right; a static shot held past ~2-3 s loses people; a "#3 is the one..." tease or open loop keeps them to the end; a clean loop earns replays; Mosseri's year-end memo favoured raw, real-looking content over polish.
+**Every Reel must have all of these:**
+1. **A game from second 0.** The hook IS the game or challenge, on screen from frame 0: "Flag or fine?", "Quick quiz", "Pause and spot it", "This or that", "Guess the number", "3 rounds. Keep score." Add a short sub line such as "3 rounds. Pause if you need to." (`sub_pill: true`).
+2. **A decision every 3-4 s** with a visible 3-2-1 countdown, then a reveal with a stamp, sound and shake (`swipe`, `quiz`), and a round counter (`rounds`). 2-4 rounds.
+3. **Motion every 1-1.5 s:** a cut, card drop, stamp, pop or count. Nothing on screen stays still for more than ~2 s. Light-canvas stretches max ~2.5 s and always with `doodles: true`. Mostly real footage underneath (raw beats polished).
+4. **Big type only:** nothing smaller than ~40 px; questions 76+, answers 48+. If it needs small text, cut words.
+5. **The payoff answers the hook** and the end asks for the score: "Got 3/3? Comment it", plus a send prompt ("Send it to someone who'd get 0/3."). End on a frame that loops back into the hook.
+6. **15-22 s total.** Hook 2 s, rounds ~3.9 s each, one calm truth line, one proof beat (AML Smart Guard), end card ~3 s.
+7. **Still calm and accurate:** scenarios and answers come from AUSTRAC / legislation (e.g. AUSTRAC's sector indicators pages) or the approved wording; a "flag" means "look closer", never "crime". Add the truth line "One flag isn't proof. It means look closer." whenever you play Flag or fine.
+**Game formats (rotate; never the same as the previous Reel):**
+- **Flag or fine?** (`examples/flag_or_fine.json`): 3 swipe cards with scenarios from AUSTRAC's indicators for the sector, mixed verdicts (at least one FINE), note line under each ("An AUSTRAC risk indicator").
+- **Quick quiz** (`examples/quick_quiz_scene.json`): 2-3 `quiz` rounds with A/B/C answers, e.g. obligations FAQs (AUSTRAC-sourced) or proof points ("How long does our ID check take?" -> 60 seconds via IDVerse, on amlsmartguard.com.au).
+- **This or that:** two-option `quiz` rounds ("Who investigates the alert? Your team alone / Our Line 1 and Line 2 team").
+- **Myth or fact speed round:** `swipe` with `left: "FACT"`, `right: "MYTH"`, `fine_stamp: "FACT"`, `flag_stamp: "MYTH"`.
+- **Guess the number:** `quiz` round whose answer then counts up in a `score` card with confetti (verified figures only).
+- **Pause and spot it:** `quiz` with `pause_hint: "Pause. Spot it."` and 4 options, one of which is the odd one out.
+The app showcase, "short version" and "waiting loop" styles from 1b stay in the mix, but each must now open with a challenge or question and include at least one timed decision.
 
 ## 2. Content mix and sector
 Read `reels/state/reels.json`. Today's content type is `content_cycle[next_index]`; advance `next_index` (wrap around) after publishing.
@@ -70,7 +89,7 @@ Work in a folder outside the repo (e.g. `~/reels/<date>/`) with `clips/` inside,
 Look at frames at the hook (t=0), the reveal, every cut and every text change: no text over faces, nothing cut off, highlights read well, no unwanted footage. Text must stay inside x 65-1015 and y 250-1500; below y 950 keep it left of Instagram's icon column (use `cx` 490 and `max_w` 820).
 
 Spec (times in seconds; see `examples/`):
-- top level: `out`, `duration` (24-30), `clips_dir`, `tag_until` (hide the small top tag when the end card starts), optional `tag_from` (show the tag only from this time, e.g. the first cut, when it would sit on a face in the hook), `flashes` [t], `shakes` [{at, dur, amp}], `music` {bpm, drop (the reveal time), calm_from, calm_until (quiet bed under the poll)}.
+- top level: `out`, `duration` (15-22), `clips_dir`, `tag_until` (hide the small top tag when the end card starts), optional `tag_from` (show the tag only from this time, e.g. the first cut, when it would sit on a face in the hook), `flashes` [t], `shakes` [{at, dur, amp}], `music` {bpm, drop (the reveal time), calm_from, calm_until (quiet bed under the poll)}.
 - `shots`: [{start, clip, src0, fx?, fy?, zoom [from,to], punch? (default true), blur? (time it blurs, for poll/end)}], or {start, bg: "light"} for the light lilac canvas (no footage; use `dark: true` on big/end scenes there).
 - scenes (`kind`, `at`, `until`):
   - `ev`: hook. `label` (pill text), `label_style` "purple" or default white, optional `top` line, `big` (supports *highlight*), `size` (128 default; 110 for 2 lines), optional `sub`, optional `strike_at` (strikes the big text: use for myths/expectations). Visible from frame 0.
@@ -88,6 +107,10 @@ Spec (times in seconds; see `examples/`):
   - `ctapill`: `text`, `at`, `until`, `x`, `y`.
   - `partner` (light shot or footage): white card with "Enabled by" above the LexisNexis Risk Solutions logo, nothing else. `at`, `until`, `y`. The only way to show LexisNexis on screen besides `partnerbadge`.
   - `partnerbadge`: small white pill ("Enabled by" + logo) that pops in. `y`, `x` (centre) or `x0` (left edge, e.g. 70 under left-aligned `chips`), `h` (default 96). Use it instead of a LexisNexis chip.
+  - `swipe` (over footage, game): `y` (~860), `count` (3), optional `left`/`right` side-pill text (default FINE / FLAG IT), `fine_stamp`/`flag_stamp`, `cards` [{at, decide_at, out_at, verdict "fine"|"flag", text (max ~12 words), note?}]. Timer runs from `at`+0.4 to `decide_at` (~2.8 s); card flies off to its side at `out_at`; next card ~0.35 s later.
+  - `quiz` (footage or light with `dark`): `y`, `kicker` pill, `q` (*highlights*), `options` [2-4 short texts], `answer` (index), `timer_at`, `reveal_at` (~2.4 s later), optional `pause_hint`, `note` + `note_at`, `count`.
+  - `rounds`: round counter pill with dots, `marks` [start time of each round], `y` (~370), optional `label`.
+  - `ev` takes `sub_pill: true` to put the sub line on a dark pill (readable over footage).
   - `ev` takes `dark: true` on a light shot; `tag_until: 0` hides the small top tag (use it when a face fills the frame and the headline must sit higher, `y` ~150).
 
 ## 6. Publish
