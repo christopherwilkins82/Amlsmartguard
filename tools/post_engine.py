@@ -219,34 +219,24 @@ def logo(img, white):
 
 
 def badge(img, dark):
-    """'Enabled by LexisNexis® RiskNarrative®' pill: "Enabled by" + LexisNexis Risk Solutions logo
-    (assets/lexisnexis_rs_white.png on dark, lexisnexis_rs_dark.png on light) + "RiskNarrative®"."""
+    """'Enabled by' + LexisNexis Risk Solutions logo (assets/lexisnexis_rs_dark.png, original colours, unaltered)
+    on a white pill, the same on every background."""
     y_bottom = H - 84
-    mark = Image.open(A("lexisnexis_rs_white.png" if dark else "lexisnexis_rs_dark.png")).convert("RGBA")
+    mark = Image.open(A("lexisnexis_rs_dark.png")).convert("RGBA")
     h = 72
     f = font(22, 500)
-    f2 = font(23, 600)
     d = ImageDraw.Draw(img, "RGBA")
     mh = 44
     mark = mark.resize((int(mark.width * mh / mark.height), mh), Image.LANCZOS)
-    t1, t2 = "Enabled by", "RiskNarrative"
-    f3 = font(13, 500)
+    t1 = "Enabled by"
     tw = d.textlength(t1, font=f)
-    tw2 = d.textlength(t2, font=f2) + 2 + d.textlength("®", font=f3)
-    w = 28 + tw + 14 + mark.width + 14 + tw2 + 28
+    w = 28 + tw + 14 + mark.width + 28
     y0 = y_bottom - h
-    fill = (255, 255, 255, 18) if dark else (255, 255, 255, 140)
-    line = (255, 255, 255, 150) if dark else (205, 192, 220, 255)
+    fill = (255, 255, 255, 255)
+    line = (255, 255, 255, 255) if dark else (205, 192, 220, 255)
     d.rounded_rectangle([M, y0, M + w, y0 + h], radius=h // 2, fill=fill, outline=line, width=2)
-    tc = (255, 255, 255, 235) if dark else (60, 45, 95, 255)
-    tc2 = (255, 255, 255, 255) if dark else (20, 20, 20, 255)
-    d.text((M + 28, y0 + h / 2), t1, font=f, fill=tc, anchor="lm")
-    mx = int(M + 28 + tw + 14)
-    img.paste(mark, (mx, int(y0 + (h - mh) / 2)), mark)
-    d = ImageDraw.Draw(img, "RGBA")
-    tx = mx + mark.width + 14
-    d.text((tx, y0 + h / 2), t2, font=f2, fill=tc2, anchor="lm")
-    d.text((tx + d.textlength(t2, font=f2) + 2, y0 + h / 2 - 9), "®", font=f3, fill=tc2, anchor="lm")
+    d.text((M + 28, y0 + h / 2), t1, font=f, fill=(60, 45, 95, 255), anchor="lm")
+    img.paste(mark, (int(M + 28 + tw + 14), int(y0 + (h - mh) / 2)), mark)
 
 
 def icon(name, h, dark=False):

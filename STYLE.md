@@ -125,7 +125,7 @@ Rules: always niche and relevant (no broad tags like #business or #money, no "fo
 - Sub-line: max TWO short lines (about 32 characters each). Detail goes in the caption, not on the image
 - Thin divider + small footer naming the audience: "Practical AML for real estate." / "…for accounting firms." / "…for legal firms."
 - `amlsmartguard.com.au` on purple and light posts (optional on photos)
-- "Enabled by LexisNexis® RiskNarrative®" pill bottom-left (LexisNexis Risk Solutions logo, assets/lexisnexis_rs_*.png). In captions use the same wording: "Enabled by LexisNexis® RiskNarrative®", never "Powered by LexisNexis".
+- "Enabled by" + LexisNexis Risk Solutions logo on a white pill, bottom-left (assets/lexisnexis_rs_dark.png, original colours, never recoloured; no RiskNarrative text on the image). In captions use the same wording: "Enabled by LexisNexis® RiskNarrative®", never "Powered by LexisNexis".
 
 ## Photos: related to the post, never samey
 **Relevance first.** The photo must connect to that day's topic, either literally or as a clear metaphor a viewer gets in a second:
