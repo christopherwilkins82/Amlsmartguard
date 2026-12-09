@@ -45,7 +45,7 @@ Together this keeps cost/value content at roughly 30% of posts.
 
 **What they don't tell you** – kicker "<SECTOR> • What they don't tell you". A true, general point about AML services that buyers often miss, answered by how AML Smart Guard works. Examples: "Software doesn't\ninvestigate *alerts*." / "People do. Ours is a Line 1\nand Line 2 compliance team."; "An ID check isn't\nyour whole *program*."; "Your program still\nneeds *running*." The point must be true of AML services in general – never claim or imply that a particular provider, or "other providers", hides things, does something badly or lacks a feature. Never name or picture a competitor.
 
-**Differentiators** – what makes AML Smart Guard different, using ONLY facts from amlsmartguard.com.au (re-check on the day) and the company facts: one platform + one service ("One Platform. One Service. One Solution."); our own Line 1 and Line 2 compliance team investigates alerts; AML Compliance Team handles KYB and beneficial owners; due diligence through to alert triage and investigations; powered by LexisNexis Risk Solutions; workflows designed for Tranche 2 sectors and mapped to AUSTRAC guidance; client ID verification through IDVerse in about 60 seconds; managed onboarding; 24/7 support. No comparisons ("better than", "only provider", "fastest") unless the website itself says so.
+**Differentiators** – what makes AML Smart Guard different, using ONLY facts from amlsmartguard.com.au (re-check on the day) and the company facts: one platform + one service ("One Platform. One Service. One Solution."); our own Line 1 and Line 2 compliance team investigates alerts; AML Compliance Team handles KYB and beneficial owners; due diligence through to alert triage and investigations; enabled by LexisNexis® RiskNarrative® (LexisNexis Risk Solutions); workflows designed for Tranche 2 sectors and mapped to AUSTRAC guidance; client ID verification through IDVerse in about 60 seconds; managed onboarding; 24/7 support. No comparisons ("better than", "only provider", "fastest") unless the website itself says so.
 
 **FAQ** – kicker "FAQ • <SECTOR>", headline is the question (ends with ?), sub-line is the short answer. Questions people actually ask: Do I need to enrol? Who investigates alerts? How long does a client ID check take? What does ongoing monitoring mean? Do I need an AML/CTF program before I start? What records do I keep? Answers must come from AUSTRAC/legislation (for obligations) or the website (for how AML Smart Guard works); if unsure, pick another question. Carousel FAQs: cover "*3 questions*\nwe hear from\n<sector>.", one Q&A per slide (title = question, body = answer).
 
@@ -125,7 +125,7 @@ Rules: always niche and relevant (no broad tags like #business or #money, no "fo
 - Sub-line: max TWO short lines (about 32 characters each). Detail goes in the caption, not on the image
 - Thin divider + small footer naming the audience: "Practical AML for real estate." / "…for accounting firms." / "…for legal firms."
 - `amlsmartguard.com.au` on purple and light posts (optional on photos)
-- "Powered by LexisNexis" pill bottom-left
+- "Enabled by LexisNexis® RiskNarrative®" pill bottom-left (LexisNexis Risk Solutions logo, assets/lexisnexis_rs_*.png). In captions use the same wording: "Enabled by LexisNexis® RiskNarrative®", never "Powered by LexisNexis".
 
 ## Photos: related to the post, never samey
 **Relevance first.** The photo must connect to that day's topic, either literally or as a clear metaphor a viewer gets in a second:

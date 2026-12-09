@@ -219,32 +219,34 @@ def logo(img, white):
 
 
 def badge(img, dark):
-    """'Powered by LexisNexis' pill. Uses assets/badge_white.png / badge_dark.png if supplied (full pill),
-    otherwise draws the pill and places the LexisNexis mark."""
-    full = A("badge_white.png" if dark else "badge_dark.png")
+    """'Enabled by LexisNexis® RiskNarrative®' pill: "Enabled by" + LexisNexis Risk Solutions logo
+    (assets/lexisnexis_rs_white.png on dark, lexisnexis_rs_dark.png on light) + "RiskNarrative®"."""
     y_bottom = H - 84
-    if os.path.exists(full):
-        b = Image.open(full).convert("RGBA"); h = 56
-        b = b.resize((int(b.width * h / b.height), h), Image.LANCZOS)
-        img.paste(b, (M, y_bottom - h), b); return
-    mark = None
-    for name in (("lexisnexis_white.png", "lexisnexis_white_ref.png") if dark else ("lexisnexis_dark.png", "lexisnexis_dark_ref.png")):
-        if os.path.exists(A(name)):
-            mark = Image.open(A(name)).convert("RGBA"); break
-    h = 64
+    mark = Image.open(A("lexisnexis_rs_white.png" if dark else "lexisnexis_rs_dark.png")).convert("RGBA")
+    h = 72
     f = font(22, 500)
+    f2 = font(23, 600)
     d = ImageDraw.Draw(img, "RGBA")
-    mh = 40
+    mh = 44
     mark = mark.resize((int(mark.width * mh / mark.height), mh), Image.LANCZOS)
-    tw = d.textlength("Powered by", font=f)
-    w = 26 + tw + 14 + mark.width + 26
+    t1, t2 = "Enabled by", "RiskNarrative"
+    f3 = font(13, 500)
+    tw = d.textlength(t1, font=f)
+    tw2 = d.textlength(t2, font=f2) + 2 + d.textlength("®", font=f3)
+    w = 28 + tw + 14 + mark.width + 14 + tw2 + 28
     y0 = y_bottom - h
     fill = (255, 255, 255, 18) if dark else (255, 255, 255, 140)
     line = (255, 255, 255, 150) if dark else (205, 192, 220, 255)
     d.rounded_rectangle([M, y0, M + w, y0 + h], radius=h // 2, fill=fill, outline=line, width=2)
     tc = (255, 255, 255, 235) if dark else (60, 45, 95, 255)
-    d.text((M + 26, y0 + h / 2), "Powered by", font=f, fill=tc, anchor="lm")
-    img.paste(mark, (int(M + 26 + tw + 14), int(y0 + (h - mh) / 2)), mark)
+    tc2 = (255, 255, 255, 255) if dark else (20, 20, 20, 255)
+    d.text((M + 28, y0 + h / 2), t1, font=f, fill=tc, anchor="lm")
+    mx = int(M + 28 + tw + 14)
+    img.paste(mark, (mx, int(y0 + (h - mh) / 2)), mark)
+    d = ImageDraw.Draw(img, "RGBA")
+    tx = mx + mark.width + 14
+    d.text((tx, y0 + h / 2), t2, font=f2, fill=tc2, anchor="lm")
+    d.text((tx + d.textlength(t2, font=f2) + 2, y0 + h / 2 - 9), "®", font=f3, fill=tc2, anchor="lm")
 
 
 def icon(name, h, dark=False):
