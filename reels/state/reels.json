@@ -94,7 +94,14 @@
     }
    ],
    "url": null,
-   "shared_to_grid": false
+   "shared_to_grid": false,
+   "buffer": {
+    "instagram": "6b1901abe4418da6b9f9c1bf",
+    "linkedin": "6b1901b122af886300ee0fe0",
+    "facebook": "paused by owner"
+   },
+   "scheduled_for": "2026-12-09T18:30:00+11:00",
+   "video_url": "https://raw.githubusercontent.com/christopherwilkins82/Amlsmartguard/04c5ab43c23a601c80279c572c03e65c0fc825ab/reels/AMLSG_Reel_2026-12-09_Who-handles-the-alert.mp4"
   }
  ],
  "content_cycle": [
