@@ -818,7 +818,7 @@ def compose(src, t, u, shot, ctx):
             dim = max(dim, s.get("dim", 0.28) * fade(t, s["at"], s["until"], 0.15 if s["at"] > 0 else 0, 0.15))
     if dim > 0 and not light:
         fr = Image.blend(fr, Image.new("RGB", (W, H), (14, 6, 28)), dim)
-    if t < ctx.spec.get("tag_until", 99):
+    if ctx.spec.get("tag_from", 0) <= t < ctx.spec.get("tag_until", 99):
         tag = D.spr("AML SMART GUARD", "Bold", 26, WHITE, spacing=8)
         R.paste_c(fr, D.rrect_sprite(tag.width + 40, 50, 25, DEEP if light else (18, 8, 36), alpha=230 if light else 140), W / 2, 280)
         R.paste_c(fr, tag, W / 2, 280, a=0.95)

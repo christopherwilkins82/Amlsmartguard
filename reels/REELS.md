@@ -70,7 +70,7 @@ Work in a folder outside the repo (e.g. `~/reels/<date>/`) with `clips/` inside,
 Look at frames at the hook (t=0), the reveal, every cut and every text change: no text over faces, nothing cut off, highlights read well, no unwanted footage. Text must stay inside x 65-1015 and y 250-1500; below y 950 keep it left of Instagram's icon column (use `cx` 490 and `max_w` 820).
 
 Spec (times in seconds; see `examples/`):
-- top level: `out`, `duration` (24-30), `clips_dir`, `tag_until` (hide the small top tag when the end card starts), `flashes` [t], `shakes` [{at, dur, amp}], `music` {bpm, drop (the reveal time), calm_from, calm_until (quiet bed under the poll)}.
+- top level: `out`, `duration` (24-30), `clips_dir`, `tag_until` (hide the small top tag when the end card starts), optional `tag_from` (show the tag only from this time, e.g. the first cut, when it would sit on a face in the hook), `flashes` [t], `shakes` [{at, dur, amp}], `music` {bpm, drop (the reveal time), calm_from, calm_until (quiet bed under the poll)}.
 - `shots`: [{start, clip, src0, fx?, fy?, zoom [from,to], punch? (default true), blur? (time it blurs, for poll/end)}], or {start, bg: "light"} for the light lilac canvas (no footage; use `dark: true` on big/end scenes there).
 - scenes (`kind`, `at`, `until`):
   - `ev`: hook. `label` (pill text), `label_style` "purple" or default white, optional `top` line, `big` (supports *highlight*), `size` (128 default; 110 for 2 lines), optional `sub`, optional `strike_at` (strikes the big text: use for myths/expectations). Visible from frame 0.
