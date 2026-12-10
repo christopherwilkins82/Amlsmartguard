@@ -29,7 +29,7 @@ cached = D.cached
 
 
 # ------------------------------------------------------------------ helpers
-def word_sprite(word, size, hl, color=WHITE, wt="Bold"):
+def word_sprite(word, size, hl, color=WHITE, wt="Bold", shadow=True):
     """A word with a soft shadow; highlighted words sit on a purple rounded box."""
     def mk():
         f = R.font(wt, size)
@@ -41,7 +41,7 @@ def word_sprite(word, size, hl, color=WHITE, wt="Bold"):
             d = ImageDraw.Draw(im)
             d.rounded_rectangle([20, 20 + int(size * 0.10), w - 20, h - 20 - int(size * 0.02)], radius=int(size * 0.22),
                                 fill=PURPLE + (255,))
-        elif sum(color) > 400:
+        elif shadow and sum(color) > 400:
             m = Image.new("L", (w, h), 0)
             ImageDraw.Draw(m).text((20, 20 + pady), word, font=f, fill=200)
             m = m.filter(ImageFilter.GaussianBlur(size * 0.10))
@@ -53,7 +53,7 @@ def word_sprite(word, size, hl, color=WHITE, wt="Bold"):
         tx = Image.new("RGBA", (w, h), tuple(color) + (0,))
         tx.putalpha(m)
         return Image.alpha_composite(im, tx)
-    return cached(("ws", word, size, hl, tuple(color), wt), mk)
+    return cached(("ws", word, size, hl, tuple(color), wt, shadow), mk)
 
 
 def rich_layout(text, size, max_w, gap=1.28):
@@ -90,7 +90,7 @@ def rich_layout(text, size, max_w, gap=1.28):
     return cached(("rl", text, size, max_w), mk)
 
 
-def draw_rich(fr, t, text, size, cx, y, max_w, t0, a=1.0, stagger=0.055, gap=1.28, center=True, x0=None, color=WHITE):
+def draw_rich(fr, t, text, size, cx, y, max_w, t0, a=1.0, stagger=0.055, gap=1.28, center=True, x0=None, color=WHITE, plain_hl=False):
     """Word-pop text: each word scales in with a little overshoot, staggered. Returns block height."""
     lines = rich_layout(text, size, max_w)
     lh = size * gap
@@ -102,7 +102,10 @@ def draw_rich(fr, t, text, size, cx, y, max_w, t0, a=1.0, stagger=0.055, gap=1.2
             p = R.prog(t, tw, 0.32)
             if p > 0:
                 s = max(0.01, 0.55 + 0.45 * R.back(p, 2.2)) if p < 1 else 1.0
-                sp = word_sprite(w, size, hl, WHITE if hl else color)
+                if plain_hl:   # illustrated look: highlighted words in purple ink, no box
+                    sp = word_sprite(w, size, False, PURPLE if hl else color, shadow=False)
+                else:
+                    sp = word_sprite(w, size, hl, WHITE if hl else color)
                 R.paste_c(fr, sp, left + x + ww / 2, y + li * lh + lh / 2, a=a * min(1, p * 2.5), s=s)
             k += 1
     return len(lines) * lh
@@ -632,7 +635,7 @@ def s_checklist(fr, t, s):
     a = fade(t, s["at"], s["until"], 0.0, 0.2)
     y0 = s.get("y", 560)
     if s.get("title"):
-        draw_rich(fr, t, s["title"], s.get("title_size", 76), W / 2, y0 - 190, 960, s["at"] - 1 if s.get("title_now") else s["at"], a=a, color=INK)
+        draw_rich(fr, t, s["title"], s.get("title_size", 76), W / 2, y0 - s.get("title_gap", 190), 960, s["at"] - 1 if s.get("title_now") else s["at"], a=a, color=INK, plain_hl=s.get("plain_hl", False))
     bw, bh, gap = s.get("w", 820), s.get("h", 104), s.get("gap", 128)
     for i, it in enumerate(s["items"]):
         ta, tt, text = it[0], it[1], it[2]
@@ -647,7 +650,7 @@ def s_checklist(fr, t, s):
             cb = cached(("cb",), lambda: D.rrect_sprite(64, 64, 12, (255, 255, 255), outline=INK, ow=5))
             bx = W / 2 - 20 - bw / 2 + 62
             R.paste_c(fr, cb, bx, cy, a=a)
-            sz = 46
+            sz = s.get("size", 46)
             while R.font("Bold", sz).getlength(text) > bw - 150 and sz > 30:
                 sz -= 2
             D.paste_l(fr, R.tsprite(text, "Bold", sz, INK), bx + 62, cy + 2, a=a)
@@ -674,7 +677,7 @@ def s_chips(fr, t, s):
     """Sticker chips that pop in one by one, left-aligned, with a little wobble."""
     a = fade(t, s["at"], s["until"], 0.0, 0.2)
     if s.get("title"):
-        draw_rich(fr, t, s["title"], s.get("title_size", 84), W / 2, s.get("title_y", 380), 960, s["at"] + 0.05, a=a, color=INK)
+        draw_rich(fr, t, s["title"], s.get("title_size", 84), W / 2, s.get("title_y", 380), 960, s["at"] + 0.05, a=a, color=INK, plain_hl=s.get("plain_hl", False))
     x0, y0, gap = s.get("x", 70), s.get("y", 640), s.get("gap", 96)
     for i, (ti, text) in enumerate(s["items"]):
         p = R.prog(t, ti, 0.35)
@@ -685,14 +688,17 @@ def s_chips(fr, t, s):
         if abs(ang) > 0.2:
             sp = sp.rotate(ang, resample=Image.BICUBIC, expand=True)
         sc = max(0.01, 0.6 + 0.4 * R.back(p, 2.4)) if p < 1 else 1.0
-        R.paste_c(fr, sp, x0 + sp.width / 2, y0 + i * gap, a=a * min(1, p * 3), s=sc)
+        cxp = W / 2 if s.get("align") == "center" else x0 + sp.width / 2
+        R.paste_c(fr, sp, cxp, y0 + i * gap, a=a * min(1, p * 3), s=sc)
 
 
-def doodles(fr, t, seed=11):
+def doodles(fr, t, seed=11, avoid_top=False):
     """Small outline sparkles, circles and plus signs around the edges of the light canvas, gently bobbing."""
     rng = np.random.default_rng(seed)
     d = ImageDraw.Draw(fr)
     spots = [(60, 420), (1010, 360), (40, 980), (1030, 860), (90, 1560), (990, 1600), (520, 1720), (960, 1180), (130, 1280), (300, 330), (800, 1760)]
+    if avoid_top:
+        spots = [(60, 560), (1020, 600), (40, 980), (1030, 860), (1000, 1560), (520, 1740), (960, 1180), (40, 1300), (800, 1760), (1010, 120), (70, 110)]
     for i, (x, y) in enumerate(spots):
         kind = i % 3
         bob = math.sin(t * 1.6 + i) * 8
@@ -997,6 +1003,133 @@ def shake_off(t, ctx):
 
 
 
+# ------------------------------------------------------------------ illustrated explainer (added 10 Dec 2026)
+# Modelled on the hand-drawn "short version" ad the owner shared: flat paper background, ink-and-purple illustrations
+# (library in assets/illustrations/), sticker boxes that get ticked, ticked sticker tags, a big tick, a fixed button bar.
+# Calm explainer pacing: one idea per scene, no quiz, no countdown, no flashes or shakes.
+PAPER_BG = (233, 226, 252)
+ILLUS_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "assets", "illustrations")
+
+
+def paper_bg():
+    def mk():
+        im = Image.new("RGB", (W, H), PAPER_BG)
+        rng = np.random.default_rng(3)
+        n = rng.normal(0, 3.0, (H // 2, W // 2)).astype(np.float32)
+        g = Image.fromarray(np.clip(128 + n, 0, 255).astype(np.uint8)).resize((W, H), Image.BILINEAR)
+        return Image.blend(im, Image.merge("RGB", (g, g, g)), 0.035)
+    return cached("paperbg", mk)
+
+
+def illus_sprite(path, w):
+    """Load an illustration drawn on white, make the outer white background transparent (inner whites stay white),
+    crop to the drawing and scale to width w."""
+    def base():
+        fp = path if os.path.isabs(path) else os.path.join(ILLUS_DIR, path)
+        im = Image.open(fp).convert("RGB")
+        a = np.asarray(im)
+        white = (a.min(axis=2) > 232).astype(np.uint8) * 255
+        m = Image.fromarray(white, "L").copy()   # copy: arrays wrapped by fromarray can be read-only
+        for xy in [(0, 0), (m.width - 1, 0), (0, m.height - 1), (m.width - 1, m.height - 1),
+                   (m.width // 2, 0), (0, m.height // 2), (m.width - 1, m.height // 2)]:
+            if m.getpixel(xy) == 255:
+                ImageDraw.floodfill(m, xy, 128)
+        bgm = (np.asarray(m) == 128)
+        alpha = Image.fromarray(np.where(bgm, 0, 255).astype(np.uint8), "L").filter(ImageFilter.GaussianBlur(1.2))
+        out = im.convert("RGBA")
+        out.putalpha(alpha)
+        bb = alpha.point(lambda v: 255 if v > 20 else 0).getbbox()
+        return out.crop(bb) if bb else out
+    b = cached(("illusbase", path), base)
+    return cached(("illus", path, int(w)), lambda: b.resize((int(w), max(1, int(b.height * w / b.width))), Image.LANCZOS))
+
+
+def s_illus(fr, t, s):
+    """Illustration that slides/pops in, bobs gently, slowly pushes in, and slides out.
+    Keys: path, x, y (centre), w, enter ('up'|'left'|'right'|'pop'), exit ('left'|'right'|'down'|'fade'), bob, push."""
+    p = R.prog(t, s["at"], s.get("in_dur", 0.45))
+    q = R.prog(t, s["until"] - s.get("out_dur", 0.35), s.get("out_dur", 0.35)) if s.get("exit", "fade") else 0
+    ein, eout = R.eo3(p), q * q
+    lt = max(0.0, t - s["at"])
+    push = 1 + s.get("push", 0.035) * min(1.0, lt / max(0.1, s["until"] - s["at"]))
+    w = s.get("w", 960) * push
+    sp = illus_sprite(s["path"], round(w / 6) * 6)
+    x, y = s.get("x", W / 2), s.get("y", 1000) + math.sin(lt * 2.2) * s.get("bob", 6)
+    en, ex = s.get("enter", "up"), s.get("exit", "fade")
+    sc, a = 1.0, 1.0
+    if en == "up":
+        y += (1 - ein) * 700
+    elif en == "left":
+        x -= (1 - ein) * 1200
+    elif en == "right":
+        x += (1 - ein) * 1200
+    else:
+        sc = max(0.01, 0.6 + 0.4 * R.back(p, 2.0)) if p < 1 else 1.0
+        a = min(1, p * 3)
+    if ex == "left":
+        x -= eout * 1300
+    elif ex == "right":
+        x += eout * 1300
+    elif ex == "down":
+        y += eout * 900
+    else:
+        a *= 1 - q
+    R.paste_c(fr, sp, x, y, a=a, s=sc)
+
+
+def s_title(fr, t, s):
+    """Ink headline (+ optional sub line) for the illustrated explainer."""
+    a = fade(t, s["at"], s["until"], 0.0 if s["at"] == 0 else 0.2, 0.25)
+    h = draw_rich(fr, t, s["text"], s.get("size", 96), W / 2, s.get("y", 300), s.get("max_w", 960), s["at"] - (1 if s["at"] == 0 else 0), a=a, color=INK, plain_hl=s.get("plain_hl", True))
+    if s.get("sub"):
+        sp = R.prog(t, s["at"] + 0.35, 0.3)
+        R.paste_c(fr, word_sprite(s["sub"], s.get("sub_size", 46), False, DEEP), W / 2, s.get("y", 300) + h + 40, a=a * sp)
+
+
+def s_ctabar(fr, t, s):
+    """Fixed button bar at the bottom (like a 'Sign up >' bar): purple pill, white text, drawn chevron; gentle pulse."""
+    a = fade(t, s["at"], s["until"], 0.3, 0.25)
+    bw, bh = s.get("w", 860), s.get("h", 112)
+    def mk():
+        im = Image.new("RGBA", (bw + 12, bh + 14), (0, 0, 0, 0))
+        sh = D.rrect_sprite(bw, bh, 30, SKETCH_INK)
+        im.paste(sh, (10, 12), sh)
+        bar = D.rrect_sprite(bw, bh, 30, PURPLE, outline=SKETCH_INK, ow=4)
+        im.paste(bar, (0, 0), bar)
+        sp = R.tsprite(s["text"], "Bold", s.get("size", 42), WHITE)
+        im.paste(sp, (44 - 8, (bh - sp.height) // 2 + 2), sp)
+        d = ImageDraw.Draw(im)
+        cx, cy = bw - 56, bh // 2
+        d.line([(cx - 10, cy - 18), (cx + 8, cy), (cx - 10, cy + 18)], fill=WHITE, width=7, joint="curve")
+        return im
+    sp = cached(("ctabar", s["text"], bw, bh), mk)
+    ph = ((t - s["at"]) % 3.0) / 3.0
+    pulse = 1 + 0.025 * math.sin(math.pi * min(1, ph / 0.25)) if ph < 0.25 else 1.0
+    yy = s.get("y", 1585) + (1 - R.eo3(R.prog(t, s["at"], 0.4))) * 200
+    R.paste_c(fr, sp, s.get("x", 480), yy, a=a, s=pulse)
+
+
+def s_bigtick(fr, t, s):
+    """Big purple circle with a hand-drawn white tick (payoff beat)."""
+    a = fade(t, s["at"], s["until"], 0.0, 0.25)
+    p = R.prog(t, s["at"], 0.4)
+    if p <= 0:
+        return
+    d = s.get("d", 220)
+    def mk():
+        im = Image.new("RGBA", (d + 14, d + 14), (0, 0, 0, 0))
+        dr = ImageDraw.Draw(im)
+        dr.ellipse([10, 12, d + 10, d + 12], fill=SKETCH_INK + (255,))
+        dr.ellipse([0, 0, d, d], fill=PURPLE + (255,), outline=SKETCH_INK + (255,), width=6)
+        return im
+    circ = cached(("bigtick", d), mk)
+    sc = max(0.01, 0.5 + 0.5 * R.back(p, 2.4)) if p < 1 else 1.0
+    x, y = s.get("x", W / 2), s.get("y", 700)
+    R.paste_c(fr, circ, x, y, a=a, s=sc)
+    if p >= 1 and a > 0.5:
+        draw_tick(fr, x - 2, y + 4, d * 0.62, R.eo3(R.prog(t, s["at"] + 0.3, 0.4)), color=WHITE, width=int(d * 0.09))
+
+
 # ------------------------------------------------------------------ looks (added 10 Dec 2026)
 # The owner wants George to VARY THE LOOK of Reels, like the competitor Reels he shared:
 #   "sketch"  - footage turned into a purple-ink illustration on pale lilac paper (like the hand-drawn "short version" ad)
@@ -1062,13 +1195,13 @@ def compose(src, t, u, shot, ctx):
     if shot.get("punch", True) and shot["start"] > 0:
         z *= 1 + 0.10 * (1 - R.eo3(R.clamp(lt / 0.32)))
     dx, dy = shake_off(t, ctx)
-    light = shot.get("bg") == "light"
+    light = shot.get("bg") in ("light", "paper")
     if light:
-        fr = light_bg().copy()
+        fr = (paper_bg() if shot.get("bg") == "paper" else light_bg()).copy()
         if shot.get("doodles"):
-            doodles(fr, t)
+            doodles(fr, t, avoid_top=shot.get("bg") == "paper")
         if dx or dy:
-            fr = fr.transform((W, H), Image.AFFINE, (1, 0, -dx, 0, 1, -dy), resample=Image.BILINEAR, fillcolor=LIGHT_BG)
+            fr = fr.transform((W, H), Image.AFFINE, (1, 0, -dx, 0, 1, -dy), resample=Image.BILINEAR, fillcolor=PAPER_BG if shot.get("bg") == "paper" else LIGHT_BG)
     else:
         ww, hh = SW / z, SH / z
         cx, cy = SW / 2 + dx * SW / W / z, SH / 2 + dy * SH / H / z
@@ -1136,8 +1269,19 @@ def compose(src, t, u, shot, ctx):
             s_quiz(fr, t, s)
         elif k == "rounds":
             s_rounds(fr, t, s)
+        elif k == "illus":
+            s_illus(fr, t, s)
+        elif k == "title":
+            s_title(fr, t, s)
+        elif k == "ctabar":
+            pass   # drawn last, on top of everything
+        elif k == "bigtick":
+            s_bigtick(fr, t, s)
         elif k == "big" and s.get("confetti_at"):
             pass
+    for s in ctx.scenes:
+        if s["kind"] == "ctabar" and s["at"] - 0.01 <= t <= s["until"] + 0.01:
+            s_ctabar(fr, t, s)
     for fl in ctx.spec.get("flashes", []):
         p = R.prog(t, fl, 0.28)
         if 0 < p < 1:
@@ -1153,7 +1297,7 @@ def render_shot(args):
     shot = ctx.shots[i]
     n = shot["n1"] - shot["n0"]
     fsz = SW * SH * 3
-    light = shot.get("bg") == "light"
+    light = shot.get("bg") in ("light", "paper")
     dec = None if light else subprocess.Popen(D.src_cmd(shot, ctx, n), stdout=subprocess.PIPE, bufsize=fsz * 2)
     tmp = out + ".tmp.mp4"
     enc = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
@@ -1392,6 +1536,11 @@ def sfx(ctx):
                 add(s["at"] + 0.25 + i * 0.12, pop(560 + 60 * i, 0.09), 0.6)
             add(s["reveal_at"], ding(), 0.7)
             add(s["reveal_at"], thud(), 0.45)
+        if s["kind"] == "illus":
+            add(s["at"], whoosh(0.3), 0.45)
+        if s["kind"] == "bigtick":
+            add(s["at"], pop(620, 0.12), 0.7)
+            add(s["at"] + 0.3, ding(), 0.6)
         if s["kind"] == "rounds":
             for m in s["marks"][1:]:
                 add(m, pop(760, 0.09), 0.6)
@@ -1425,7 +1574,7 @@ def cmd_frames(spec_path, times):
         f = int(round(t * FPS))
         shot = next((s for s in ctx.shots if s["n0"] <= f < s["n1"]), ctx.shots[-1])
         local = (f - shot["n0"]) / FPS
-        if shot.get("bg") == "light":
+        if shot.get("bg") in ("light", "paper"):
             src = None
         else:
             raw = subprocess.run(D.src_cmd(shot, ctx, 1, t0=local, one=True), capture_output=True).stdout

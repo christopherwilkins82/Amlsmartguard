@@ -1,0 +1,263 @@
+{
+ "out": "AMLSG_Reel_2026-12-11_The-short-version.mp4",
+ "duration": 27.0,
+ "clips_dir": "clips",
+ "tag_until": 0,
+ "music": {
+  "bpm": 104,
+  "drop": 3.4,
+  "calm_from": 23.6,
+  "calm_until": 27.1
+ },
+ "shots": [
+  {
+   "start": 0.0,
+   "bg": "paper",
+   "doodles": true
+  }
+ ],
+ "scenes": [
+  {
+   "kind": "title",
+   "at": 0.0,
+   "until": 3.4,
+   "y": 250,
+   "text": "AML? *Here's the short version.*",
+   "size": 108,
+   "max_w": 940
+  },
+  {
+   "kind": "illus",
+   "at": 0.0,
+   "until": 3.4,
+   "path": "street_walk.png",
+   "w": 1060,
+   "x": 540,
+   "y": 1030,
+   "enter": "up",
+   "in_dur": 0.01,
+   "exit": "left"
+  },
+  {
+   "kind": "checklist",
+   "at": 3.4,
+   "until": 8.4,
+   "y": 600,
+   "title": "Your *ongoing* jobs",
+   "title_size": 96,
+   "items": [
+    [
+     3.7,
+     4.3,
+     "Enrolled with AUSTRAC"
+    ],
+    [
+     4.4,
+     5.0,
+     "Risk assessment done"
+    ],
+    [
+     5.1,
+     5.7,
+     "Policies in place"
+    ],
+    [
+     5.8,
+     6.4,
+     "Running them every day"
+    ]
+   ],
+   "w": 900,
+   "h": 132,
+   "gap": 168,
+   "size": 52,
+   "title_gap": 250,
+   "plain_hl": true
+  },
+  {
+   "kind": "title",
+   "at": 6.9,
+   "until": 8.4,
+   "y": 1230,
+   "text": "That's where *we* come in.",
+   "size": 68
+  },
+  {
+   "kind": "title",
+   "at": 8.4,
+   "until": 12.6,
+   "y": 220,
+   "text": "Client checks, *sorted.*",
+   "size": 84
+  },
+  {
+   "kind": "illus",
+   "at": 8.4,
+   "until": 12.6,
+   "path": "hand_phone.png",
+   "w": 660,
+   "x": 560,
+   "y": 830,
+   "enter": "right",
+   "exit": "left"
+  },
+  {
+   "kind": "chips",
+   "at": 8.4,
+   "until": 12.6,
+   "x": 70,
+   "y": 1300,
+   "gap": 114,
+   "size": 48,
+   "items": [
+    [
+     9.2,
+     "60-second ID checks"
+    ],
+    [
+     9.9,
+     "Company + owner checks"
+    ]
+   ]
+  },
+  {
+   "kind": "bigtick",
+   "at": 9.6,
+   "until": 12.25,
+   "x": 408,
+   "y": 700,
+   "d": 120
+  },
+  {
+   "kind": "title",
+   "at": 12.6,
+   "until": 16.8,
+   "y": 220,
+   "text": "Screening that *keeps going.*",
+   "size": 84
+  },
+  {
+   "kind": "illus",
+   "at": 12.6,
+   "until": 16.8,
+   "path": "client_phone.png",
+   "w": 640,
+   "x": 540,
+   "y": 810,
+   "enter": "right",
+   "exit": "left"
+  },
+  {
+   "kind": "chips",
+   "at": 12.6,
+   "until": 16.8,
+   "x": 70,
+   "y": 1300,
+   "gap": 114,
+   "size": 48,
+   "items": [
+    [
+     13.4,
+     "Sanctions \u00b7 PEP \u00b7 Adverse media"
+    ],
+    [
+     14.1,
+     "Ongoing monitoring"
+    ]
+   ]
+  },
+  {
+   "kind": "title",
+   "at": 16.8,
+   "until": 21.0,
+   "y": 220,
+   "text": "Real people *on your side.*",
+   "size": 84
+  },
+  {
+   "kind": "illus",
+   "at": 16.8,
+   "until": 21.0,
+   "path": "team_headset.png",
+   "w": 900,
+   "x": 540,
+   "y": 800,
+   "enter": "right",
+   "exit": "left"
+  },
+  {
+   "kind": "chips",
+   "at": 16.8,
+   "until": 21.0,
+   "x": 70,
+   "y": 1300,
+   "gap": 114,
+   "size": 48,
+   "items": [
+    [
+     17.6,
+     "Alerts investigated by our team"
+    ],
+    [
+     18.3,
+     "24/7 support"
+    ]
+   ]
+  },
+  {
+   "kind": "bigtick",
+   "at": 21.0,
+   "until": 23.6,
+   "y": 620,
+   "d": 230
+  },
+  {
+   "kind": "chips",
+   "at": 21.0,
+   "until": 23.6,
+   "align": "center",
+   "y": 900,
+   "gap": 114,
+   "size": 48,
+   "items": [
+    [
+     21.4,
+     "One platform."
+    ],
+    [
+     21.8,
+     "One service."
+    ],
+    [
+     22.2,
+     "One solution."
+    ]
+   ]
+  },
+  {
+   "kind": "partnerbadge",
+   "at": 21.6,
+   "until": 23.6,
+   "y": 1290,
+   "x": 540
+  },
+  {
+   "kind": "end",
+   "at": 23.6,
+   "until": 27.0,
+   "y": 520,
+   "dark": true,
+   "text": "Book a free *15-min AML check-in.*",
+   "logo_at": 24.4,
+   "sub": "amlsmartguard.com.au"
+  },
+  {
+   "kind": "ctabar",
+   "at": 0.8,
+   "until": 23.6,
+   "y": 1565,
+   "x": 480,
+   "text": "Book a free AML check-in"
+  }
+ ]
+}
