@@ -1130,6 +1130,174 @@ def s_bigtick(fr, t, s):
         draw_tick(fr, x - 2, y + 4, d * 0.62, R.eo3(R.prog(t, s["at"] + 0.3, 0.4)), color=WHITE, width=int(d * 0.09))
 
 
+# ------------------------------------------------------------------ living sketch (added 10 Dec 2026)
+# The owner wants the illustrations to MOVE like a sketch, not sit as pictures: each scene draws itself in (ink lines
+# appear along an organic sweep, then the purple wash floods in), then the ElevenLabs-animated clip of that drawing plays,
+# with an 8 fps "line boil" wobble the whole time, multiplied onto the paper so the white of the drawing is the paper.
+import cv2
+
+ANIM_DIR = os.path.join(ILLUS_DIR, "anim")
+
+
+def _sketch_src(path):
+    return path if os.path.isabs(path) else os.path.join(ILLUS_DIR, path)
+
+
+def _content_box(rgb, margin=24):
+    m = (rgb.min(axis=2) < 225).astype(np.uint8)
+    ys, xs = np.nonzero(m)
+    if len(xs) == 0:
+        return 0, 0, rgb.shape[1], rgb.shape[0]
+    x0, x1 = max(0, xs.min() - margin), min(rgb.shape[1], xs.max() + margin)
+    y0, y1 = max(0, ys.min() - margin), min(rgb.shape[0], ys.max() + margin)
+    return x0, y0, x1, y1
+
+
+def _whiten(rgb):
+    """Push near-white to pure white so video compression noise vanishes when multiplied onto the paper."""
+    out = rgb.astype(np.int16)
+    lum = out.min(axis=2, keepdims=True)   # only pixels light in EVERY channel (paper), never saturated purple
+    lift = np.clip((lum - 205) * 6, 0, 255)
+    out = out + lift * (255 - out) // 255
+    return np.clip(out, 0, 255).astype(np.uint8)
+
+
+def sketch_frames(s):
+    """Decoded RGB frames (list of uint8 arrays) for a sketchanim scene, cropped to the drawing and scaled to width w.
+    Frame 0 is the still illustration (or the first video frame). Video is decoded already cropped and scaled."""
+    key = ("sketchframes", s.get("image"), s.get("video"), int(s.get("w", 900)))
+    def mk():
+        img = np.asarray(Image.open(_sketch_src(s["image"])).convert("RGB")) if s.get("image") else None
+        w = int(s.get("w", 900))
+        if not s.get("video"):
+            x0, y0, x1, y1 = _content_box(img)
+            h = max(2, int(round((y1 - y0) * w / (x1 - x0))))
+            return [_whiten(cv2.resize(np.ascontiguousarray(img[y0:y1, x0:x1]), (w, h), interpolation=cv2.INTER_AREA))]
+        vp = s["video"] if os.path.isabs(s["video"]) else os.path.join(ANIM_DIR, s["video"])
+        info = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height",
+                               "-show_entries", "format=duration", "-of", "default=nw=1:nk=1", vp], capture_output=True, text=True).stdout.split()
+        vw, vh, dur = int(info[0]), int(info[1]), float(info[2])
+        def grab(ts):
+            raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{ts:.3f}", "-i", vp, "-frames:v", "1", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
+                                 capture_output=True).stdout
+            return np.frombuffer(raw, np.uint8).reshape(vh, vw, 3)
+        samples = [grab(0.0)] + [grab(dur * k) for k in (0.33, 0.66, 0.95)]
+        if img is not None:
+            img = np.asarray(Image.fromarray(img).resize((vw, vh), Image.LANCZOS))
+        boxes = [_content_box(a) for a in samples + ([img] if img is not None else [])]
+        x0, y0 = min(b[0] for b in boxes), min(b[1] for b in boxes)
+        x1, y1 = max(b[2] for b in boxes), max(b[3] for b in boxes)
+        x0, y0 = x0 - x0 % 2, y0 - y0 % 2
+        cw, ch = (x1 - x0) - (x1 - x0) % 2, (y1 - y0) - (y1 - y0) % 2
+        h = max(2, int(round(ch * w / cw)))
+        h -= h % 2
+        raw = subprocess.run(["ffmpeg", "-v", "error", "-i", vp, "-vf", f"fps={FPS},crop={cw}:{ch}:{x0}:{y0},scale={w}:{h}:flags=area",
+                              "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True).stdout
+        vid = np.frombuffer(raw, np.uint8).reshape(-1, h, w, 3)
+        first = img if img is not None else samples[0]
+        frames = [_whiten(cv2.resize(np.ascontiguousarray(first[y0:y0 + ch, x0:x0 + cw]), (w, h), interpolation=cv2.INTER_AREA))]
+        frames += [_whiten(f) for f in vid[1:]]
+        return frames
+    return cached(key, mk)
+
+
+def sketch_reveal_maps(s):
+    """Ink mask + organic reveal order field for the draw-on, and three boil displacement maps."""
+    key = ("sketchmaps", s.get("image"), s.get("video"), int(s.get("w", 900)))
+    def mk():
+        f0 = sketch_frames(s)[0]
+        h, w = f0.shape[:2]
+        lum = f0.astype(np.float32).mean(axis=2)
+        ink = (lum < 95).astype(np.float32)
+        ink = cv2.GaussianBlur(ink, (3, 3), 0)
+        rng = np.random.default_rng(7)
+        noise = cv2.resize(rng.random((max(2, h // 60), max(2, w // 60))).astype(np.float32), (w, h), interpolation=cv2.INTER_CUBIC)
+        yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+        order = s.get("draw_from", "left")
+        if order == "centre":
+            base = np.hypot((xx - w / 2) / w, (yy - h / 2) / h) * 1.4
+        elif order == "top":
+            base = yy / h
+        else:
+            base = xx / w * 0.75 + yy / h * 0.25
+        field = 0.82 * base + 0.18 * noise
+        field = (field - field.min()) / (field.max() - field.min() + 1e-6)
+        boils = []
+        for k in range(3):
+            r = np.random.default_rng(100 + k)
+            amp = s.get("boil_px", 1.6)
+            dx = cv2.GaussianBlur(r.normal(0, 1, (h, w)).astype(np.float32), (0, 0), 9) * amp * 9
+            dy = cv2.GaussianBlur(r.normal(0, 1, (h, w)).astype(np.float32), (0, 0), 9) * amp * 9
+            boils.append(((xx + dx).astype(np.float32), (yy + dy).astype(np.float32)))
+        return ink, field, boils
+    return cached(key, mk)
+
+
+def s_sketchanim(fr, t, s):
+    """Living sketch: draw-on reveal, then the animated clip (if any), with line boil, multiplied onto the paper.
+    Keys: image (file in assets/illustrations), video (file in assets/illustrations/anim), x, y (centre), w,
+    draw_on (s, default 1.2), draw_from left|top|centre, video_at (default at+draw_on), video_speed, boil (true),
+    enter none|left|right|up, exit left|right|fade."""
+    frames = sketch_frames(s)
+    ink, field, boils = sketch_reveal_maps(s)
+    don = s.get("draw_on", 1.2)
+    lt = t - s["at"]
+    vat = s.get("video_at", s["at"] + don)
+    if len(frames) > 1 and t >= vat:
+        k = int((t - vat) * FPS * s.get("video_speed", 1.0))
+        if s.get("loop"):
+            n = len(frames) - 1
+            k = k % (2 * n) if n > 0 else 0
+            k = k if k < n else 2 * n - k
+        img = frames[min(1 + k, len(frames) - 1)] if k > 0 else frames[0]
+    else:
+        img = frames[0]
+    if lt < don:   # draw-on: lines first, then the colour wash
+        p = R.clamp(lt / don)
+        line_p = R.clamp(p / 0.72)
+        wash = R.eo3(R.clamp((p - 0.6) / 0.4))
+        vis = np.clip((line_p * 1.08 - field) / 0.04, 0, 1) * ink
+        white = np.float32(255)
+        base = white + (img.astype(np.float32) - white) * wash
+        out = base + (img.astype(np.float32) - base) * vis[..., None]
+        img = np.clip(out, 0, 255).astype(np.uint8)
+    if s.get("boil", True):
+        mx, my = boils[int(t * 8) % 3]
+        img = cv2.remap(img, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+    # placement + enter/exit motion
+    h, w = img.shape[:2]
+    x, y = s.get("x", W / 2), s.get("y", 960)
+    pin = R.eo3(R.prog(t, s["at"], 0.45)) if s.get("enter", "none") != "none" else 1.0
+    en = s.get("enter", "none")
+    if en == "left":
+        x -= (1 - pin) * 1200
+    elif en == "right":
+        x += (1 - pin) * 1200
+    elif en == "up":
+        y += (1 - pin) * 800
+    q = R.prog(t, s["until"] - 0.35, 0.35)
+    ex = s.get("exit", "fade")
+    fade_k = 0.0
+    if ex == "left":
+        x -= q * q * 1300
+    elif ex == "right":
+        x += q * q * 1300
+    else:
+        fade_k = q
+    if fade_k > 0:
+        img = (img.astype(np.float32) + (255 - img.astype(np.float32)) * fade_k).astype(np.uint8)
+    # multiply onto the frame (white = paper shows through)
+    X0, Y0 = int(round(x - w / 2)), int(round(y - h / 2))
+    ax0, ay0, ax1, ay1 = max(0, X0), max(0, Y0), min(W, X0 + w), min(H, Y0 + h)
+    if ax1 <= ax0 or ay1 <= ay0:
+        return
+    bg = np.asarray(fr)
+    region = bg[ay0:ay1, ax0:ax1]
+    spr = img[ay0 - Y0:ay1 - Y0, ax0 - X0:ax1 - X0]
+    mixed = cv2.multiply(region, spr, scale=1.0 / 255)
+    fr.paste(Image.fromarray(mixed), (ax0, ay0))
+
+
 # ------------------------------------------------------------------ looks (added 10 Dec 2026)
 # The owner wants George to VARY THE LOOK of Reels, like the competitor Reels he shared:
 #   "sketch"  - footage turned into a purple-ink illustration on pale lilac paper (like the hand-drawn "short version" ad)
@@ -1271,6 +1439,8 @@ def compose(src, t, u, shot, ctx):
             s_rounds(fr, t, s)
         elif k == "illus":
             s_illus(fr, t, s)
+        elif k == "sketchanim":
+            s_sketchanim(fr, t, s)
         elif k == "title":
             s_title(fr, t, s)
         elif k == "ctabar":
@@ -1538,6 +1708,11 @@ def sfx(ctx):
             add(s["reveal_at"], thud(), 0.45)
         if s["kind"] == "illus":
             add(s["at"], whoosh(0.3), 0.45)
+        if s["kind"] == "sketchanim":
+            add(s["at"], whoosh(0.3), 0.35)
+            dn = s.get("draw_on", 1.2)
+            for k in range(int(dn / 0.09)):   # pencil scratching while it draws
+                add(s["at"] + k * 0.09, tick(), 0.12 + 0.06 * (k % 3))
         if s["kind"] == "bigtick":
             add(s["at"], pop(620, 0.12), 0.7)
             add(s["at"] + 0.3, ding(), 0.6)
