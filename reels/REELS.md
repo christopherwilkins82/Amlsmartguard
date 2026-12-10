@@ -55,6 +55,7 @@ The owner said the Reels all looked the same and wants TOTALLY DIFFERENT styles 
 3. **App showcase** (light lilac motion graphics, like the 6 Dec competitor ad): `spec`, `check`, `score` (count-up + confetti), `checklist`, `chips`. Template: `examples/aml_smart_guard_standard.json`. A light interactive ask at the end is fine; no timed quiz.
 4. **Game Reel** (cinematic footage with the 1c interactive game: Flag or fine, quick quiz, myth or fact...). Templates: `examples/flag_or_fine.json`, `examples/aml_pop_quiz.json`. Section 1c applies ONLY to this style.
 So in every four Reels there is at most one game/quiz Reel.
+**Rotation order (owner approved the on-brand sketchbook style on 10 Dec 2026 and wants it in circulation with the others):** sketchbook -> bright real loop -> app showcase -> game Reel -> sketchbook ... Start with sketchbook on 11 Dec 2026, then follow the order from the last `style` in history.
 
 ## 2. Content mix and sector
 Read `reels/state/reels.json`. Today's content type is `content_cycle[next_index]`; advance `next_index` (wrap around) after publishing.
