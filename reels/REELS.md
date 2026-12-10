@@ -47,6 +47,14 @@ The owner wants every Reel **more exciting and interactive**, modelled on high-i
 - **Pause and spot it:** `quiz` with `pause_hint: "Pause. Spot it."` and 4 options, one of which is the odd one out.
 The app showcase, "short version" and "waiting loop" styles from 1b stay in the mix, but each must now open with a challenge or question and include at least one timed decision.
 
+## 1d. VARY THE LOOK EVERY REEL (owner, 10 Dec 2026: overrides anything above)
+The owner said the Reels all look the same (darkened footage + white cards) and wants the LOOK varied like the competitor Reels he shared: the hand-drawn "short version" explainer and the bright "Still waiting on a KYC check?" ad. The game (1c) and the look are chosen separately. **Rotate through these four looks and never use the same look two Reels in a row** (record it as `look` in the history entry):
+1. **Hand-drawn** (`"look": "sketch"` + `"doodles": true` on every footage shot; `dark: true` on `ev`/`big`/`quiz`/`end`; `sticker: true` on `quiz`; `tag_until: 0`). Footage becomes purple-ink illustration on pale lilac paper with a paper wash behind the headline (`wash` 0.75, `wash_y` [0.50, 0.64]). Sticker-style answer boxes with bold outlines and hard shadows. Template: `examples/aml_pop_quiz_sketch.json`.
+2. **Bright real** (`"look": "bright"`, `dark: true` text). Natural, bright, undimmed footage of ONE person (looking at a phone/laptop, not at the camera) held for 4-8 s at a time, with a light wall or window in the top third for the ink headline (add `"wash": 0.6` if the top is busy). Headline toggles every ~3 s (e.g. question -> answer -> proof), white app cards (`status`, `quiz`) in the lower half, persistent `ctapill`. Calm, premium, 15-20 s, loops. No flashes or shakes.
+3. **App showcase** (light canvas `bg: "light"` with `doodles`): motion-graphics only after a 2 s footage hook: `spec`, `check`, `score` (count-up + confetti), `checklist`, `chips`. The quiz/game runs on the light canvas (`dark: true`).
+4. **Cinematic** (default: darkened footage, white text, flashes and shakes). Use at most once in every four Reels.
+Within one Reel keep ONE look (a short light-canvas proof beat is fine in any look).
+
 ## 2. Content mix and sector
 Read `reels/state/reels.json`. Today's content type is `content_cycle[next_index]`; advance `next_index` (wrap around) after publishing.
 - **myth_vs_fact**: one common misunderstanding for the sector, struck through, then a FACT stamp and 2-4 rows. Facts about obligations must come from AUSTRAC or legislation.
@@ -110,6 +118,8 @@ Spec (times in seconds; see `examples/`):
   - `swipe` (over footage, game): `y` (~860), `count` (3), optional `left`/`right` side-pill text (default FINE / FLAG IT), `fine_stamp`/`flag_stamp`, `cards` [{at, decide_at, out_at, verdict "fine"|"flag", text (max ~12 words), note?}]. Timer runs from `at`+0.4 to `decide_at` (~2.8 s); card flies off to its side at `out_at`; next card ~0.35 s later.
   - `quiz` (footage or light with `dark`): `y`, `kicker` pill, `q` (*highlights*), `options` [2-4 short texts], `answer` (index), `timer_at`, `reveal_at` (~2.4 s later), optional `pause_hint`, `note` + `note_at`, `count`.
   - `rounds`: round counter pill with dots, `marks` [start time of each round], `y` (~370), optional `label`.
+  - shots take `look`: `"sketch"` (hand-drawn purple ink on lilac paper) or `"bright"` (natural, undimmed, warm); optional `wash` (0-1, paper/white wash behind the top text) and `wash_y` [start, end as fractions of height]; `doodles: true` works on footage shots too. Looked shots are never darkened.
+  - `quiz` takes `sticker: true` for outlined answer boxes with a hard shadow (hand-drawn look).
   - `ev` takes `sub_pill: true` to put the sub line on a dark pill (readable over footage).
   - `ev` takes `dark: true` on a light shot; `tag_until: 0` hides the small top tag (use it when a face fills the frame and the headline must sit higher, `y` ~150).
 

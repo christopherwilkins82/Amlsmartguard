@@ -14,7 +14,7 @@ Text: wrap a word in *asterisks* to put it on a purple highlight box.
 import sys, os, re, json, math, subprocess, wave, shutil
 from multiprocessing import Pool
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter, ImageOps, ImageEnhance
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import reel_engine as R
@@ -947,6 +947,14 @@ def s_quiz(fr, t, s):
             im = D.rrect_sprite(w, h, 34, (255, 255, 255), alpha=245).copy()
             sp = R.tsprite(o, "Bold", osz, INK)
             b = num_badge("ABCD"[i], 76)
+        if s.get("sticker"):   # bold ink outline + hard offset shadow (hand-drawn sticker look)
+            st = Image.new("RGBA", (w + 12, h + 14), (0, 0, 0, 0))
+            sh = D.rrect_sprite(w, h, 34, SKETCH_INK)
+            st.paste(sh, (12, 14), sh)
+            st.paste(im, (0, 0), im)
+            ol = D.rrect_sprite(w, h, 34, (0, 0, 0), alpha=0, outline=SKETCH_INK, ow=5)
+            st.paste(ol, (0, 0), ol)
+            im = st
         im.paste(b, (24, (h - 76) // 2), b)
         im.paste(sp, (124 - 8, (h - sp.height) // 2 + 2), sp)
         oa = 1.0 if (rev <= 0 or right) else 1 - 0.6 * rev
@@ -988,6 +996,65 @@ def shake_off(t, ctx):
     return 0.0, 0.0
 
 
+
+# ------------------------------------------------------------------ looks (added 10 Dec 2026)
+# The owner wants George to VARY THE LOOK of Reels, like the competitor Reels he shared:
+#   "sketch"  - footage turned into a purple-ink illustration on pale lilac paper (like the hand-drawn "short version" ad)
+#   "bright"  - natural, bright, undimmed footage with dark ink text (like the "Still waiting on a KYC check?" ad)
+#   default   - cinematic: darkened footage with white text (the original George look)
+SKETCH_PAPER = (240, 234, 255)
+SKETCH_INK = (37, 10, 100)
+SKETCH_FILL = (196, 170, 250)
+
+
+def _wash_mask(strength, y0=0.50, y1=0.64):
+    def mk():
+        col = np.ones(H)
+        yy = np.arange(H) / H
+        col = np.clip((y1 - yy) / (y1 - y0), 0, 1) * strength
+        m = (np.repeat(col[:, None], W, axis=1) * 255).astype(np.uint8)
+        return Image.fromarray(m, "L")
+    return cached(("wash", round(strength, 2), y0, y1), mk)
+
+
+def sketch_look(fr):
+    small = fr.resize((W // 2, H // 2), Image.BILINEAR)
+    g = np.asarray(ImageOps.grayscale(small).filter(ImageFilter.MedianFilter(3))).astype(np.float32)
+    bl = np.asarray(Image.fromarray((255 - g).astype(np.uint8)).filter(ImageFilter.GaussianBlur(4))).astype(np.float32)
+    dodge = np.clip(g * 255.0 / (256.0 - bl), 0, 255)
+    d = np.clip((dodge - 150.0) / 90.0, 0, 1) ** 2.2
+    shade = (g < 70).astype(np.float32) * 0.45
+    out = np.empty(g.shape + (3,), np.float32)
+    for c in range(3):
+        base = SKETCH_PAPER[c] * (1 - shade) + SKETCH_FILL[c] * shade
+        out[..., c] = SKETCH_INK[c] + (base - SKETCH_INK[c]) * d
+    return Image.fromarray(out.astype(np.uint8)).resize((W, H), Image.BICUBIC)
+
+
+def bright_look(fr):
+    fr = ImageEnhance.Brightness(fr).enhance(1.07)
+    fr = ImageEnhance.Contrast(fr).enhance(1.04)
+    warm = Image.new("RGB", (W, H), (255, 236, 214))
+    return Image.blend(fr, warm, 0.06)
+
+
+def apply_look(fr, shot):
+    look = shot.get("look")
+    if look == "sketch":
+        fr = sketch_look(fr)
+        wcol, wdef = SKETCH_PAPER, 0.85
+    elif look == "bright":
+        fr = bright_look(fr)
+        wcol, wdef = (250, 244, 236), 0.0
+    else:
+        return fr
+    ws = shot.get("wash", wdef)
+    if ws:
+        y0, y1 = shot.get("wash_y", [0.50, 0.64])
+        fr.paste(Image.new("RGB", (W, H), wcol), (0, 0), _wash_mask(ws, y0, y1))
+    return fr
+
+
 def compose(src, t, u, shot, ctx):
     lt = t - shot["start"]
     z0, z1 = shot.get("zoom", [1.0, 1.06])
@@ -1009,18 +1076,23 @@ def compose(src, t, u, shot, ctx):
         cy = min(max(cy, hh / 2), SH - hh / 2)
         box = (cx - ww / 2, cy - hh / 2, cx + ww / 2, cy + hh / 2)
         fr = src.resize((W, H), Image.BICUBIC, box=box)
+    looked = (not light) and shot.get("look") in ("sketch", "bright")
+    if looked:
+        fr = apply_look(fr, shot)
+        if shot.get("doodles"):
+            doodles(fr, t)
     blur = None if light else shot.get("blur")
     if blur:
         k = R.eo3(R.prog(t, blur, 0.4))
-        fr = D.blurred_dark(fr, k)
-    if not light:
+        fr = D.blurred_dark(fr, k) if not looked else Image.blend(fr.filter(ImageFilter.GaussianBlur(14 * k)), Image.new("RGB", (W, H), SKETCH_PAPER if shot.get("look") == "sketch" else (250, 244, 236)), 0.55 * k)
+    if not light and not looked:
         g = D.grad_overlay()
         fr.paste(g, (0, 0), g)
     dim = 0.0
     for s in ctx.scenes:
         if s["kind"] in ("ev", "reality", "big", "swipe", "quiz") and s["at"] - 0.01 <= t <= s["until"] + 0.01:
             dim = max(dim, s.get("dim", 0.5 if s["kind"] == "quiz" else 0.42 if s["kind"] == "swipe" else 0.28) * fade(t, s["at"], s["until"], 0.15 if s["at"] > 0 else 0, 0.15))
-    if dim > 0 and not light:
+    if dim > 0 and not light and not looked:
         fr = Image.blend(fr, Image.new("RGB", (W, H), (14, 6, 28)), dim)
     if ctx.spec.get("tag_from", 0) <= t < ctx.spec.get("tag_until", 99):
         tag = D.spr("AML SMART GUARD", "Bold", 26, WHITE, spacing=8)
