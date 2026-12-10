@@ -1135,6 +1135,7 @@ def s_bigtick(fr, t, s):
 # appear along an organic sweep, then the purple wash floods in), then the ElevenLabs-animated clip of that drawing plays,
 # with an 8 fps "line boil" wobble the whole time, multiplied onto the paper so the white of the drawing is the paper.
 import cv2
+import sketchbook as SK
 
 ANIM_DIR = os.path.join(ILLUS_DIR, "anim")
 
@@ -1363,9 +1364,9 @@ def compose(src, t, u, shot, ctx):
     if shot.get("punch", True) and shot["start"] > 0:
         z *= 1 + 0.10 * (1 - R.eo3(R.clamp(lt / 0.32)))
     dx, dy = shake_off(t, ctx)
-    light = shot.get("bg") in ("light", "paper")
+    light = shot.get("bg") in ("light", "paper", "sketchbook")
     if light:
-        fr = (paper_bg() if shot.get("bg") == "paper" else light_bg()).copy()
+        fr = (SK.paper_bg() if shot.get("bg") == "sketchbook" else paper_bg() if shot.get("bg") == "paper" else light_bg()).copy()
         if shot.get("doodles"):
             doodles(fr, t, avoid_top=shot.get("bg") == "paper")
         if dx or dy:
@@ -1441,6 +1442,17 @@ def compose(src, t, u, shot, ctx):
             s_illus(fr, t, s)
         elif k == "sketchanim":
             s_sketchanim(fr, t, s)
+        elif k in ("hand", "stroke", "doodle", "tapenote"):
+            if k == "hand":
+                res = SK.draw_hand(fr, t, s)
+            elif k == "stroke":
+                res = SK.draw_stroke(fr, t, s)
+            elif k == "doodle":
+                res = SK.draw_doodle(fr, t, s)
+            else:
+                res = SK.draw_tape_note(fr, t, s, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "assets", "lexisnexis_risk_solutions_logo.png"))
+            if res is not fr:
+                fr.paste(res)
         elif k == "title":
             s_title(fr, t, s)
         elif k == "ctabar":
@@ -1467,7 +1479,7 @@ def render_shot(args):
     shot = ctx.shots[i]
     n = shot["n1"] - shot["n0"]
     fsz = SW * SH * 3
-    light = shot.get("bg") in ("light", "paper")
+    light = shot.get("bg") in ("light", "paper", "sketchbook")
     dec = None if light else subprocess.Popen(D.src_cmd(shot, ctx, n), stdout=subprocess.PIPE, bufsize=fsz * 2)
     tmp = out + ".tmp.mp4"
     enc = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
@@ -1708,6 +1720,10 @@ def sfx(ctx):
             add(s["reveal_at"], thud(), 0.45)
         if s["kind"] == "illus":
             add(s["at"], whoosh(0.3), 0.45)
+        if s["kind"] in ("hand", "stroke", "doodle"):
+            dur = s.get("write", 0.9) if s["kind"] == "hand" else s.get("dur", 0.5 if s["kind"] == "stroke" else 0.7)
+            for k in range(max(1, int(dur / 0.07))):
+                add(s["at"] + k * 0.07, tick(), 0.10 + 0.05 * (k % 3))
         if s["kind"] == "sketchanim":
             add(s["at"], whoosh(0.3), 0.35)
             dn = s.get("draw_on", 1.2)
@@ -1749,7 +1765,7 @@ def cmd_frames(spec_path, times):
         f = int(round(t * FPS))
         shot = next((s for s in ctx.shots if s["n0"] <= f < s["n1"]), ctx.shots[-1])
         local = (f - shot["n0"]) / FPS
-        if shot.get("bg") in ("light", "paper"):
+        if shot.get("bg") in ("light", "paper", "sketchbook"):
             src = None
         else:
             raw = subprocess.run(D.src_cmd(shot, ctx, 1, t0=local, one=True), capture_output=True).stdout

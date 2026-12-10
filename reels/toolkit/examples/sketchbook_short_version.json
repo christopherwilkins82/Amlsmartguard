@@ -1,0 +1,612 @@
+{
+ "out": "AMLSG_Reel_2026-12-11_Sketchbook-short-version.mp4",
+ "duration": 27.5,
+ "clips_dir": "clips",
+ "tag_until": 0,
+ "music": {
+  "bpm": 98,
+  "drop": 4.6,
+  "calm_from": 23.4,
+  "calm_until": 27.6
+ },
+ "shots": [
+  {
+   "start": 0.0,
+   "bg": "sketchbook"
+  },
+  {
+   "start": 4.6,
+   "bg": "sketchbook"
+  },
+  {
+   "start": 10.0,
+   "bg": "sketchbook"
+  },
+  {
+   "start": 14.6,
+   "bg": "sketchbook"
+  },
+  {
+   "start": 19.0,
+   "bg": "sketchbook"
+  },
+  {
+   "start": 23.4,
+   "bg": "sketchbook"
+  }
+ ],
+ "scenes": [
+  {
+   "kind": "hand",
+   "at": 0.0,
+   "until": 4.6,
+   "text": "AML?",
+   "font": "marker",
+   "size": 150,
+   "y": 170,
+   "write": 0.35
+  },
+  {
+   "kind": "hand",
+   "at": 0.35,
+   "until": 4.6,
+   "text": "Here's the *short version.*",
+   "font": "marker",
+   "size": 84,
+   "y": 380,
+   "write": 1.0
+  },
+  {
+   "kind": "stroke",
+   "shape": "underline",
+   "x0": 120,
+   "x1": 960,
+   "y": 590,
+   "at": 1.4,
+   "dur": 0.45,
+   "until": 4.6,
+   "color": "purple",
+   "width": 9,
+   "seed": 2
+  },
+  {
+   "kind": "sketchanim",
+   "at": 0.0,
+   "until": 4.6,
+   "image": "street_walk.png",
+   "video": "street_walk.mp4",
+   "w": 1150,
+   "x": 540,
+   "y": 1100,
+   "draw_on": 1.6,
+   "draw_from": "left",
+   "enter": "none",
+   "exit": "fade"
+  },
+  {
+   "kind": "stroke",
+   "shape": "sparkle",
+   "x": 120,
+   "y": 690,
+   "size": 26,
+   "at": 2.0,
+   "dur": 0.3,
+   "until": 4.6,
+   "seed": 3
+  },
+  {
+   "kind": "stroke",
+   "shape": "sparkle",
+   "x": 960,
+   "y": 120,
+   "size": 30,
+   "at": 0.5,
+   "dur": 0.3,
+   "until": 4.6,
+   "seed": 4,
+   "color": "purple"
+  },
+  {
+   "kind": "hand",
+   "at": 4.7,
+   "until": 10.0,
+   "text": "Your *ongoing* jobs:",
+   "font": "marker",
+   "size": 92,
+   "y": 200,
+   "write": 0.8
+  },
+  {
+   "kind": "doodle",
+   "icon": "document",
+   "x": 300,
+   "y": 600,
+   "size": 150,
+   "at": 5.4,
+   "dur": 0.6,
+   "until": 10.0,
+   "fill": true,
+   "seed": 11
+  },
+  {
+   "kind": "hand",
+   "at": 5.8,
+   "until": 10.0,
+   "text": "Enrolled with | AUSTRAC",
+   "font": "hand",
+   "size": 54,
+   "x": 300,
+   "y": 720,
+   "write": 0.6
+  },
+  {
+   "kind": "stroke",
+   "shape": "dashed",
+   "points": [
+    [
+     420,
+     600
+    ],
+    [
+     540,
+     560
+    ],
+    [
+     650,
+     600
+    ]
+   ],
+   "at": 6.2,
+   "dur": 0.3,
+   "until": 10.0,
+   "seed": 12
+  },
+  {
+   "kind": "doodle",
+   "icon": "magnifier",
+   "x": 780,
+   "y": 600,
+   "size": 150,
+   "at": 6.4,
+   "dur": 0.6,
+   "until": 10.0,
+   "fill": true,
+   "seed": 13
+  },
+  {
+   "kind": "hand",
+   "at": 6.8,
+   "until": 10.0,
+   "text": "Risk | assessment",
+   "font": "hand",
+   "size": 54,
+   "x": 780,
+   "y": 720,
+   "write": 0.6
+  },
+  {
+   "kind": "stroke",
+   "shape": "dashed",
+   "points": [
+    [
+     700,
+     880
+    ],
+    [
+     540,
+     950
+    ],
+    [
+     380,
+     1000
+    ]
+   ],
+   "at": 7.2,
+   "dur": 0.3,
+   "until": 10.0,
+   "seed": 14
+  },
+  {
+   "kind": "doodle",
+   "icon": "folder",
+   "x": 300,
+   "y": 1080,
+   "size": 150,
+   "at": 7.4,
+   "dur": 0.6,
+   "until": 10.0,
+   "fill": true,
+   "seed": 15
+  },
+  {
+   "kind": "hand",
+   "at": 7.8,
+   "until": 10.0,
+   "text": "Policies | in place",
+   "font": "hand",
+   "size": 54,
+   "x": 300,
+   "y": 1200,
+   "write": 0.6
+  },
+  {
+   "kind": "stroke",
+   "shape": "dashed",
+   "points": [
+    [
+     420,
+     1080
+    ],
+    [
+     540,
+     1040
+    ],
+    [
+     650,
+     1080
+    ]
+   ],
+   "at": 8.2,
+   "dur": 0.3,
+   "until": 10.0,
+   "seed": 16
+  },
+  {
+   "kind": "doodle",
+   "icon": "calendar",
+   "x": 780,
+   "y": 1080,
+   "size": 150,
+   "at": 8.3,
+   "dur": 0.6,
+   "until": 10.0,
+   "fill": true,
+   "seed": 17
+  },
+  {
+   "kind": "hand",
+   "at": 8.7,
+   "until": 10.0,
+   "text": "Run them | every day",
+   "font": "hand",
+   "size": 54,
+   "x": 780,
+   "y": 1200,
+   "write": 0.6
+  },
+  {
+   "kind": "hand",
+   "at": 9.0,
+   "until": 10.0,
+   "text": "That's where *we* come in.",
+   "font": "marker",
+   "size": 68,
+   "y": 1420,
+   "write": 0.6
+  },
+  {
+   "kind": "sketchanim",
+   "at": 10.0,
+   "until": 14.6,
+   "image": "hand_phone.png",
+   "video": "hand_phone.mp4",
+   "w": 900,
+   "x": 640,
+   "y": 1020,
+   "draw_on": 1.3,
+   "draw_from": "centre",
+   "enter": "none",
+   "exit": "fade"
+  },
+  {
+   "kind": "hand",
+   "at": 10.1,
+   "until": 14.6,
+   "text": "Client ID checks",
+   "font": "marker",
+   "size": 88,
+   "y": 190,
+   "write": 0.6
+  },
+  {
+   "kind": "hand",
+   "at": 10.7,
+   "until": 14.6,
+   "text": "in *60 seconds.*",
+   "font": "marker",
+   "size": 88,
+   "y": 310,
+   "write": 0.6
+  },
+  {
+   "kind": "stroke",
+   "shape": "arrow",
+   "from": [
+    250,
+    470
+   ],
+   "to": [
+    370,
+    760
+   ],
+   "bend": 0.3,
+   "at": 11.5,
+   "dur": 0.45,
+   "until": 14.6,
+   "color": "purple",
+   "width": 8,
+   "seed": 21
+  },
+  {
+   "kind": "stroke",
+   "shape": "tick",
+   "x": 470,
+   "y": 960,
+   "size": 150,
+   "at": 12.0,
+   "dur": 0.35,
+   "until": 14.6,
+   "color": "purple",
+   "width": 16,
+   "seed": 22
+  },
+  {
+   "kind": "hand",
+   "at": 12.6,
+   "until": 14.6,
+   "text": "+ company & owner checks",
+   "font": "hand",
+   "size": 62,
+   "y": 1440,
+   "write": 0.8
+  },
+  {
+   "kind": "sketchanim",
+   "at": 14.6,
+   "until": 19.0,
+   "image": "client_phone.png",
+   "video": "client_phone.mp4",
+   "w": 800,
+   "x": 560,
+   "y": 1000,
+   "draw_on": 1.3,
+   "draw_from": "top",
+   "enter": "none",
+   "exit": "fade"
+  },
+  {
+   "kind": "hand",
+   "at": 14.7,
+   "until": 19.0,
+   "text": "Screening that",
+   "font": "marker",
+   "size": 84,
+   "y": 170,
+   "write": 0.6
+  },
+  {
+   "kind": "hand",
+   "at": 15.3,
+   "until": 19.0,
+   "text": "*keeps going.*",
+   "font": "marker",
+   "size": 104,
+   "y": 280,
+   "write": 0.6
+  },
+  {
+   "kind": "stroke",
+   "shape": "ellipse",
+   "cx": 540,
+   "cy": 345,
+   "rx": 330,
+   "ry": 95,
+   "at": 16.0,
+   "dur": 0.5,
+   "until": 19.0,
+   "color": "purple",
+   "width": 7,
+   "seed": 31
+  },
+  {
+   "kind": "hand",
+   "at": 16.4,
+   "until": 19.0,
+   "text": "sanctions",
+   "font": "hand",
+   "size": 58,
+   "x": 200,
+   "y": 1440,
+   "write": 0.4
+  },
+  {
+   "kind": "hand",
+   "at": 16.8,
+   "until": 19.0,
+   "text": "PEPs",
+   "font": "hand",
+   "size": 58,
+   "x": 480,
+   "y": 1500,
+   "write": 0.3
+  },
+  {
+   "kind": "hand",
+   "at": 17.1,
+   "until": 19.0,
+   "text": "adverse media",
+   "font": "hand",
+   "size": 58,
+   "x": 760,
+   "y": 1440,
+   "write": 0.5
+  },
+  {
+   "kind": "stroke",
+   "shape": "star",
+   "x": 900,
+   "y": 620,
+   "size": 34,
+   "at": 17.6,
+   "dur": 0.3,
+   "until": 19.0,
+   "color": "purple",
+   "seed": 32
+  },
+  {
+   "kind": "sketchanim",
+   "at": 19.0,
+   "until": 23.4,
+   "image": "team_headset.png",
+   "video": "team_headset.mp4",
+   "w": 1000,
+   "x": 540,
+   "y": 1000,
+   "draw_on": 1.3,
+   "draw_from": "left",
+   "enter": "none",
+   "exit": "fade"
+  },
+  {
+   "kind": "hand",
+   "at": 19.1,
+   "until": 23.4,
+   "text": "Alerts?",
+   "font": "marker",
+   "size": 140,
+   "y": 160,
+   "write": 0.4
+  },
+  {
+   "kind": "hand",
+   "at": 19.6,
+   "until": 23.4,
+   "text": "Our team *investigates them.*",
+   "font": "marker",
+   "size": 74,
+   "y": 380,
+   "write": 0.9
+  },
+  {
+   "kind": "hand",
+   "at": 21.0,
+   "until": 23.4,
+   "text": "Real people. 24/7.",
+   "font": "hand",
+   "size": 72,
+   "y": 1430,
+   "write": 0.6
+  },
+  {
+   "kind": "stroke",
+   "shape": "underline",
+   "x0": 300,
+   "x1": 780,
+   "y": 1540,
+   "at": 21.6,
+   "dur": 0.35,
+   "until": 23.4,
+   "color": "purple",
+   "width": 8,
+   "seed": 41
+  },
+  {
+   "kind": "stroke",
+   "shape": "star",
+   "x": 190,
+   "y": 1470,
+   "size": 30,
+   "at": 21.8,
+   "dur": 0.3,
+   "until": 23.4,
+   "seed": 42
+  },
+  {
+   "kind": "stroke",
+   "shape": "star",
+   "x": 890,
+   "y": 1470,
+   "size": 30,
+   "at": 22.0,
+   "dur": 0.3,
+   "until": 23.4,
+   "seed": 43
+  },
+  {
+   "kind": "hand",
+   "at": 23.5,
+   "until": 27.5,
+   "text": "*AML Smart Guard*",
+   "font": "marker",
+   "size": 104,
+   "y": 300,
+   "write": 0.8,
+   "max_w": 1040
+  },
+  {
+   "kind": "stroke",
+   "shape": "doubleunderline",
+   "x0": 140,
+   "x1": 940,
+   "y": 440,
+   "at": 24.2,
+   "dur": 0.4,
+   "until": 27.5,
+   "width": 7,
+   "seed": 51
+  },
+  {
+   "kind": "hand",
+   "at": 24.4,
+   "until": 27.5,
+   "text": "One platform. One service. | One solution.",
+   "font": "hand",
+   "size": 64,
+   "y": 540,
+   "write": 0.9
+  },
+  {
+   "kind": "hand",
+   "at": 25.2,
+   "until": 27.5,
+   "text": "Book a free 15-min | *AML check-in*",
+   "font": "marker",
+   "size": 70,
+   "y": 820,
+   "write": 0.8
+  },
+  {
+   "kind": "stroke",
+   "shape": "box",
+   "box": [
+    150,
+    815,
+    930,
+    1010
+   ],
+   "at": 25.9,
+   "dur": 0.5,
+   "until": 27.5,
+   "color": "purple",
+   "width": 7,
+   "seed": 52
+  },
+  {
+   "kind": "hand",
+   "at": 26.2,
+   "until": 27.5,
+   "text": "amlsmartguard.com.au",
+   "font": "hand",
+   "size": 58,
+   "y": 1060,
+   "write": 0.6
+  },
+  {
+   "kind": "tapenote",
+   "at": 25.6,
+   "until": 27.5,
+   "x": 540,
+   "y": 1330
+  }
+ ]
+}
