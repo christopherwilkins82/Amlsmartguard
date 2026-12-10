@@ -13,12 +13,18 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 W, H = 1080, 1920
-PAPER = (250, 247, 240)
-INK = (28, 20, 52)
+# AML Smart Guard brand (same as Geoff's grid, STYLE.md / tools/post_engine.py): warm off-white #F6EFEB,
+# deep ink #280C6C, accent purple #8638EC; type is Instrument Sans; real logo files in assets/.
+PAPER = (246, 239, 235)
+INK = (40, 12, 108)
 PURP = (134, 56, 236)
+ASSETS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "assets")
 BOIL_FPS = 8
 FONT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "assets", "fonts")
-FONTS = {"marker": "PermanentMarker-Regular.ttf", "hand": "GochiHand-Regular.ttf"}
+FONTS = {"marker": "PermanentMarker-Regular.ttf", "hand": "GochiHand-Regular.ttf",
+         # brand type (Instrument Sans variable font: [width, weight])
+         "brand": ("InstrumentSans.ttf", 700), "brand_semi": ("InstrumentSans.ttf", 600),
+         "brand_med": ("InstrumentSans.ttf", 500), "brand_reg": ("InstrumentSans.ttf", 400)}
 _cache = {}
 
 
@@ -41,7 +47,17 @@ def boil_step(t):
 
 
 def font(kind, size):
-    return cached(("font", kind, size), lambda: ImageFont.truetype(os.path.join(FONT_DIR, FONTS.get(kind, kind)), size))
+    def mk():
+        spec = FONTS.get(kind, kind)
+        if isinstance(spec, tuple):
+            f = ImageFont.truetype(os.path.join(FONT_DIR, spec[0]), size)
+            try:
+                f.set_variation_by_axes([100, spec[1]])
+            except Exception:
+                pass
+            return f
+        return ImageFont.truetype(os.path.join(FONT_DIR, spec), size)
+    return cached(("font", kind, size), mk)
 
 
 # ------------------------------------------------------------------ paper
@@ -379,4 +395,88 @@ def draw_tape_note(fr, t, s, logo_path):
     if a < 1:
         im.putalpha(im.getchannel("A").point(lambda v: int(v * a)))
     fr.paste(im, (int(s["x"] - im.width / 2), int(s["y"] - im.height / 2)), im)
+    return fr
+
+
+# ------------------------------------------------------------------ brand pieces (logo, kicker, partner pill)
+def draw_logo(fr, t, s):
+    """kind 'logo': the real AML Smart Guard logo (assets/logo_purple.png, unaltered), revealed with a left-to-right
+    wipe. x, y (centre, or left edge with align left), w, at, reveal (s), until."""
+    a = _fade(t, s)
+    if t < s["at"] or a <= 0:
+        return fr
+    def mk():
+        im = Image.open(os.path.join(ASSETS, s.get("file", "logo_purple.png"))).convert("RGBA")
+        w = int(s.get("w", 520))
+        return im.resize((w, int(im.height * w / im.width)), Image.LANCZOS)
+    lg = cached(("sk_logo", s.get("file", "logo_purple.png"), int(s.get("w", 520))), mk)
+    p = prog(t, s["at"], s.get("reveal", 0.6))
+    arr = np.array(lg)
+    cols = np.clip((p * (arr.shape[1] + 60) - np.arange(arr.shape[1], dtype=np.float32)) / 40.0, 0, 1)
+    arr[..., 3] = (arr[..., 3].astype(np.float32) * cols[None, :] * a).astype(np.uint8)
+    im = Image.fromarray(arr, "RGBA")
+    x = s.get("x", W / 2)
+    left = x if s.get("align") == "left" else x - im.width / 2
+    fr.paste(im, (int(left), int(s.get("y", 120) - im.height / 2)), im)
+    return fr
+
+
+def draw_kicker(fr, t, s):
+    """kind 'kicker': small uppercase, wide-tracked brand label + short #8638EC accent bar (as on the grid).
+    text, x (left), y, size, at, until."""
+    a = _fade(t, s, fin=0.25)
+    if t < s["at"] or a <= 0:
+        return fr
+    def mk():
+        f = font("brand_semi", s.get("size", 34))
+        txt = s["text"].upper()
+        track = s.get("size", 34) * 0.16
+        wsum = sum(f.getlength(c) + track for c in txt)
+        im = Image.new("RGBA", (int(wsum + 20), int(s.get("size", 34) * 1.9)), (0, 0, 0, 0))
+        d = ImageDraw.Draw(im)
+        x = 0
+        for c in txt:
+            d.text((x, 0), c, font=f, fill=(s.get("color") == "purple" and PURP or INK) + (255,))
+            x += f.getlength(c) + track
+        bar_y = int(s.get("size", 34) * 1.45)
+        d.rounded_rectangle([0, bar_y, 70, bar_y + 7], 3, fill=PURP + (255,))
+        d.rounded_rectangle([78, bar_y + 2, 230, bar_y + 5], 2, fill=PURP + (70,))
+        return im
+    im = cached(("sk_kicker", s["text"], s.get("size", 34), s.get("color")), mk)
+    p = prog(t, s["at"], 0.35)
+    arr = np.array(im)
+    cols = np.clip((p * (arr.shape[1] + 40) - np.arange(arr.shape[1], dtype=np.float32)) / 30.0, 0, 1)
+    arr[..., 3] = (arr[..., 3].astype(np.float32) * cols[None, :] * a).astype(np.uint8)
+    im = Image.fromarray(arr, "RGBA")
+    x = s.get("x", 80)
+    left = x - im.width / 2 if s.get("align") == "center" else x
+    fr.paste(im, (int(left), int(s.get("y", 260))), im)
+    return fr
+
+
+def draw_partner_pill(fr, t, s):
+    """kind 'partnerpill': brand 'Enabled by' + LexisNexis Risk Solutions logo (original colours) in a white pill,
+    as on Geoff's grid. x, y (centre), at, until."""
+    a = _fade(t, s, fin=0.3)
+    if t < s["at"] or a <= 0:
+        return fr
+    def mk():
+        f = font("brand_med", 34)
+        logo = Image.open(os.path.join(ASSETS, "lexisnexis_rs_dark.png")).convert("RGBA")
+        lh = 56
+        logo = logo.resize((int(logo.width * lh / logo.height), lh), Image.LANCZOS)
+        tw = int(f.getlength("Enabled by"))
+        w, h = 36 + tw + 18 + logo.width + 36, 92
+        im = Image.new("RGBA", (w + 8, h + 10), (0, 0, 0, 0))
+        d = ImageDraw.Draw(im)
+        d.rounded_rectangle([4, 6, w + 4, h + 6], h // 2, fill=(40, 12, 108, 30))
+        d.rounded_rectangle([0, 0, w, h], h // 2, fill=(255, 255, 255, 255))
+        d.text((36, (h - 40) / 2), "Enabled by", font=f, fill=(88, 70, 120, 255))
+        im.paste(logo, (36 + tw + 18, (h - lh) // 2), logo)
+        return im
+    im = cached("sk_partnerpill", mk)
+    if a < 1:
+        im = im.copy()
+        im.putalpha(im.getchannel("A").point(lambda v: int(v * a)))
+    fr.paste(im, (int(s.get("x", W / 2) - im.width / 2), int(s.get("y", 1500) - im.height / 2)), im)
     return fr

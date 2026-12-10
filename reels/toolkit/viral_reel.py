@@ -1442,8 +1442,14 @@ def compose(src, t, u, shot, ctx):
             s_illus(fr, t, s)
         elif k == "sketchanim":
             s_sketchanim(fr, t, s)
-        elif k in ("hand", "stroke", "doodle", "tapenote"):
-            if k == "hand":
+        elif k in ("hand", "stroke", "doodle", "tapenote", "logo", "kicker", "partnerpill"):
+            if k == "logo":
+                res = SK.draw_logo(fr, t, s)
+            elif k == "kicker":
+                res = SK.draw_kicker(fr, t, s)
+            elif k == "partnerpill":
+                res = SK.draw_partner_pill(fr, t, s)
+            elif k == "hand":
                 res = SK.draw_hand(fr, t, s)
             elif k == "stroke":
                 res = SK.draw_stroke(fr, t, s)
