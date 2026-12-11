@@ -126,6 +126,8 @@ Spec (times in seconds; see `examples/`):
   - `ev` takes `sub_pill: true` to put the sub line on a dark pill (readable over footage).
   - `ev` takes `dark: true` on a light shot; `tag_until: 0` hides the small top tag (use it when a face fills the frame and the headline must sit higher, `y` ~150).
 
+**Keep AUSTRAC news fresh (owner, 11 Dec 2026):** a news or "insights" Reel must lead with AUSTRAC news from the last 30 days (check AUSTRAC news and media, consultations and InBrief on the day). Never lead with an update that is months old as if it were news (the 11 Dec starter-kit v1.1 Reel used a June update and the owner called it old). If nothing new has come out, pick an evergreen or product topic instead.
+
 ## 6. Publish
 1. Copy the mp4 to `reels/AMLSG_Reel_<date>_<short-title>.mp4` in the repo; append today's entry to `reels/state/reels.json` history {date, content_type, format, sector, topic, hook, clips, hashtags, sources, url} and advance `next_index`; commit and push (see the daily task for the commit identity).
 2. Video URL: `https://raw.githubusercontent.com/christopherwilkins82/Amlsmartguard/main/reels/<file>` (check it returns 200 before posting).
