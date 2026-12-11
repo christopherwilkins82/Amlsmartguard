@@ -1,159 +1,167 @@
 {
- "history": [
-  {
-   "date": "2026-12-05",
-   "content_type": "captivating",
-   "format": "expectation_vs_reality",
-   "sector": "real estate",
-   "topic": "Real estate in 2026: sell houses vs the AML to-do list; AML Smart Guard runs the full chain",
-   "hook": "Real estate in 2026. Expectation: sell houses.",
-   "clips": [
-    "7646611",
-    "8632594",
-    "5717284",
-    "6558514",
-    "8141182",
-    "7792232",
-    "7817209",
-    "6563807",
-    "7687773",
-    "8814190",
-    "7347595"
-   ],
-   "hashtags": [
-    "#AMLSmartGuard",
-    "#AMLCTF",
-    "#RealEstateAustralia",
-    "#RealEstateAgentsAustralia",
-    "#Tranche2"
-   ],
-   "url": "https://www.instagram.com/reel/Dgjj0o0Bp6N/",
-   "shared_to_grid": true
-  },
-  {
-   "date": "2026-12-07",
-   "content_type": "myth_vs_fact",
-   "format": "myth_vs_fact",
-   "sector": "legal",
-   "topic": "Law firms: AML/CTF isn't only for big firms; it depends on the designated services you provide (property, companies/trusts, client money for a transaction)",
-   "hook": "Law firms: AML only applies to big firms.",
-   "clips": [
-    "8061600",
-    "8061570",
-    "8061567",
-    "8061747",
-    "8061753"
-   ],
-   "hashtags": [
-    "#AMLSmartGuard",
-    "#AMLCTF",
-    "#AustralianLawyers",
-    "#LawFirmAustralia",
-    "#MythVsFact"
-   ],
-   "sources": [
+  "history": [
     {
-     "title": "AUSTRAC – Professional designated services",
-     "url": "https://www.austrac.gov.au/new-austrac/designated-services-newly-regulated-entities/professional-designated-services",
-     "published": "last updated 25 Sep 2026",
-     "checked": "2026-12-07"
-    }
-   ],
-   "url": "https://www.instagram.com/reel/Dgo8zTzhXws/",
-   "shared_to_grid": false,
-   "buffer": {
-    "instagram": "6b166555171fd13e2f79cc94",
-    "linkedin": "6b166556d51de05ba665323e",
-    "facebook": "skipped: no Facebook channel connected in Buffer"
-   },
-   "scheduled_for": "2026-12-07T19:00:00+11:00",
-   "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7535614211188670465"
-  },
-  {
-   "date": "2026-12-09",
-   "content_type": "product",
-   "format": "pov_showcase",
-   "sector": "real estate",
-   "topic": "Real estate: who handles a buyer's screening alert - ongoing monitoring flags it, our Line 1 and Line 2 team investigates, escalation support; so your team isn't sorting alerts alone",
-   "hook": "POV: Saturday. Open home. A buyer's screening alert just landed.",
-   "clips": [
-    "7646789",
-    "8632594"
-   ],
-   "hashtags": [
-    "#AMLSmartGuard",
-    "#AMLCompliance",
-    "#RealEstateAustralia",
-    "#RealEstateAgentsAustralia",
-    "#CustomerDueDiligence"
-   ],
-   "sources": [
-    {
-     "title": "Approved wording, reels/REELS.md section 4 (amlsmartguard.com.au could not be fetched this run)",
-     "checked": "2026-12-09"
-    }
-   ],
-   "url": "https://www.instagram.com/reel/DguC-qzT1Iw/",
-   "shared_to_grid": false,
-   "buffer": {
-    "instagram": "6b1901abe4418da6b9f9c1bf",
-    "linkedin": "6b1901b122af886300ee0fe0",
-    "facebook": "paused by owner"
-   },
-   "scheduled_for": "2026-12-09T18:30:00+11:00",
-   "video_url": "https://raw.githubusercontent.com/christopherwilkins82/Amlsmartguard/04c5ab43c23a601c80279c572c03e65c0fc825ab/reels/AMLSG_Reel_2026-12-09_Who-handles-the-alert.mp4",
-   "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7536331494026420224"
-  },
-  {
-   "date": "2026-12-11",
-   "style": "sketchbook",
-   "content_type": "insights",
-   "format": "sketchbook_short_version",
-   "sector": "accounting",
-   "topic": "Accountants using AUSTRAC's program starter kit: check you're on v1.1 (compliance report on a financial-year cycle, due by 30 Sept; risk indicators at onboarding; some beneficial owner checks can stop sooner; retire v1.0; review changes if customised) -> or AML Smart Guard runs the full chain",
-   "hook": "Using AUSTRAC's starter kit? Check you're on v1.1.",
-   "clips": [],
-   "illustrations": [
-    "street_walk",
-    "hand_phone",
-    "client_phone",
-    "team_headset"
-   ],
-   "hashtags": [
-    "#AMLSmartGuard",
-    "#AUSTRAC",
-    "#AustralianAccountants",
-    "#AccountingAustralia",
-    "#ComplianceTips"
-   ],
-   "sources": [
-    {
-     "title": "AUSTRAC – Updates to the accountant program starter kit (Release 1.1, 10 June 2026)",
-     "url": "https://www.austrac.gov.au/industry-and-business/obligations-and-guidance/program-starter-kits/accountant-program-starter-kit/updates-accountant-program-starter-kit",
-     "published": "2026-06-10",
-     "checked": "2026-12-11"
+      "date": "2026-12-05",
+      "content_type": "captivating",
+      "format": "expectation_vs_reality",
+      "sector": "real estate",
+      "topic": "Real estate in 2026: sell houses vs the AML to-do list; AML Smart Guard runs the full chain",
+      "hook": "Real estate in 2026. Expectation: sell houses.",
+      "clips": [
+        "7646611",
+        "8632594",
+        "5717284",
+        "6558514",
+        "8141182",
+        "7792232",
+        "7817209",
+        "6563807",
+        "7687773",
+        "8814190",
+        "7347595"
+      ],
+      "hashtags": [
+        "#AMLSmartGuard",
+        "#AMLCTF",
+        "#RealEstateAustralia",
+        "#RealEstateAgentsAustralia",
+        "#Tranche2"
+      ],
+      "url": "https://www.instagram.com/reel/Dgjj0o0Bp6N/",
+      "shared_to_grid": true
     },
     {
-     "title": "Approved wording, reels/REELS.md section 4",
-     "url": "reels/REELS.md",
-     "checked": "2026-12-11"
+      "date": "2026-12-07",
+      "content_type": "myth_vs_fact",
+      "format": "myth_vs_fact",
+      "sector": "legal",
+      "topic": "Law firms: AML/CTF isn't only for big firms; it depends on the designated services you provide (property, companies/trusts, client money for a transaction)",
+      "hook": "Law firms: AML only applies to big firms.",
+      "clips": [
+        "8061600",
+        "8061570",
+        "8061567",
+        "8061747",
+        "8061753"
+      ],
+      "hashtags": [
+        "#AMLSmartGuard",
+        "#AMLCTF",
+        "#AustralianLawyers",
+        "#LawFirmAustralia",
+        "#MythVsFact"
+      ],
+      "sources": [
+        {
+          "title": "AUSTRAC – Professional designated services",
+          "url": "https://www.austrac.gov.au/new-austrac/designated-services-newly-regulated-entities/professional-designated-services",
+          "published": "last updated 25 Sep 2026",
+          "checked": "2026-12-07"
+        }
+      ],
+      "url": "https://www.instagram.com/reel/Dgo8zTzhXws/",
+      "shared_to_grid": false,
+      "buffer": {
+        "instagram": "6b166555171fd13e2f79cc94",
+        "linkedin": "6b166556d51de05ba665323e",
+        "facebook": "skipped: no Facebook channel connected in Buffer"
+      },
+      "scheduled_for": "2026-12-07T19:00:00+11:00",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7535614211188670465"
+    },
+    {
+      "date": "2026-12-09",
+      "content_type": "product",
+      "format": "pov_showcase",
+      "sector": "real estate",
+      "topic": "Real estate: who handles a buyer's screening alert - ongoing monitoring flags it, our Line 1 and Line 2 team investigates, escalation support; so your team isn't sorting alerts alone",
+      "hook": "POV: Saturday. Open home. A buyer's screening alert just landed.",
+      "clips": [
+        "7646789",
+        "8632594"
+      ],
+      "hashtags": [
+        "#AMLSmartGuard",
+        "#AMLCompliance",
+        "#RealEstateAustralia",
+        "#RealEstateAgentsAustralia",
+        "#CustomerDueDiligence"
+      ],
+      "sources": [
+        {
+          "title": "Approved wording, reels/REELS.md section 4 (amlsmartguard.com.au could not be fetched this run)",
+          "checked": "2026-12-09"
+        }
+      ],
+      "url": "https://www.instagram.com/reel/DguC-qzT1Iw/",
+      "shared_to_grid": false,
+      "buffer": {
+        "instagram": "6b1901abe4418da6b9f9c1bf",
+        "linkedin": "6b1901b122af886300ee0fe0",
+        "facebook": "paused by owner"
+      },
+      "scheduled_for": "2026-12-09T18:30:00+11:00",
+      "video_url": "https://raw.githubusercontent.com/christopherwilkins82/Amlsmartguard/04c5ab43c23a601c80279c572c03e65c0fc825ab/reels/AMLSG_Reel_2026-12-09_Who-handles-the-alert.mp4",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7536331494026420224"
+    },
+    {
+      "date": "2026-12-11",
+      "style": "sketchbook",
+      "content_type": "insights",
+      "format": "sketchbook_short_version",
+      "sector": "accounting",
+      "topic": "Accountants using AUSTRAC's program starter kit: check you're on v1.1 (compliance report on a financial-year cycle, due by 30 Sept; risk indicators at onboarding; some beneficial owner checks can stop sooner; retire v1.0; review changes if customised) -> or AML Smart Guard runs the full chain",
+      "hook": "Using AUSTRAC's starter kit? Check you're on v1.1.",
+      "clips": [],
+      "illustrations": [
+        "street_walk",
+        "hand_phone",
+        "client_phone",
+        "team_headset"
+      ],
+      "hashtags": [
+        "#AMLSmartGuard",
+        "#AUSTRAC",
+        "#AustralianAccountants",
+        "#AccountingAustralia",
+        "#ComplianceTips"
+      ],
+      "sources": [
+        {
+          "title": "AUSTRAC – Updates to the accountant program starter kit (Release 1.1, 10 June 2026)",
+          "url": "https://www.austrac.gov.au/industry-and-business/obligations-and-guidance/program-starter-kits/accountant-program-starter-kit/updates-accountant-program-starter-kit",
+          "published": "2026-06-10",
+          "checked": "2026-12-11"
+        },
+        {
+          "title": "Approved wording, reels/REELS.md section 4",
+          "url": "reels/REELS.md",
+          "checked": "2026-12-11"
+        }
+      ],
+      "url": null,
+      "shared_to_grid": false,
+      "buffer": {
+        "instagram": "6b1bab46f8a960ad80f611a5",
+        "linkedin": "6b1bab51f8a960ad80f613bf",
+        "facebook": "paused by owner"
+      },
+      "video_url": "https://raw.githubusercontent.com/christopherwilkins82/Amlsmartguard/main/reels/AMLSG_Reel_2026-12-11_Starter-kit-v1-1.mp4",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7537061375815139328",
+      "posted_by": "Jean (manual, 11 Dec 6:50pm Sydney; George's run did not reach Buffer)"
     }
-   ],
-   "url": null,
-   "shared_to_grid": false
-  }
- ],
- "content_cycle": [
-  "myth_vs_fact",
-  "product",
-  "insights",
-  "faq",
-  "captivating",
-  "product",
-  "myth_vs_fact",
-  "insights",
-  "faq",
-  "captivating"
- ],
- "next_index": 3
+  ],
+  "content_cycle": [
+    "myth_vs_fact",
+    "product",
+    "insights",
+    "faq",
+    "captivating",
+    "product",
+    "myth_vs_fact",
+    "insights",
+    "faq",
+    "captivating"
+  ],
+  "next_index": 3
 }
