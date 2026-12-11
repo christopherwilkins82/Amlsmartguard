@@ -178,6 +178,23 @@
         "#LegalPractice",
         "#ComplianceTips"
       ]
+    },
+    {
+      "date": "2026-12-11",
+      "style": "carousel",
+      "colour": "beige",
+      "audience": "real estate",
+      "theme": "faq",
+      "headline": "3 questions we hear every week. (buyer is a customer too / when buyer checks are due / delaying checks at auction)",
+      "slides": 5,
+      "hashtags": [
+        "#AMLSmartGuard",
+        "#CustomerDueDiligence",
+        "#RealEstateAgentsAustralia",
+        "#MelbourneRealEstate",
+        "#AMLFAQ"
+      ],
+      "carousel_kind": "faq"
     }
   ],
   "photo_history": [
@@ -254,7 +271,7 @@
       "pexels_id": "4415017"
     }
   ],
-  "note": "history is oldest to newest and must match the live Instagram grid. Colour sequence: beige -> photo -> purple -> photo ... Last post was a full-bleed photo (dark tone, 2026-12-10) after purple, so next is a BEIGE slot (beige_cycle.next); the photo after that is a split.",
+  "note": "history is oldest to newest and must match the live Instagram grid. Colour sequence: beige -> photo -> purple -> photo ... Last post was a beige FAQ carousel (2026-12-11) after a full-bleed photo, so next is a PHOTO slot (split layout, theme photo_cycle.next); the beige/purple after that is purple. Next beige carousel should be a value list (alternate).",
   "beige_cycle": {
     "order": [
       "myth",
@@ -264,8 +281,8 @@
       "light",
       "quote"
     ],
-    "next": "carousel",
-    "pos": 1,
+    "next": "myth",
+    "pos": 2,
     "pos_note": "advance pos (pos+1 mod len) and set next = order[pos]"
   },
   "purple_cycle": {
