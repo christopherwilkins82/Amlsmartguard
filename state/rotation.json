@@ -195,6 +195,23 @@
         "#AMLFAQ"
       ],
       "carousel_kind": "faq"
+    },
+    {
+      "date": "2026-12-12",
+      "style": "split",
+      "colour": "photo",
+      "audience": "legal",
+      "theme": "news",
+      "headline": "Court order, or agreement?",
+      "topic": "AUSTRAC guidance: conveyancing that gives effect to a court/tribunal order (consent orders, court-ordered probate) is not a designated service; a transfer under a BFA with no court order is regulated under item 1; exception only covers work after the order",
+      "hashtags": [
+        "#AMLSmartGuard",
+        "#AMLCTF",
+        "#AustralianLawyers",
+        "#Conveyancing",
+        "#AUSTRACUpdate"
+      ],
+      "image": "AMLSG_Post_2026-12-12.png"
     }
   ],
   "photo_history": [
@@ -269,9 +286,19 @@
       "mood": "overcast, deep teal and forest green",
       "tone": "dark",
       "pexels_id": "4415017"
+    },
+    {
+      "date": "2026-12-12",
+      "layout": "split",
+      "category": "place",
+      "scene": "row of classical columns and carved frieze on a court-style building",
+      "shot": "angled side-on perspective (medium-wide)",
+      "mood": "warm golden late sun on stone",
+      "tone": "n/a (split)",
+      "pexels_id": "41393905"
     }
   ],
-  "note": "history is oldest to newest and must match the live Instagram grid. Colour sequence: beige -> photo -> purple -> photo ... Last post was a beige FAQ carousel (2026-12-11) after a full-bleed photo, so next is a PHOTO slot (split layout, theme photo_cycle.next); the beige/purple after that is purple. Next beige carousel should be a value list (alternate).",
+  "note": "history is oldest to newest and must match the live Instagram grid. Colour sequence: beige -> photo -> purple -> photo ... Last post was a split photo (2026-12-12, legal, news) after a beige carousel, so next is PURPLE (purple_cycle.next), then a full-bleed photo (tone light, since last full-bleed was dark). Next beige carousel should be a value list (alternate).",
   "beige_cycle": {
     "order": [
       "myth",
@@ -307,8 +334,8 @@
       "differentiator",
       "news"
     ],
-    "next": "news",
-    "pos": 5,
+    "next": "value",
+    "pos": 0,
     "pos_note": "'value' appears twice in order; pos is the index of next in order, so advance pos (pos+1 mod 6) rather than order.index(next)."
   },
   "removed_from_grid": [
@@ -337,5 +364,5 @@
     }
   ],
   "last_photo_tone": "dark",
-  "last_photo_layout": "photo"
+  "last_photo_layout": "split"
 }

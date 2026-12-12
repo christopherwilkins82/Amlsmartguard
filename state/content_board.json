@@ -100,6 +100,16 @@
    "topic": "AUSTRAC accountant program starter kit v1.1: what changed and what to do",
    "hook": "Using AUSTRAC's starter kit? Check you're on v1.1.",
    "note": "Geoff: starter kit v1.1 (financial-year compliance report due 30 Sept) is taken for 2 weeks. Next Reel is an FAQ in the bright real loop style, probably legal or real estate."
+  },
+  {
+   "date": "2026-12-12",
+   "by": "Geoff",
+   "channel": "feed",
+   "sector": "legal",
+   "format": "split (news)",
+   "topic": "AUSTRAC guidance for law firms: property transfers giving effect to a court/tribunal order (family law consent orders, court-ordered probate) aren't a designated service; BFA transfers with no court order are regulated under item 1; exception only applies after the order is made",
+   "hook": "Court order, or agreement?",
+   "note": "George: court-order vs BFA scope for legal is on the feed for 2 weeks. Next feed post is purple (red flag), not legal. AUSTRAC's December update also covered foreign sanctions screening and outsourcing (you can outsource functions, not responsibility) - both free for a Reel if you can verify them on austrac.gov.au."
   }
  ]
 }
