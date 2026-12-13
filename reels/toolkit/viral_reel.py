@@ -748,7 +748,7 @@ def s_status(fr, t, s):
     card.paste(hdr, (x0 - 8, y0 - 8), hdr)
     sub = R.tsprite(s.get("via", "via IDVerse"), "Medium", 26, (130, 110, 160))
     card.paste(sub, (pad + cw - 40 - sub.width + 8, y0), sub)
-    rows = [("Client", s.get("client", "New client (sample)")), ("Link sent", s.get("sent", "9:41 am"))]
+    rows = [("Client", s.get("client", "New client (sample)")), (s.get("sent_label", "Link sent"), s.get("sent", "9:41 am"))]
     res = s.get("result_pending", "Still waiting") if state == "pending" else s.get("result_done", "9:42 am, about 60 sec")
     rows.append(("Result", res))
     for i, (lab, val) in enumerate(rows):
@@ -759,8 +759,8 @@ def s_status(fr, t, s):
         card.paste(l, (pad + 58, ry + 6), l)
         v = R.tsprite(val + ("." * (int(t * 3) % 4) if (lab == "Result" and state == "pending") else ""), "Bold", 30, INK)
         card.paste(v, (pad + 58, ry + 32), v)
-        if lab == "Link sent":
-            pl = status_pill("Pending", AMBER) if state == "pending" else status_pill("Verified", GREEN, WHITE)
+        if i == 1:
+            pl = status_pill(s.get("pill_pending", "Pending"), AMBER) if state == "pending" else status_pill(s.get("pill_done", "Verified"), GREEN, WHITE)
             card.paste(pl, (pad + cw - 60 - pl.width, ry + 16), pl)
     by = y0 + 78 + 3 * 92 + 4
     if state == "pending":
@@ -769,7 +769,7 @@ def s_status(fr, t, s):
         sh_x = int(((t * 0.8) % 1.0) * (cw - 80))
         glint = D.rrect_sprite(90, 56, 18, (255, 255, 255), alpha=150)
         card.paste(glint, (pad + 40 + min(sh_x, cw - 170), by), glint)
-        bt = R.tsprite("Waiting for result", "Medium", 26, (130, 110, 160))
+        bt = R.tsprite(s.get("pending_bar", "Waiting for result"), "Medium", 26, (130, 110, 160))
     else:
         bar = D.rrect_sprite(cw - 80, 56, 18, PURPLE)
         card.paste(bar, (pad + 40, by), bar)
