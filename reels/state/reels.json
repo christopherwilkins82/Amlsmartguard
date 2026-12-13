@@ -189,8 +189,14 @@
      "checked": "2026-12-13"
     }
    ],
-   "video_url": "https://raw.githubusercontent.com/christopherwilkins82/Amlsmartguard/main/reels/AMLSG_Reel_2026-12-13_How-long-to-keep-records.mp4",
-   "shared_to_grid": false
+   "video_url": "https://raw.githubusercontent.com/christopherwilkins82/amlsmartguard/main/reels/AMLSG_Reel_2026-12-13_How-long-to-keep-records.mp4",
+   "shared_to_grid": false,
+   "buffer": {
+    "instagram": "6b1e40d257640054285f0b40",
+    "linkedin": "6b1e40d2cc218f1d978bbfb7",
+    "facebook": "paused by owner"
+   },
+   "scheduled": "2026-12-13T18:30:00+11:00"
   }
  ],
  "content_cycle": [
