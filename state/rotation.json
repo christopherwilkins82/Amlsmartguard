@@ -212,6 +212,23 @@
         "#AUSTRACUpdate"
       ],
       "image": "AMLSG_Post_2026-12-12.png"
+    },
+    {
+      "date": "2026-12-13",
+      "style": "redflag",
+      "colour": "purple",
+      "audience": "accounting",
+      "theme": "red flag",
+      "headline": "Lots of new companies, all at once.",
+      "topic": "AUSTRAC accountant indicator: client asks for a large volume of company or trust creations at one time (requests for complex arrangements); ask purpose and who owns/controls each; if unsure, further monitoring and enhanced CDD",
+      "hashtags": [
+        "#AMLSmartGuard",
+        "#AntiMoneyLaundering",
+        "#AccountingAustralia",
+        "#CharteredAccountants",
+        "#ComplianceTips"
+      ],
+      "image": "AMLSG_Post_2026-12-13.png"
     }
   ],
   "photo_history": [
@@ -298,7 +315,7 @@
       "pexels_id": "41393905"
     }
   ],
-  "note": "history is oldest to newest and must match the live Instagram grid. Colour sequence: beige -> photo -> purple -> photo ... Last post was a split photo (2026-12-12, legal, news) after a beige carousel, so next is PURPLE (purple_cycle.next), then a full-bleed photo (tone light, since last full-bleed was dark). Next beige carousel should be a value list (alternate).",
+  "note": "history is oldest to newest and must match the live Instagram grid. Colour sequence: beige -> photo -> purple -> photo ... Last post was a purple red flag (2026-12-13, accounting), so next is a PHOTO slot: full-bleed photo (last layout split), tone light (last full-bleed was dark), theme photo_cycle.next. After that, BEIGE (beige_cycle.next).",
   "beige_cycle": {
     "order": [
       "myth",
@@ -321,8 +338,8 @@
       "purple",
       "statement"
     ],
-    "next": "redflag",
-    "pos": 2,
+    "next": "bignum",
+    "pos": 3,
     "pos_note": "advance pos (pos+1 mod len) and set next = order[pos]"
   },
   "photo_cycle": {
