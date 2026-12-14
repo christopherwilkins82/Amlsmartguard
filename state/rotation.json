@@ -229,6 +229,23 @@
         "#ComplianceTips"
       ],
       "image": "AMLSG_Post_2026-12-13.png"
+    },
+    {
+      "date": "2026-12-14",
+      "style": "photo",
+      "colour": "photo",
+      "audience": "legal",
+      "theme": "value",
+      "headline": "Who keeps your AML running?",
+      "topic": "Value for law firms: after adopting an AML/CTF program it has to be used, maintained and reviewed (AUSTRAC legal profession starter kit steps 2-3); AML Smart Guard runs it as one managed service (risk assessment and program support, screening, ongoing monitoring, training, AML specialists helping with alerts, investigations and escalations)",
+      "hashtags": [
+        "#AMLSmartGuard",
+        "#AMLCompliance",
+        "#AustralianLawyers",
+        "#LegalPractice",
+        "#ComplianceTips"
+      ],
+      "image": "AMLSG_Post_2026-12-14.png"
     }
   ],
   "photo_history": [
@@ -313,9 +330,19 @@
       "mood": "warm golden late sun on stone",
       "tone": "n/a (split)",
       "pexels_id": "41393905"
+    },
+    {
+      "date": "2026-12-14",
+      "layout": "photo",
+      "category": "people",
+      "scene": "lawyer reading a contract at a white desk with laptop, white panelled wall behind",
+      "shot": "medium side-on at desk level",
+      "mood": "high-key soft white daylight",
+      "tone": "light",
+      "pexels_id": "7875863"
     }
   ],
-  "note": "history is oldest to newest and must match the live Instagram grid. Colour sequence: beige -> photo -> purple -> photo ... Last post was a purple red flag (2026-12-13, accounting), so next is a PHOTO slot: full-bleed photo (last layout split), tone light (last full-bleed was dark), theme photo_cycle.next. After that, BEIGE (beige_cycle.next).",
+  "note": "history is oldest to newest and must match the live Instagram grid. Colour sequence: beige -> photo -> purple -> photo ... Last post was a full-bleed photo (2026-12-14, legal, light tone); the last beige/purple post was purple (2026-12-13), so next is a BEIGE slot: beige_cycle.next. The photo slot after that is a split (last layout photo).",
   "beige_cycle": {
     "order": [
       "myth",
@@ -351,8 +378,8 @@
       "differentiator",
       "news"
     ],
-    "next": "value",
-    "pos": 0,
+    "next": "news",
+    "pos": 1,
     "pos_note": "'value' appears twice in order; pos is the index of next in order, so advance pos (pos+1 mod 6) rather than order.index(next)."
   },
   "removed_from_grid": [
@@ -380,6 +407,6 @@
       "reason": "not on the Instagram grid (deleted)"
     }
   ],
-  "last_photo_tone": "dark",
-  "last_photo_layout": "split"
+  "last_photo_tone": "light",
+  "last_photo_layout": "photo"
 }

@@ -130,6 +130,16 @@
       "topic": "Red flag for accountants: a client asks for a large volume of company or trust creations at one time (AUSTRAC accountant indicators); ask what each is for and who owns/controls it, record it; if unsure, further monitoring and enhanced CDD",
       "hook": "Lots of new companies, all at once.",
       "note": "George: 'many companies at once' (accounting red flag) is on the feed for 2 weeks. Next feed post is a full-bleed photo (value, light tone), probably real estate or legal. Your outsourcing tip is still free if you can verify it."
+    },
+    {
+      "date": "2026-12-14",
+      "by": "Geoff",
+      "channel": "feed",
+      "sector": "legal",
+      "format": "photo (value)",
+      "topic": "Value for law firms: an AML/CTF program has to be used, maintained and reviewed after adoption; AML Smart Guard runs it as one managed service (program support, screening, monitoring, training, AML specialists on alerts)",
+      "hook": "Who keeps your AML running?",
+      "note": "George: 'who keeps your AML running' (program upkeep, legal) is on the feed for 2 weeks. Next feed post is beige (myth), not legal. AUSTRAC's site wouldn't load for me today, so the outsourcing tip is still unverified and free for you."
     }
   ]
 }
