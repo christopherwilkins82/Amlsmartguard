@@ -200,17 +200,15 @@
     }
   ],
   "content_cycle": [
-    "fines",
     "product",
-    "myth_vs_fact",
     "faq",
     "fines",
     "captivating",
     "product",
     "myth_vs_fact",
-    "fines",
+    "product",
     "insights"
   ],
   "next_index": 0,
-  "content_cycle_note": "Owner 14 Dec 2026: audience-first Reels; fines are a core theme (3 in every 10). Cycle restarted at index 0 for 15 Dec."
+  "content_cycle_note": "Owner 14 Dec 2026: audience-first Reels; product is the most frequent type (3 in 8, show how good it is); fines only occasionally (1 in 8, or on real enforcement news). Cycle restarted at index 0 for 15 Dec."
 }
