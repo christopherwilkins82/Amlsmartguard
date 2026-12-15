@@ -235,7 +235,13 @@
     }
    ],
    "video_url": "https://raw.githubusercontent.com/christopherwilkins82/amlsmartguard/main/reels/AMLSG_Reel_2026-12-15_We-do-the-checks.mp4",
-   "shared_to_grid": false
+   "shared_to_grid": false,
+   "buffer": {
+    "instagram": "6b20e31bef0a7640d3d3e15c",
+    "linkedin": "6b20e31ca5cb3e7f610baabe",
+    "facebook": "paused by owner"
+   },
+   "scheduled": "2026-12-15T18:30:00+11:00"
   }
  ],
  "content_cycle": [
