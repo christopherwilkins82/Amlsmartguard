@@ -268,6 +268,23 @@
         "linkedin": "6b20e69f74ffe4dab4615c95",
         "facebook": "paused by owner"
       }
+    },
+    {
+      "date": "2026-12-16",
+      "style": "split",
+      "colour": "photo",
+      "audience": "legal",
+      "theme": "news",
+      "headline": "Screened at intake. Still clear today?",
+      "topic": "AUSTRAC targeted financial sanctions guidance (updated 16 Oct 2026) for law firms: screen against DFAT's Consolidated List before providing a designated service and keep checking during the business relationship; covers client, beneficial owners, person acting on behalf, person on whose behalf; on a match freeze, contact ASO/AFP, SMR if grounds",
+      "hashtags": [
+        "#AMLSmartGuard",
+        "#CustomerDueDiligence",
+        "#LawFirmAustralia",
+        "#LawSociety",
+        "#AUSTRACUpdate"
+      ],
+      "image": "AMLSG_Post_2026-12-16.png"
     }
   ],
   "photo_history": [
@@ -362,9 +379,19 @@
       "mood": "high-key soft white daylight",
       "tone": "light",
       "pexels_id": "7875863"
+    },
+    {
+      "date": "2026-12-16",
+      "layout": "split",
+      "category": "detail",
+      "scene": "stack of dark ring binders with coloured tabs beside a thick bound file on a desk",
+      "shot": "close-up side-on at desk level",
+      "mood": "soft neutral daylight, charcoal and white",
+      "tone": "n/a (split)",
+      "pexels_id": "17018372"
     }
   ],
-  "note": "history is oldest to newest and must match the live Instagram grid. Colour sequence: beige -> photo -> purple -> photo ... Last post was beige (myth, 2026-12-15, real estate), so next is a PHOTO slot: split (last layout photo), theme photo_cycle.next. After that comes a PURPLE slot (purple_cycle.next).",
+  "note": "history is oldest to newest and must match the live Instagram grid. Colour sequence: beige -> photo -> purple -> photo ... Last post was photo (split, 2026-12-16, legal) after beige (2026-12-15), so next is a PURPLE slot: purple_cycle.next. After that a PHOTO slot: full-bleed photo (last layout split), tone dark (last full-bleed tone light).",
   "beige_cycle": {
     "order": [
       "myth",
@@ -400,8 +427,8 @@
       "differentiator",
       "news"
     ],
-    "next": "news",
-    "pos": 1,
+    "next": "what_they_dont_tell_you",
+    "pos": 2,
     "pos_note": "'value' appears twice in order; pos is the index of next in order, so advance pos (pos+1 mod 6) rather than order.index(next)."
   },
   "removed_from_grid": [
@@ -430,5 +457,5 @@
     }
   ],
   "last_photo_tone": "light",
-  "last_photo_layout": "photo"
+  "last_photo_layout": "split"
 }
