@@ -108,15 +108,17 @@ Then make everything fit that sector:
 Record `audience` in each `history` entry.
 
 ## Hashtags and discoverability (to gain followers)
-Use **exactly 5 hashtags** per post, in the caption (not the first comment) – Instagram caps posts at 5 and more than 5 can reduce reach. Build them from these slots:
+**Owner, 18 Dec 2026: at least 5 high-converting hashtags on EVERY post and Reel, on Instagram AND LinkedIn.** Instagram allows a maximum of 5 per post or Reel (since Dec 2025; extras are blocked), so Instagram = exactly 5; LinkedIn = exactly 5 too (no longer 3). Put them at the end of the caption, never in the first comment.
+"High-converting" = tags our buyers (owners, principals, partners and compliance leads of Tranche 2 businesses in Australia) actually search and follow, not other AML vendors or the general public. Build the 5 from these slots:
 1. **Brand (always):** #AMLSmartGuard
-2. **Core AML topic (1):** rotate #AMLCTF, #AUSTRAC, #AMLCompliance, #AntiMoneyLaundering, #Tranche2, #KYC, #CustomerDueDiligence – pick the one closest to the post's subject
-3. **Sector audience (2):**
-   - Real estate: #RealEstateAustralia, #AustralianRealEstate, #RealEstateAgentsAustralia, #PropertyManagementAustralia, #SydneyRealEstate / #MelbourneRealEstate / #BrisbaneRealEstate (rotate one city tag in occasionally)
-   - Accounting: #AccountingAustralia, #AustralianAccountants, #CharteredAccountants, #CPAAustralia, #SmallBusinessAustralia
-   - Legal: #AustralianLawyers, #LawFirmAustralia, #LegalPractice, #Conveyancing, #LawSociety
-4. **Series / theme (1):** #RedFlagFriday (Friday red flags), #MythVsFact, #AMLFAQ, #ComplianceTips, #AUSTRACUpdate – or a second core AML tag if no series fits
-Rules: always niche and relevant (no broad tags like #business or #money, no "follow" bait tags); rotate within each slot so consecutive posts don't use an identical set; record the 5 tags in history (`hashtags`) and don't reuse the exact same set within 14 days.
+2. **AML intent (2, the ones closest to the topic):** #AMLCompliance, #Tranche2, #AUSTRAC, #AntiMoneyLaundering, #AMLCTF, #KYC, #CustomerDueDiligence, #ComplianceAustralia
+3. **Audience (2):**
+   - Real estate: #RealEstateAustralia, #RealEstateAgentsAustralia, #AustralianRealEstate, #PropertyManagementAustralia
+   - Accounting: #AustralianAccountants, #AccountingAustralia, #CharteredAccountants, #SmallBusinessAustralia
+   - Legal: #AustralianLawyers, #LawFirmAustralia, #Conveyancing, #LegalPractice
+   - Broad (any post): #SmallBusinessAustralia, #AustralianBusiness
+Optional swap: on a Friday red flag post, #RedFlagFriday may replace one AML intent tag. Drop weak or generic tags: no #MythVsFact, #AMLFAQ, #ComplianceTips, #AUSTRACUpdate, #LawSociety, #business, #money, no "follow" bait, no RegTech/vendor tags.
+Rules: rotate within each slot so consecutive posts don't use an identical set; record the 5 tags in history (`hashtags`) and don't reuse the exact same set within 14 days. Every 2 weeks, compare reach of recent posts (Buffer get_post with includeMetrics) and favour the tags on the best performers.
 **Caption SEO:** Instagram search reads captions, so put the plain-English keyword in the first line (e.g. "AML compliance for real estate agents: …", "For accountants: …", "Law firms –"). Always fill the image alt text with a short description including the sector and topic.
 
 ## Layout (same on every style)
