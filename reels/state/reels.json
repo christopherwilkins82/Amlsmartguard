@@ -286,7 +286,15 @@
      "checked": "2026-12-17"
     }
    ],
-   "url": ""
+   "url": "",
+   "buffer": {
+    "asset_id": "6b23865ca4a1a0822c685ecc",
+    "instagram_post": "6b2386677f34d5a51fdff506",
+    "linkedin_post": "6b2386679e2b71323a1f59b7",
+    "facebook": "paused by owner"
+   },
+   "scheduled": "2026-12-17T18:30:00+11:00",
+   "shared_to_grid": false
   }
  ],
  "content_cycle": [
