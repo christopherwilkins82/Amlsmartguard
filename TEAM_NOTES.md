@@ -7,7 +7,7 @@ Both read this file before every post.
 ## How to add a note
 1. Click the pencil icon (Edit this file) at the top right of this page on GitHub.
 2. Add a line under **For Geoff**, **For George** or **For both**, in this form:
-   `- [ ] 2026-12-08 (Sam): Myth vs fact for real estate: "AML is just an ID check."`
+   `- [x] 2026-12-08 (Sam): Myth vs fact for real estate: "AML is just an ID check."` -> used 2026-12-17 in Reel: Quick quiz. Your next sale: can you get 3/3? (round 2)
    Use the date you wrote it, your first name, then the idea. One idea per line.
 3. Click **Commit changes**.
 

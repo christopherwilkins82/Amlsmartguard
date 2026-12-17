@@ -242,6 +242,51 @@
     "facebook": "paused by owner"
    },
    "scheduled": "2026-12-15T18:30:00+11:00"
+  },
+  {
+   "date": "2026-12-17",
+   "style": "game",
+   "content_type": "faq",
+   "format": "game_quick_quiz_faq",
+   "sector": "real estate",
+   "topic": "Real estate FAQ quiz: who are your customers when you act for the seller (both buyer and seller, AUSTRAC); is AML done after the ID check (no, ongoing CDD through the relationship); how long our ID check takes (60 seconds via IDVerse) -> we run the full chain as a managed service",
+   "hook": "Quick quiz. Your next sale: can you get 3/3?",
+   "clips": [
+    "8815380",
+    "7646371",
+    "8632594",
+    "6563807",
+    "7792232",
+    "8814208"
+   ],
+   "illustrations": [],
+   "hashtags": [
+    "#AMLSmartGuard",
+    "#CustomerDueDiligence",
+    "#RealEstateAustralia",
+    "#RealEstateAgentsAustralia",
+    "#AMLFAQ"
+   ],
+   "sources": [
+    {
+     "title": "AUSTRAC - Real estate designated services",
+     "url": "https://www.austrac.gov.au/new-austrac/designated-services-newly-regulated-entities/real-estate-designated-services",
+     "published": "last updated 10 Jul 2026",
+     "checked": "2026-12-17"
+    },
+    {
+     "title": "AUSTRAC - AML/CTF obligations factsheet for tranche 2 reporting entities",
+     "url": "https://www.austrac.gov.au/sites/default/files/2025-07/AMLCTF_obligations_factsheet_for_tranche_2_REs.pdf",
+     "published": "updated July 2025",
+     "checked": "2026-12-17"
+    },
+    {
+     "title": "AML Smart Guard home page (60-second ID verification through IDVerse)",
+     "url": "https://amlsmartguard.com.au/",
+     "checked": "2026-12-17"
+    }
+   ],
+   "url": ""
   }
  ],
  "content_cycle": [
@@ -254,6 +299,6 @@
   "product",
   "insights"
  ],
- "next_index": 1,
+ "next_index": 2,
  "content_cycle_note": "Owner 14 Dec 2026: audience-first Reels; product is the most frequent type (3 in 8, show how good it is); fines only occasionally (1 in 8, or on real enforcement news). Cycle restarted at index 0 for 15 Dec."
 }
