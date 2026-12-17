@@ -290,6 +290,23 @@
         "linkedin": "6b223add20481c5fa776f5d6",
         "facebook": "paused by owner"
       }
+    },
+    {
+      "date": "2026-12-17",
+      "style": "bignum",
+      "colour": "purple",
+      "audience": "accounting",
+      "theme": "differentiator",
+      "headline": "100+ risk rulesets. AUSTRAC-aligned and running 24/7, watching for unusual activity.",
+      "topic": "Ongoing monitoring for all Tranche 2 businesses: AUSTRAC ongoing CDD (monitor for unusual transactions and behaviour, review risk and KYC during the relationship); AML Smart Guard runs 100+ AUSTRAC-aligned risk rulesets 24/7 (website, AML-as-a-Service page) and our Line 1/Line 2 team investigates alerts; light accounting nod in caption",
+      "hashtags": [
+        "#AMLSmartGuard",
+        "#AntiMoneyLaundering",
+        "#AustralianAccountants",
+        "#SmallBusinessAustralia",
+        "#ComplianceTips"
+      ],
+      "image": "AMLSG_Post_2026-12-17.png"
     }
   ],
   "photo_history": [
@@ -396,7 +413,7 @@
       "pexels_id": "17018372"
     }
   ],
-  "note": "history is oldest to newest and must match the live Instagram grid. Colour sequence: beige -> photo -> purple -> photo ... Last post was photo (split, 2026-12-16, legal) after beige (2026-12-15), so next is a PURPLE slot: purple_cycle.next. After that a PHOTO slot: full-bleed photo (last layout split), tone dark (last full-bleed tone light).",
+  "note": "history is oldest to newest and must match the live Instagram grid. Colour sequence: beige -> photo -> purple -> photo ... Last post was purple (bignum, 2026-12-17, accounting) after photo (split, 2026-12-16), so next is a PHOTO slot: full-bleed photo (last layout split), tone dark (last full-bleed tone light), theme photo_cycle.next. After that a BEIGE slot: beige_cycle.next.",
   "beige_cycle": {
     "order": [
       "myth",
@@ -419,8 +436,8 @@
       "purple",
       "statement"
     ],
-    "next": "bignum",
-    "pos": 3,
+    "next": "purple",
+    "pos": 4,
     "pos_note": "advance pos (pos+1 mod len) and set next = order[pos]"
   },
   "photo_cycle": {
