@@ -312,6 +312,23 @@
         "linkedin": "6b2389964de1011d2903e416",
         "facebook": "paused by owner"
       }
+    },
+    {
+      "date": "2026-12-18",
+      "style": "photo",
+      "colour": "photo",
+      "audience": "legal",
+      "theme": "what_they_dont_tell_you",
+      "headline": "Outsource the work, not the responsibility.",
+      "topic": "Outsourcing AML/CTF for any Tranche 2 business: AUSTRAC 'Using outsourcing to help meet your AML/CTF obligations' (updated 13 Jul 2026) - you may outsource AML/CTF functions but remain responsible; oversee the provider (agreement, named overseer, periodic reports, sampling work). Our in-house team does the work (Line 1/Line 2 on alerts) and one-click audit-ready reports show it; light legal nod (partner sampling client files)",
+      "hashtags": [
+        "#AMLSmartGuard",
+        "#AMLCompliance",
+        "#AUSTRAC",
+        "#LawFirmAustralia",
+        "#SmallBusinessAustralia"
+      ],
+      "image": "AMLSG_Post_2026-12-18.png"
     }
   ],
   "photo_history": [
@@ -416,9 +433,19 @@
       "mood": "soft neutral daylight, charcoal and white",
       "tone": "n/a (split)",
       "pexels_id": "17018372"
+    },
+    {
+      "date": "2026-12-18",
+      "layout": "photo",
+      "category": "nature",
+      "scene": "white sailboat under full sail on open turquoise sea, clear sky (sail logo and hull name softened)",
+      "shot": "medium-wide at water level, side-on",
+      "mood": "sunny summer daylight, turquoise sea and pale sky",
+      "tone": "dark",
+      "pexels_id": "12682547"
     }
   ],
-  "note": "history is oldest to newest and must match the live Instagram grid. Colour sequence: beige -> photo -> purple -> photo ... Last post was purple (bignum, 2026-12-17, accounting) after photo (split, 2026-12-16), so next is a PHOTO slot: full-bleed photo (last layout split), tone dark (last full-bleed tone light), theme photo_cycle.next. After that a BEIGE slot: beige_cycle.next.",
+  "note": "history is oldest to newest and must match the live Instagram grid. Colour sequence: beige -> photo -> purple -> photo ... Last post was photo (full-bleed, dark tone, 2026-12-18, legal angle) after purple (bignum, 2026-12-17), so next is a BEIGE slot: beige_cycle.next (carousel). After that a PHOTO slot: split layout (last layout photo), theme photo_cycle.next.",
   "beige_cycle": {
     "order": [
       "myth",
@@ -454,8 +481,8 @@
       "differentiator",
       "news"
     ],
-    "next": "what_they_dont_tell_you",
-    "pos": 2,
+    "next": "value",
+    "pos": 3,
     "pos_note": "'value' appears twice in order; pos is the index of next in order, so advance pos (pos+1 mod 6) rather than order.index(next)."
   },
   "removed_from_grid": [
@@ -483,6 +510,6 @@
       "reason": "not on the Instagram grid (deleted)"
     }
   ],
-  "last_photo_tone": "light",
-  "last_photo_layout": "split"
+  "last_photo_tone": "dark",
+  "last_photo_layout": "photo"
 }
