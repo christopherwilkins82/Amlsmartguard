@@ -295,6 +295,51 @@
    },
    "scheduled": "2026-12-17T18:30:00+11:00",
    "shared_to_grid": false
+  },
+  {
+   "date": "2026-12-19",
+   "style": "sketchbook",
+   "content_type": "fines",
+   "format": "sketchbook_fines_short_version",
+   "sector": "accounting",
+   "topic": "Accountants: what actually gets a business fined - AUSTRAC infringement notices for not enrolling within 28 days ($21,840 company / $4,368 individual); other triggers: client ID checks, reports to AUSTRAC, record keeping, following your own program; fix = enrol then run your program on every client; AML Smart Guard runs the checks, our team handles alerts, audit-ready reports",
+   "hook": "What actually gets a business fined?",
+   "clips": [],
+   "illustrations": [
+    "street_walk",
+    "calendar_deadline",
+    "id_check",
+    "team_headset"
+   ],
+   "new_sketch": null,
+   "hashtags": [
+    "#AMLSmartGuard",
+    "#AUSTRAC",
+    "#AMLCompliance",
+    "#AustralianAccountants",
+    "#SmallBusinessAustralia"
+   ],
+   "sources": [
+    {
+     "title": "AUSTRAC media release - AUSTRAC begins issuing infringement notices to non-enrolled businesses (no date shown on page)",
+     "url": "https://www.austrac.gov.au/news-and-media/media-release/austrac-begins-issuing-infringement-notices-non-enrolled-businesses",
+     "checked": "2026-12-19"
+    },
+    {
+     "title": "AUSTRAC - Consequences of not complying (last updated 26 Mar 2026)",
+     "url": "https://www.austrac.gov.au/industry-and-business/obligations-and-guidance/consequences-not-complying",
+     "published": "2026-03-26",
+     "checked": "2026-12-19"
+    },
+    {
+     "title": "Approved wording, reels/REELS.md section 4 and daily task",
+     "url": "reels/REELS.md",
+     "checked": "2026-12-19"
+    }
+   ],
+   "url": null,
+   "shared_to_grid": false,
+   "video_url": "https://raw.githubusercontent.com/christopherwilkins82/Amlsmartguard/main/reels/AMLSG_Reel_2026-12-19_What-gets-fined.mp4"
   }
  ],
  "content_cycle": [
@@ -307,6 +352,6 @@
   "product",
   "insights"
  ],
- "next_index": 2,
+ "next_index": 3,
  "content_cycle_note": "Owner 14 Dec 2026: audience-first Reels; product is the most frequent type (3 in 8, show how good it is); fines only occasionally (1 in 8, or on real enforcement news). Cycle restarted at index 0 for 15 Dec."
 }
