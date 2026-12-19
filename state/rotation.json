@@ -334,6 +334,25 @@
         "linkedin": "6b24db9993eccca857bc0c4f",
         "facebook": "paused by owner"
       }
+    },
+    {
+      "date": "2026-12-19",
+      "style": "carousel",
+      "colour": "beige",
+      "audience": "real estate",
+      "theme": "value list",
+      "carousel_kind": "value",
+      "slides": 7,
+      "headline": "5 things your AML service should cover. (client checks incl. KYB/UBO / sanctions-PEP-media screening at onboarding and after / ongoing monitoring / people who investigate alerts / training and evidence)",
+      "topic": "Value list for any Tranche 2 business: what an AML service should cover, mapped to AUSTRAC AML/CTF program components (CDD, transaction monitoring, SMR escalation, training, record keeping); answered with AML Smart Guard facts from the website (60-sec ID, KYC/KYB/UBO, PEP/sanctions/adverse media, 100+ AUSTRAC-aligned rulesets 24/7, Line 1/Line 2 team on alerts, role-specific eLearning, one-click audit-ready reports); light real estate nod (vendor selling through a company)",
+      "hashtags": [
+        "#AMLSmartGuard",
+        "#AMLCompliance",
+        "#CustomerDueDiligence",
+        "#RealEstateAustralia",
+        "#AustralianBusiness"
+      ],
+      "image": "AMLSG_Post_2026-12-19.png"
     }
   ],
   "photo_history": [
@@ -450,7 +469,7 @@
       "pexels_id": "12682547"
     }
   ],
-  "note": "history is oldest to newest and must match the live Instagram grid. Colour sequence: beige -> photo -> purple -> photo ... Last post was photo (full-bleed, dark tone, 2026-12-18, legal angle) after purple (bignum, 2026-12-17), so next is a BEIGE slot: beige_cycle.next (carousel). After that a PHOTO slot: split layout (last layout photo), theme photo_cycle.next.",
+  "note": "history is oldest to newest and must match the live Instagram grid. Colour sequence: beige -> photo -> purple -> photo ... Last post was beige (value carousel, 2026-12-19, real estate angle) after photo (2026-12-18), so next is a PHOTO slot: split layout (last layout photo), theme photo_cycle.next (value). After that a PURPLE slot: purple_cycle.next (purple).",
   "beige_cycle": {
     "order": [
       "myth",
@@ -460,8 +479,8 @@
       "light",
       "quote"
     ],
-    "next": "carousel",
-    "pos": 3,
+    "next": "light",
+    "pos": 4,
     "pos_note": "advance pos (pos+1 mod len) and set next = order[pos]"
   },
   "purple_cycle": {
