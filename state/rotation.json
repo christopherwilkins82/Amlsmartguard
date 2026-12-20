@@ -358,6 +358,23 @@
         "linkedin": "6b262cc526775268ff32fb25",
         "facebook": "paused by owner"
       }
+    },
+    {
+      "date": "2026-12-20",
+      "style": "split",
+      "colour": "photo",
+      "audience": "legal",
+      "theme": "value",
+      "headline": "Doing all your AML in-house?",
+      "topic": "Value for any Tranche 2 business: after enrolment the work keeps going (AUSTRAC ongoing CDD: monitor for unusual activity, review/update KYC, keep records); done fully in-house it lands on your own staff; AML Smart Guard brings it into one managed service (60-sec ID, KYC/KYB, sanctions/PEP/adverse media screening, ongoing monitoring, Line 1/Line 2 team on alerts, training, one-click reports); light legal nod (partner or practice manager between matters)",
+      "hashtags": [
+        "#AMLSmartGuard",
+        "#AMLCompliance",
+        "#Tranche2",
+        "#LawFirmAustralia",
+        "#SmallBusinessAustralia"
+      ],
+      "image": "AMLSG_Post_2026-12-20.png"
     }
   ],
   "photo_history": [
@@ -472,9 +489,19 @@
       "mood": "sunny summer daylight, turquoise sea and pale sky",
       "tone": "dark",
       "pexels_id": "12682547"
+    },
+    {
+      "date": "2026-12-20",
+      "layout": "split",
+      "category": "place",
+      "scene": "empty open-plan office with white desks, monitors on arms and grey tambour cabinets, windows with blinds",
+      "shot": "wide eye-level interior",
+      "mood": "bright neutral daylight, grey and white",
+      "tone": "n/a (split)",
+      "pexels_id": "5511099"
     }
   ],
-  "note": "history is oldest to newest and must match the live Instagram grid. Colour sequence: beige -> photo -> purple -> photo ... Last post was beige (value carousel, 2026-12-19, real estate angle) after photo (2026-12-18), so next is a PHOTO slot: split layout (last layout photo), theme photo_cycle.next (value). After that a PURPLE slot: purple_cycle.next (purple).",
+  "note": "history is oldest to newest and must match the live Instagram grid. Colour sequence: beige -> photo -> purple -> photo ... Last post was a PHOTO slot (split, value, 2026-12-20, legal angle) after beige (2026-12-19), so next is a PURPLE slot: purple_cycle.next (purple). After that a PHOTO slot: full-bleed photo (last layout split), tone light (last photo tone dark), theme photo_cycle.next (differentiator).",
   "beige_cycle": {
     "order": [
       "myth",
@@ -510,8 +537,8 @@
       "differentiator",
       "news"
     ],
-    "next": "value",
-    "pos": 3,
+    "next": "differentiator",
+    "pos": 4,
     "pos_note": "'value' appears twice in order; pos is the index of next in order, so advance pos (pos+1 mod 6) rather than order.index(next)."
   },
   "removed_from_grid": [
@@ -540,5 +567,5 @@
     }
   ],
   "last_photo_tone": "dark",
-  "last_photo_layout": "photo"
+  "last_photo_layout": "split"
 }
