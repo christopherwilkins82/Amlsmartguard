@@ -347,6 +347,43 @@
     "asset": "6b2629a46543c7db530ef526",
     "scheduled": "2026-12-19T18:30:00+11:00"
    }
+  },
+  {
+   "date": "2026-12-21",
+   "style": "bright_real_loop",
+   "content_type": "captivating",
+   "format": "bright_real_loop_pov",
+   "sector": "real estate",
+   "topic": "Real estate POV: a new vendor signs at 5:30 on a Friday through a company or trust -> our AML Compliance Team does the business (KYB) and beneficial owner checks, then screening and ongoing monitoring, alerts to our Line 1 and 2 team; your Friday night stays yours",
+   "hook": "New vendor signs at 5:30 on a Friday.",
+   "clips": [
+    "4962723"
+   ],
+   "illustrations": [],
+   "new_sketch": null,
+   "hashtags": [
+    "#AMLSmartGuard",
+    "#KYC",
+    "#CustomerDueDiligence",
+    "#RealEstateAgentsAustralia",
+    "#AustralianRealEstate"
+   ],
+   "sources": [
+    {
+     "title": "Approved wording, reels/REELS.md section 4 (KYB and beneficial owner checks by our AML Compliance Team; screening; ongoing monitoring; Line 1 and Line 2 team; One Platform. One Service. One Solution.)",
+     "url": "reels/REELS.md",
+     "checked": "2026-12-21"
+    }
+   ],
+   "footage_credits": [
+    {
+     "id": "4962723",
+     "url": "https://www.pexels.com/video/pretty-woman-checking-her-mobile-phone-4962723/"
+    }
+   ],
+   "url": null,
+   "shared_to_grid": false,
+   "video_url": "https://raw.githubusercontent.com/christopherwilkins82/Amlsmartguard/main/reels/AMLSG_Reel_2026-12-21_Friday-vendor-checks.mp4"
   }
  ],
  "content_cycle": [
@@ -359,6 +396,6 @@
   "product",
   "insights"
  ],
- "next_index": 3,
+ "next_index": 4,
  "content_cycle_note": "Owner 14 Dec 2026: audience-first Reels; product is the most frequent type (3 in 8, show how good it is); fines only occasionally (1 in 8, or on real enforcement news). Cycle restarted at index 0 for 15 Dec."
 }
