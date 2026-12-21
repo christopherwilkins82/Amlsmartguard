@@ -380,6 +380,23 @@
         "linkedin": "6b277e4eba690c34a1292c80",
         "facebook": "paused by owner"
       }
+    },
+    {
+      "date": "2026-12-21",
+      "style": "purple",
+      "colour": "purple",
+      "audience": "accounting",
+      "theme": "faq",
+      "headline": "Something's off. Do we have to report it? / If the suspicion is reasonable, yes: an SMR within 3 business days.",
+      "topic": "SMR FAQ for any Tranche 2 business: if you suspect on reasonable grounds (person not who they claim, links to crime) lodge an SMR with AUSTRAC within 3 business days, 24 hours for terrorism financing (AUSTRAC T2 obligations factsheet Jul 2025; accountant starter kit step 2, updated 2 Apr 2026); AUSTRAC 'Six months into reform': 820 SMRs from newly regulated businesses since 1 July; our in-house experts manage compliance from KYC and ECDD to regulatory reporting, Line 1/Line 2 team investigates alerts; light accounting nod (new company client can't explain source of funds)",
+      "hashtags": [
+        "#AMLSmartGuard",
+        "#AntiMoneyLaundering",
+        "#AUSTRAC",
+        "#AustralianAccountants",
+        "#AccountingAustralia"
+      ],
+      "image": "AMLSG_Post_2026-12-21.png"
     }
   ],
   "photo_history": [
@@ -506,7 +523,7 @@
       "pexels_id": "5511099"
     }
   ],
-  "note": "history is oldest to newest and must match the live Instagram grid. Colour sequence: beige -> photo -> purple -> photo ... Last post was a PHOTO slot (split, value, 2026-12-20, legal angle) after beige (2026-12-19), so next is a PURPLE slot: purple_cycle.next (purple). After that a PHOTO slot: full-bleed photo (last layout split), tone light (last photo tone dark), theme photo_cycle.next (differentiator).",
+  "note": "history is oldest to newest and must match the live Instagram grid. Colour sequence: beige -> photo -> purple -> photo ... Last post was a PURPLE slot (purple FAQ, 2026-12-21, accounting angle), so next is a PHOTO slot: full-bleed photo (last layout split), tone light (last photo tone dark), theme photo_cycle.next (differentiator). After that a BEIGE slot: beige_cycle.next (light).",
   "beige_cycle": {
     "order": [
       "myth",
@@ -529,8 +546,8 @@
       "purple",
       "statement"
     ],
-    "next": "purple",
-    "pos": 4,
+    "next": "statement",
+    "pos": 5,
     "pos_note": "advance pos (pos+1 mod len) and set next = order[pos]"
   },
   "photo_cycle": {
