@@ -402,6 +402,23 @@
         "linkedin": "6b28cfa4f2c012c1b7afe0c0",
         "facebook": "paused by owner"
       }
+    },
+    {
+      "date": "2026-12-22",
+      "style": "photo",
+      "colour": "photo",
+      "audience": "legal",
+      "theme": "differentiator",
+      "headline": "Set up in minutes. / Portal and training from day one.",
+      "topic": "Differentiator for any Tranche 2 business: account setup takes minutes, nominated users get client portal access and role-specific training straight away (website, AML-as-a-Service page); then our in-house experts manage compliance from KYC to regulatory reporting, Line 1/Line 2 team investigates alerts, operations and technical support around the clock; light legal nod (practice manager getting the team into the portal on day one)",
+      "hashtags": [
+        "#AMLSmartGuard",
+        "#AMLCTF",
+        "#ComplianceAustralia",
+        "#AustralianLawyers",
+        "#LegalPractice"
+      ],
+      "image": "AMLSG_Post_2026-12-22.png"
     }
   ],
   "photo_history": [
@@ -526,9 +543,19 @@
       "mood": "bright neutral daylight, grey and white",
       "tone": "n/a (split)",
       "pexels_id": "5511099"
+    },
+    {
+      "date": "2026-12-22",
+      "layout": "photo",
+      "category": "people",
+      "scene": "professional woman standing by a tall window holding a folder beside a large fiddle-leaf fig, desk and laptop to the left",
+      "shot": "medium-wide, full-length standing, eye level",
+      "mood": "soft warm window daylight with greenery",
+      "tone": "light",
+      "pexels_id": "7888689"
     }
   ],
-  "note": "history is oldest to newest and must match the live Instagram grid. Colour sequence: beige -> photo -> purple -> photo ... Last post was a PURPLE slot (purple FAQ, 2026-12-21, accounting angle), so next is a PHOTO slot: full-bleed photo (last layout split), tone light (last photo tone dark), theme photo_cycle.next (differentiator). After that a BEIGE slot: beige_cycle.next (light).",
+  "note": "history is oldest to newest and must match the live Instagram grid. Colour sequence: beige -> photo -> purple -> photo ... Last post was a PHOTO slot (full-bleed, tone light, differentiator, 2026-12-22, legal angle); most recent beige/purple was PURPLE (2026-12-21), so next is a BEIGE slot: beige_cycle.next (light). After that a PHOTO slot: split (last layout photo), theme photo_cycle.next (news).",
   "beige_cycle": {
     "order": [
       "myth",
@@ -564,8 +591,8 @@
       "differentiator",
       "news"
     ],
-    "next": "differentiator",
-    "pos": 4,
+    "next": "news",
+    "pos": 5,
     "pos_note": "'value' appears twice in order; pos is the index of next in order, so advance pos (pos+1 mod 6) rather than order.index(next)."
   },
   "removed_from_grid": [
@@ -593,6 +620,6 @@
       "reason": "not on the Instagram grid (deleted)"
     }
   ],
-  "last_photo_tone": "dark",
-  "last_photo_layout": "split"
+  "last_photo_tone": "light",
+  "last_photo_layout": "photo"
 }
