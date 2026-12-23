@@ -391,6 +391,58 @@
     "asset": "6b28cc857d05501a253d38aa",
     "scheduled": "2026-12-21T18:30:00+11:00"
    }
+  },
+  {
+   "date": "2026-12-23",
+   "style": "app_showcase",
+   "content_type": "product",
+   "format": "app_showcase_product",
+   "sector": "accounting",
+   "topic": "Accountants closing up for Christmas: your AML at a glance on one dashboard - 60-second client ID checks, PEP/sanctions/adverse media, monitoring 24/7, alerts investigated by our team, role-specific staff training, audit-ready reports in one click; your AML keeps running over the break",
+   "hook": "Closing up for Christmas? Your AML, at a glance.",
+   "clips": [
+    "5717284",
+    "7687773"
+   ],
+   "illustrations": [],
+   "new_sketch": null,
+   "hashtags": [
+    "#AMLSmartGuard",
+    "#AMLCTF",
+    "#ComplianceAustralia",
+    "#AustralianAccountants",
+    "#AccountingAustralia"
+   ],
+   "sources": [
+    {
+     "title": "AML Smart Guard home page (training, dashboards & reporting; 60-second ID verification through IDVerse; our team helps manage alerts, investigations and escalations; 24/7 support; One Platform. One Service. One Solution.)",
+     "url": "https://amlsmartguard.com.au/",
+     "checked": "2026-12-23"
+    },
+    {
+     "title": "AML Smart Guard - AML as a service (audit-ready reporting: one-click reports; role-specific training; monitoring 24/7; 60-second ID verification, PEP, sanctions and adverse media screening)",
+     "url": "https://amlsmartguard.com.au/aml-as-a-service/",
+     "checked": "2026-12-23"
+    },
+    {
+     "title": "Approved wording, reels/REELS.md section 4 (Line 1 and Line 2 team investigates alerts)",
+     "url": "reels/REELS.md",
+     "checked": "2026-12-23"
+    }
+   ],
+   "footage_credits": [
+    {
+     "id": "5717284",
+     "url": "https://www.pexels.com/video/5717284/"
+    },
+    {
+     "id": "7687773",
+     "url": "https://www.pexels.com/video/7687773/"
+    }
+   ],
+   "url": null,
+   "shared_to_grid": false,
+   "video_url": "https://raw.githubusercontent.com/christopherwilkins82/Amlsmartguard/main/reels/AMLSG_Reel_2026-12-23_AML-at-a-glance.mp4"
   }
  ],
  "content_cycle": [
@@ -403,6 +455,6 @@
   "product",
   "insights"
  ],
- "next_index": 4,
+ "next_index": 5,
  "content_cycle_note": "Owner 14 Dec 2026: audience-first Reels; product is the most frequent type (3 in 8, show how good it is); fines only occasionally (1 in 8, or on real enforcement news). Cycle restarted at index 0 for 15 Dec."
 }
