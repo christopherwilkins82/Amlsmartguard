@@ -424,6 +424,23 @@
         "linkedin": "6b2a216f8ce2727aa12c2ce5",
         "facebook": "paused by owner"
       }
+    },
+    {
+      "date": "2026-12-23",
+      "style": "light",
+      "colour": "beige",
+      "audience": "real estate",
+      "theme": "faq",
+      "headline": "Still PEP checking who acts for your client? / Not needed since 27 Nov. Sanctions checks still apply.",
+      "topic": "AML/CTF Amendment Act 2026 (Royal Assent 26 Nov 2026, CDD/PEP changes from 27 Nov 2026): no longer need to check whether a person acting on behalf of a customer is a PEP, and no ECDD solely because that person is a foreign PEP; must still check them against targeted financial sanctions; applies to designated services started on or after 27 Nov (AUSTRAC 'New AML/CTF amendments: what you need to know'; Hall & Wilcox 24 Nov 2026). Our screening covers PEP, sanctions and adverse media; in-house experts KYC to regulatory reporting. Light real estate nod: someone signing for a vendor under a power of attorney",
+      "hashtags": [
+        "#AMLSmartGuard",
+        "#CustomerDueDiligence",
+        "#AUSTRAC",
+        "#RealEstateAustralia",
+        "#AustralianBusiness"
+      ],
+      "image": "AMLSG_Post_2026-12-23.png"
     }
   ],
   "photo_history": [
@@ -560,7 +577,7 @@
       "pexels_id": "7888689"
     }
   ],
-  "note": "history is oldest to newest and must match the live Instagram grid. Colour sequence: beige -> photo -> purple -> photo ... Last post was a PHOTO slot (full-bleed, tone light, differentiator, 2026-12-22, legal angle); most recent beige/purple was PURPLE (2026-12-21), so next is a BEIGE slot: beige_cycle.next (light). After that a PHOTO slot: split (last layout photo), theme photo_cycle.next (news).",
+  "note": "history is oldest to newest and must match the live Instagram grid. Colour sequence: beige -> photo -> purple -> photo ... Last post was BEIGE (light/single FAQ, 2026-12-23), so next is a PHOTO slot: split (last layout photo), theme photo_cycle.next (news). After that a PURPLE slot: purple_cycle.next (statement).",
   "beige_cycle": {
     "order": [
       "myth",
@@ -570,8 +587,8 @@
       "light",
       "quote"
     ],
-    "next": "light",
-    "pos": 4,
+    "next": "quote",
+    "pos": 5,
     "pos_note": "advance pos (pos+1 mod len) and set next = order[pos]"
   },
   "purple_cycle": {
