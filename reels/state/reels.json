@@ -442,7 +442,14 @@
    ],
    "url": null,
    "shared_to_grid": false,
-   "video_url": "https://raw.githubusercontent.com/christopherwilkins82/Amlsmartguard/main/reels/AMLSG_Reel_2026-12-23_AML-at-a-glance.mp4"
+   "video_url": "https://raw.githubusercontent.com/christopherwilkins82/Amlsmartguard/main/reels/AMLSG_Reel_2026-12-23_AML-at-a-glance.mp4",
+   "buffer": {
+    "instagram": "6b2b6f4326d3a0dbe5717d4e",
+    "linkedin": "6b2b6f43a30292cd83556823",
+    "facebook": "paused by owner",
+    "asset": "6b2b6f38a5ba76874b6ab4b0",
+    "scheduled": "2026-12-23T18:30:00+11:00"
+   }
   }
  ],
  "content_cycle": [
