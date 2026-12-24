@@ -446,6 +446,23 @@
         "linkedin": "6b2b7403ccd6d5badbe6d002",
         "facebook": "paused by owner"
       }
+    },
+    {
+      "date": "2026-12-24",
+      "style": "split",
+      "colour": "photo",
+      "audience": "legal",
+      "theme": "news",
+      "headline": "Terrorism financing just got wider. / New definition from 24 Dec. Check monitoring and SMR steps.",
+      "topic": "AML/CTF Amendment Act 2026: wider meaning of 'financing of terrorism' commences 24 Dec 2026, now covering offences relating to financing state sponsors of terrorism; AUSTRAC says businesses should check whether transaction monitoring and SMR policies and processes need updating (AUSTRAC 'New AML/CTF amendments: what you need to know'; Bright Law AML/CTF update 3 Dec 2026). Our 100+ AUSTRAC-aligned rulesets 24/7, Line 1/Line 2 team investigates alerts, in-house experts through to regulatory reporting. Light legal nod: what staff escalate when a client payment doesn't add up",
+      "hashtags": [
+        "#AMLSmartGuard",
+        "#AUSTRAC",
+        "#AMLCTF",
+        "#LawFirmAustralia",
+        "#AustralianBusiness"
+      ],
+      "image": "AMLSG_Post_2026-12-24.png"
     }
   ],
   "photo_history": [
@@ -580,9 +597,19 @@
       "mood": "soft warm window daylight with greenery",
       "tone": "light",
       "pexels_id": "7888689"
+    },
+    {
+      "date": "2026-12-24",
+      "layout": "split",
+      "category": "detail",
+      "scene": "magnifying glass lying on a plain light-blue textured surface",
+      "shot": "overhead close-up",
+      "mood": "cool blue, soft even daylight",
+      "tone": "n/a (split)",
+      "pexels_id": "4144768"
     }
   ],
-  "note": "history is oldest to newest and must match the live Instagram grid. Colour sequence: beige -> photo -> purple -> photo ... Last post was BEIGE (light/single FAQ, 2026-12-23), so next is a PHOTO slot: split (last layout photo), theme photo_cycle.next (news). After that a PURPLE slot: purple_cycle.next (statement).",
+  "note": "history is oldest to newest and must match the live Instagram grid. Colour sequence: beige -> photo -> purple -> photo ... Last post was PHOTO (split/news, 2026-12-24), most recent beige/purple was BEIGE (2026-12-23), so next is a PURPLE slot: purple_cycle.next (statement). After that a PHOTO slot: full-bleed photo (last layout split), tone dark (last full-bleed tone light), theme photo_cycle.next (value).",
   "beige_cycle": {
     "order": [
       "myth",
@@ -618,8 +645,8 @@
       "differentiator",
       "news"
     ],
-    "next": "news",
-    "pos": 5,
+    "next": "value",
+    "pos": 0,
     "pos_note": "'value' appears twice in order; pos is the index of next in order, so advance pos (pos+1 mod 6) rather than order.index(next)."
   },
   "removed_from_grid": [
@@ -648,5 +675,5 @@
     }
   ],
   "last_photo_tone": "light",
-  "last_photo_layout": "photo"
+  "last_photo_layout": "split"
 }
