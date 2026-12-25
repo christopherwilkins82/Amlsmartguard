@@ -468,6 +468,24 @@
         "linkedin": "6b2cc5a2f4651c6202df2d35",
         "facebook": "paused by owner"
       }
+    },
+    {
+      "date": "2026-12-25",
+      "style": "statement",
+      "colour": "purple",
+      "bg": "vivid",
+      "audience": "accounting",
+      "theme": "statement (text-light accent)",
+      "headline": "Doubt it? Check it again. / A KYC review trigger since 27 November.",
+      "topic": "KYC reviews for any Tranche 2 business: since 27 Nov 2026 (AML/CTF Amendment Act 2026) a review is required where there are reasonable grounds to doubt the KYC information is adequate or accurate; where appropriate update and reverify (AUSTRAC 'New AML/CTF amendments: what you need to know'; AUSTRAC 'Reviewing and updating customers' ML/TF risk and KYC information', updated 25 Mar 2026 - policies set review frequency and triggers, e.g. changes to corporate structure or beneficial owners). Our client ID checks, KYB/UBO, screening, ongoing monitoring, Line 1/Line 2 team on alerts. Light accounting nod: company client with new people in control",
+      "hashtags": [
+        "#AMLSmartGuard",
+        "#KYC",
+        "#CustomerDueDiligence",
+        "#AustralianAccountants",
+        "#CharteredAccountants"
+      ],
+      "image": "AMLSG_Post_2026-12-25.png"
     }
   ],
   "photo_history": [
@@ -614,7 +632,7 @@
       "pexels_id": "4144768"
     }
   ],
-  "note": "history is oldest to newest and must match the live Instagram grid. Colour sequence: beige -> photo -> purple -> photo ... Last post was PHOTO (split/news, 2026-12-24), most recent beige/purple was BEIGE (2026-12-23), so next is a PURPLE slot: purple_cycle.next (statement). After that a PHOTO slot: full-bleed photo (last layout split), tone dark (last full-bleed tone light), theme photo_cycle.next (value).",
+  "note": "history is oldest to newest and must match the live Instagram grid. Colour sequence: beige -> photo -> purple -> photo ... Last post was PURPLE (statement, vivid bg, 2026-12-25), so next is a PHOTO slot: full-bleed photo (last layout split), tone dark (last full-bleed tone light), theme photo_cycle.next (value). After that a BEIGE slot: beige_cycle.next (quote) - allowed, as the 25 Dec statement is not directly before it, but check the 2-in-9 text-light limit (25 Dec statement + quote = 2). Next statement bg: purple (last was vivid).",
   "beige_cycle": {
     "order": [
       "myth",
@@ -637,8 +655,8 @@
       "purple",
       "statement"
     ],
-    "next": "statement",
-    "pos": 5,
+    "next": "redflag",
+    "pos": 0,
     "pos_note": "advance pos (pos+1 mod len) and set next = order[pos]"
   },
   "photo_cycle": {
