@@ -450,6 +450,49 @@
     "asset": "6b2b6f38a5ba76874b6ab4b0",
     "scheduled": "2026-12-23T18:30:00+11:00"
    }
+  },
+  {
+   "date": "2026-12-25",
+   "style": "game",
+   "content_type": "myth_vs_fact",
+   "format": "game_myth_or_fact_speed_round",
+   "sector": "real estate",
+   "topic": "Real estate myth or fact speed round: leasing a rental needs the same AML checks as a sale (MYTH: leases of 30 years or less aren't captured); reported a suspicion, can't tell the client (FACT: tipping off); asking a buyer where the deposit came from is tipping off (MYTH: asking for more info isn't tipping off in itself) -> report it, don't tip them off -> our Line 1 and Line 2 team investigates alerts",
+   "hook": "Myth or fact? 3 rounds. Keep score.",
+   "clips": [
+    "7646611",
+    "7347595",
+    "8814190",
+    "7817209",
+    "8141182"
+   ],
+   "illustrations": [],
+   "new_sketch": null,
+   "hashtags": [
+    "#AMLSmartGuard",
+    "#AUSTRAC",
+    "#AntiMoneyLaundering",
+    "#RealEstateAustralia",
+    "#AustralianRealEstate"
+   ],
+   "sources": [
+    {
+     "title": "AUSTRAC - Real estate designated services (last updated 10 Jul 2026)",
+     "url": "https://www.austrac.gov.au/new-austrac/designated-services-newly-regulated-entities/real-estate-designated-services",
+     "checked": "2026-12-25"
+    },
+    {
+     "title": "AUSTRAC - Tipping off (last updated 14 Dec 2022)",
+     "url": "https://www.austrac.gov.au/business/core-guidance/reporting/suspicious-matter-reports-smrs/tipping",
+     "checked": "2026-12-25"
+    },
+    {
+     "title": "Approved wording, reels/REELS.md section 4",
+     "checked": "2026-12-25"
+    }
+   ],
+   "url": "https://raw.githubusercontent.com/christopherwilkins82/Amlsmartguard/main/reels/AMLSG_Reel_2026-12-25_Myth-or-fact-rentals-tipping-off.mp4",
+   "footage_credits": "Pexels clips 7646611, 7347595, 8814190, 7817209, 8141182"
   }
  ],
  "content_cycle": [
@@ -462,6 +505,6 @@
   "product",
   "insights"
  ],
- "next_index": 5,
+ "next_index": 6,
  "content_cycle_note": "Owner 14 Dec 2026: audience-first Reels; product is the most frequent type (3 in 8, show how good it is); fines only occasionally (1 in 8, or on real enforcement news). Cycle restarted at index 0 for 15 Dec."
 }
