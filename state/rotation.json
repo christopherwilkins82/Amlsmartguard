@@ -491,6 +491,23 @@
         "linkedin": "6b2e15ab2b0a871074b6b6ec",
         "facebook": "paused by owner"
       }
+    },
+    {
+      "date": "2026-12-26",
+      "style": "photo",
+      "colour": "photo",
+      "audience": "legal",
+      "theme": "value",
+      "headline": "Spend 2027 on the work you're paid for. / We run the checks, screening and alerts. One service.",
+      "topic": "Value for any Tranche 2 business heading into 2027: AML/CTF is now part of everyday work (client checks, screening, ongoing monitoring, alerts, records - AUSTRAC CDD/program guidance); AML Smart Guard carries it as one managed service (60-sec ID via IDVerse, KYC/KYB/UBO, PEP/sanctions/adverse media, 100+ AUSTRAC-aligned rulesets 24/7, Line 1/Line 2 team investigates alerts) so time goes to client work; you stay responsible for your program (AUSTRAC outsourcing guidance). Light legal nod: more time on matters, less on file admin",
+      "hashtags": [
+        "#AMLSmartGuard",
+        "#AMLCompliance",
+        "#ComplianceAustralia",
+        "#LegalPractice",
+        "#AustralianBusiness"
+      ],
+      "image": "AMLSG_Post_2026-12-26.png"
     }
   ],
   "photo_history": [
@@ -635,9 +652,19 @@
       "mood": "cool blue, soft even daylight",
       "tone": "n/a (split)",
       "pexels_id": "4144768"
+    },
+    {
+      "date": "2026-12-26",
+      "layout": "photo",
+      "category": "nature",
+      "scene": "empty sealed road running straight to the horizon through dry straw grassland, huge clear sky (likely WA outback)",
+      "shot": "wide, low at road level, symmetrical vanishing point",
+      "mood": "calm open clear-sky daylight, sky blue over straw gold",
+      "tone": "dark",
+      "pexels_id": "19708273"
     }
   ],
-  "note": "history is oldest to newest and must match the live Instagram grid. Colour sequence: beige -> photo -> purple -> photo ... Last post was PURPLE (statement, vivid bg, 2026-12-25), so next is a PHOTO slot: full-bleed photo (last layout split), tone dark (last full-bleed tone light), theme photo_cycle.next (value). After that a BEIGE slot: beige_cycle.next (quote) - allowed, as the 25 Dec statement is not directly before it, but check the 2-in-9 text-light limit (25 Dec statement + quote = 2). Next statement bg: purple (last was vivid).",
+  "note": "history is oldest to newest and must match the live Instagram grid. Colour sequence: beige -> photo -> purple -> photo ... Last post was PHOTO (full-bleed, dark tone, 2026-12-26); most recent beige/purple was PURPLE (25 Dec statement), so next is a BEIGE slot: beige_cycle.next (quote) - allowed: not directly after a text-light post, and 25 Dec statement + quote = 2 text-light posts in 9 (the limit). After that a photo slot: split (last layout photo), theme photo_cycle.next (news). Next full-bleed tone: light. Next statement bg: purple (last was vivid).",
   "beige_cycle": {
     "order": [
       "myth",
@@ -673,8 +700,8 @@
       "differentiator",
       "news"
     ],
-    "next": "value",
-    "pos": 0,
+    "next": "news",
+    "pos": 1,
     "pos_note": "'value' appears twice in order; pos is the index of next in order, so advance pos (pos+1 mod 6) rather than order.index(next)."
   },
   "removed_from_grid": [
@@ -702,6 +729,6 @@
       "reason": "not on the Instagram grid (deleted)"
     }
   ],
-  "last_photo_tone": "light",
-  "last_photo_layout": "split"
+  "last_photo_tone": "dark",
+  "last_photo_layout": "photo"
 }
