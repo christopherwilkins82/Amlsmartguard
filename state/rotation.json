@@ -513,6 +513,24 @@
         "linkedin": "6b2f679273b72b98a401005f",
         "facebook": "paused by owner"
       }
+    },
+    {
+      "date": "2026-12-27",
+      "style": "quote",
+      "colour": "beige",
+      "bg": "light",
+      "audience": "real estate",
+      "theme": "quote (text-light accent)",
+      "headline": "We’ll do the client checks later. / Not quite.",
+      "topic": "Timing of initial CDD for any Tranche 2 business: generally complete initial CDD before providing the designated service; delay only where essential to avoid interrupting the ordinary course of business and low additional ML/TF risk, inconvenience isn't a reason, and CDD must be done before transferring money or property for the customer; some sectors have set timeframes (AUSTRAC 'Delayed initial customer due diligence', updated 31 Mar 2026). AML Smart Guard: 60-second ID via IDVerse, KYC/KYB/UBO, PEP/sanctions/adverse media on one platform (website). Light real estate nod: checks on a seller you act for come before you start",
+      "hashtags": [
+        "#AMLSmartGuard",
+        "#CustomerDueDiligence",
+        "#KYC",
+        "#RealEstateAustralia",
+        "#RealEstateAgentsAustralia"
+      ],
+      "image": "AMLSG_Post_2026-12-27.png"
     }
   ],
   "photo_history": [
@@ -669,7 +687,7 @@
       "pexels_id": "19708273"
     }
   ],
-  "note": "history is oldest to newest and must match the live Instagram grid. Colour sequence: beige -> photo -> purple -> photo ... Last post was PHOTO (full-bleed, dark tone, 2026-12-26); most recent beige/purple was PURPLE (25 Dec statement), so next is a BEIGE slot: beige_cycle.next (quote) - allowed: not directly after a text-light post, and 25 Dec statement + quote = 2 text-light posts in 9 (the limit). After that a photo slot: split (last layout photo), theme photo_cycle.next (news). Next full-bleed tone: light. Next statement bg: purple (last was vivid).",
+  "note": "history is oldest to newest and must match the live Instagram grid. Colour sequence: beige -> photo -> purple -> photo ... Last post was BEIGE (27 Dec quote, text-light), so next is a PHOTO slot: split (last layout photo), theme photo_cycle.next (news). After that a PURPLE slot: purple_cycle.next (redflag). Text-light posts: 25 Dec statement + 27 Dec quote = 2 in the last 9, so no text-light accent until 25 Dec drops out of the 9-post window. Next full-bleed tone: light. Next statement bg: purple (last was vivid).",
   "beige_cycle": {
     "order": [
       "myth",
@@ -679,8 +697,8 @@
       "light",
       "quote"
     ],
-    "next": "quote",
-    "pos": 5,
+    "next": "myth",
+    "pos": 0,
     "pos_note": "advance pos (pos+1 mod len) and set next = order[pos]"
   },
   "purple_cycle": {
