@@ -500,6 +500,56 @@
     "scheduled_for": "2026-12-25T18:30:00+11:00",
     "facebook": "paused"
    }
+  },
+  {
+   "date": "2026-12-27",
+   "style": "sketchbook",
+   "content_type": "product",
+   "format": "sketchbook_product_short_version",
+   "sector": "accounting",
+   "topic": "Accountants: an AML question or a client alert after hours -> real people to turn to, not just software, 24/7 support; our Line 1 and Line 2 team investigates alerts with escalation support so you're not sorting alerts alone; regulatory reporting support where required; let us worry about AML while you focus on your business",
+   "hook": "AML question after hours?",
+   "clips": [],
+   "illustrations": [
+    "client_phone",
+    "team_headset",
+    "records_report",
+    "handshake"
+   ],
+   "new_sketch": {
+    "name": "records_report",
+    "credits": 1155,
+    "flow_id": "VOYirjSbek3fa07djtsS"
+   },
+   "hashtags": [
+    "#AMLSmartGuard",
+    "#AMLCompliance",
+    "#AntiMoneyLaundering",
+    "#AccountingAustralia",
+    "#SmallBusinessAustralia"
+   ],
+   "sources": [
+    {
+     "title": "AML Smart Guard home page ('real people to turn to, not just software'; '24/7 support'; 'help clients manage system-generated alerts, investigations and escalations'; 'support for regulatory reporting where required'; 'One Platform. One Service. One Solution.'; 'Book a free 15-minute AML check-in')",
+     "url": "https://amlsmartguard.com.au/",
+     "checked": "2026-12-27"
+    },
+    {
+     "title": "AML Smart Guard - AML as a service ('our operations and technical support team is on hand around the clock')",
+     "url": "https://amlsmartguard.com.au/aml-as-a-service/",
+     "checked": "2026-12-27"
+    },
+    {
+     "title": "AML Smart Guard - accountants page ('Let us worry about AML compliance while you focus on your business.')",
+     "url": "https://amlsmartguard.com.au/who-we-protect/accounting-corporate-services/",
+     "checked": "2026-12-27"
+    },
+    {
+     "title": "Approved wording, reels/REELS.md section 4 (Line 1 and Line 2 team investigates alerts; so your team isn't sorting alerts alone; managed service)",
+     "checked": "2026-12-27"
+    }
+   ],
+   "url": "https://raw.githubusercontent.com/christopherwilkins82/Amlsmartguard/main/reels/AMLSG_Reel_2026-12-27_Real-people-24-7.mp4"
   }
  ],
  "content_cycle": [
@@ -512,6 +562,6 @@
   "product",
   "insights"
  ],
- "next_index": 6,
+ "next_index": 7,
  "content_cycle_note": "Owner 14 Dec 2026: audience-first Reels; product is the most frequent type (3 in 8, show how good it is); fines only occasionally (1 in 8, or on real enforcement news). Cycle restarted at index 0 for 15 Dec."
 }

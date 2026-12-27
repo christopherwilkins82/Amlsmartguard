@@ -68,6 +68,7 @@ The owner wants the sketches to MATCH the topic: **reuse a sketch only if it is 
 | handshake | two people shaking hands across a meeting table with a folder and coffees | new client onboarding, starting a relationship, trust, a meeting |
 | house_keys | keys handed to a smiling couple outside a cottage with a purple door | property transactions, settlement, buyers and sellers |
 | calendar_deadline | business owner circling a date on a blank wall calendar, clock beside him | deadlines, reporting dates, consultations closing, "mark the date" |
+| records_report | smiling professional in a purple shirt holding out a bound purple report beside his desk, purple box files on a shelf | reports, records, audit-ready, reporting support, "here's your paperwork", done for you |
 
 **Making a new sketch** (only when nothing above fits; check credits first with `account_get_usage`: remaining = character_limit - character_count; make one only if at least 2,500 remain; at most ONE new sketch per Reel; never call a generation twice to retry, it charges again):
 1. `creative_create_flow`, then ONE `creative_generate_image` (model `gpt-image-2.5-sunburst`, `generations_count` 1, about 95 credits) with this style prompt plus the subject:
