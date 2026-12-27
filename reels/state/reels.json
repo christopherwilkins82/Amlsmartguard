@@ -549,7 +549,15 @@
      "checked": "2026-12-27"
     }
    ],
-   "url": "https://raw.githubusercontent.com/christopherwilkins82/Amlsmartguard/main/reels/AMLSG_Reel_2026-12-27_Real-people-24-7.mp4"
+   "url": "https://raw.githubusercontent.com/christopherwilkins82/amlsmartguard/main/reels/AMLSG_Reel_2026-12-27_Real-people-24-7.mp4",
+   "footage_credits": "none (sketchbook)",
+   "buffer": {
+    "asset_id": "6b30b62004d8e9986d98ce2d",
+    "instagram_post_id": "6b30b62e37f76de5f0cdac93",
+    "linkedin_post_id": "6b30b62feecc05c0d3d8e430",
+    "scheduled_for": "2026-12-27T18:30:00+11:00",
+    "facebook": "paused"
+   }
   }
  ],
  "content_cycle": [
