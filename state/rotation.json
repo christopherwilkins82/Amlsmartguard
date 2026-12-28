@@ -536,6 +536,23 @@
         "linkedin": "6b30b8b3c0bef71c691997de",
         "facebook": "paused by owner"
       }
+    },
+    {
+      "date": "2026-12-28",
+      "style": "split",
+      "colour": "photo",
+      "audience": "legal",
+      "theme": "news",
+      "headline": "Not perfect yet? Show the progress. / AUSTRAC expects genuine effort and continued progress.",
+      "topic": "AUSTRAC CEO end-of-year article 'Six months of reform: building a stronger AML/CTF system together' (Dec 2026): reform takes time to embed, no immediate perfection expected, but AUSTRAC expects genuine effort and continued progress; businesses need to understand their risks, assess exposure to financial crime and put appropriate controls in place; 2026-27 priority: embed the reforms ('Looking back at our 2025-26 regulatory priorities'). Progress shows in the everyday work; AML Smart Guard runs it as one managed service, Line 1/Line 2 team investigates alerts. Light legal nod: check the risk assessment still fits the matters and clients you take on",
+      "hashtags": [
+        "#AMLSmartGuard",
+        "#AUSTRAC",
+        "#Tranche2",
+        "#AustralianLawyers",
+        "#SmallBusinessAustralia"
+      ],
+      "image": "AMLSG_Post_2026-12-28.png"
     }
   ],
   "photo_history": [
@@ -690,9 +707,19 @@
       "mood": "calm open clear-sky daylight, sky blue over straw gold",
       "tone": "dark",
       "pexels_id": "19708273"
+    },
+    {
+      "date": "2026-12-28",
+      "layout": "split",
+      "category": "place",
+      "scene": "modern office staircase with floating steps rising beside tall floor-to-ceiling windows, city below",
+      "shot": "medium interior, low angle looking up the stairs",
+      "mood": "warm golden-hour glow against cool window light",
+      "tone": "n/a (split)",
+      "pexels_id": "7078884"
     }
   ],
-  "note": "history is oldest to newest and must match the live Instagram grid. Colour sequence: beige -> photo -> purple -> photo ... Last post was BEIGE (27 Dec quote, text-light), so next is a PHOTO slot: split (last layout photo), theme photo_cycle.next (news). After that a PURPLE slot: purple_cycle.next (redflag). Text-light posts: 25 Dec statement + 27 Dec quote = 2 in the last 9, so no text-light accent until 25 Dec drops out of the 9-post window. Next full-bleed tone: light. Next statement bg: purple (last was vivid).",
+  "note": "history is oldest to newest and must match the live Instagram grid. Colour sequence: beige -> photo -> purple -> photo ... Last post was PHOTO (28 Dec split, news), so next is a PURPLE slot: purple_cycle.next (redflag; pill 'RED FLAG' unless Friday). Then a PHOTO slot: full-bleed photo (last layout split), theme photo_cycle.next (what_they_dont_tell_you), tone light (last full-bleed tone dark). Text-light posts: 25 Dec statement + 27 Dec quote = 2 in the last 9, so no text-light accent until 25 Dec drops out of the 9-post window. Next statement bg: purple (last was vivid).",
   "beige_cycle": {
     "order": [
       "myth",
@@ -728,8 +755,8 @@
       "differentiator",
       "news"
     ],
-    "next": "news",
-    "pos": 1,
+    "next": "what_they_dont_tell_you",
+    "pos": 2,
     "pos_note": "'value' appears twice in order; pos is the index of next in order, so advance pos (pos+1 mod 6) rather than order.index(next)."
   },
   "removed_from_grid": [
@@ -758,5 +785,5 @@
     }
   ],
   "last_photo_tone": "dark",
-  "last_photo_layout": "photo"
+  "last_photo_layout": "split"
 }
