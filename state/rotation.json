@@ -558,6 +558,23 @@
         "linkedin": "6b320be765381f754b946ddc",
         "facebook": "paused by owner"
       }
+    },
+    {
+      "date": "2026-12-29",
+      "style": "redflag",
+      "colour": "purple",
+      "audience": "accounting",
+      "theme": "red flag",
+      "headline": "The payer isn't your client. / Ask who they are and why. One sign alone isn't proof.",
+      "topic": "Third-party payments for any Tranche 2 business: AUSTRAC indicator 'receives money from unrelated or unknown third parties without legitimate reason' (Risk insights and indicators of suspicious activity for accountants, updated 10 Jul 2026); one indicator alone may not suggest suspicious activity; ask who/why, further monitoring or enhanced due diligence if unsure. AML Smart Guard: ongoing monitoring with automated rules to identify activity requiring review (website), our Line 1/Line 2 team investigates alerts. Light accounting nod: fees or client funds paid by a company or person with no clear link to the engagement",
+      "hashtags": [
+        "#AMLSmartGuard",
+        "#AntiMoneyLaundering",
+        "#AMLCompliance",
+        "#AccountingAustralia",
+        "#SmallBusinessAustralia"
+      ],
+      "image": "AMLSG_Post_2026-12-29.png"
     }
   ],
   "photo_history": [
@@ -724,7 +741,7 @@
       "pexels_id": "7078884"
     }
   ],
-  "note": "history is oldest to newest and must match the live Instagram grid. Colour sequence: beige -> photo -> purple -> photo ... Last post was PHOTO (28 Dec split, news), so next is a PURPLE slot: purple_cycle.next (redflag; pill 'RED FLAG' unless Friday). Then a PHOTO slot: full-bleed photo (last layout split), theme photo_cycle.next (what_they_dont_tell_you), tone light (last full-bleed tone dark). Text-light posts: 25 Dec statement + 27 Dec quote = 2 in the last 9, so no text-light accent until 25 Dec drops out of the 9-post window. Next statement bg: purple (last was vivid).",
+  "note": "history is oldest to newest and must match the live Instagram grid. Colour sequence: beige -> photo -> purple -> photo ... Last post was PURPLE (29 Dec redflag), so next is a PHOTO slot: full-bleed photo (last layout split), theme photo_cycle.next (what_they_dont_tell_you), tone light (last full-bleed tone dark). Then a BEIGE slot: beige_cycle.next (myth). Text-light posts: 25 Dec statement + 27 Dec quote are in the last 9, so no text-light accent until 25 Dec drops out of the 9-post window. Next statement bg: purple (last was vivid).",
   "beige_cycle": {
     "order": [
       "myth",
@@ -747,8 +764,8 @@
       "purple",
       "statement"
     ],
-    "next": "redflag",
-    "pos": 0,
+    "next": "bignum",
+    "pos": 1,
     "pos_note": "advance pos (pos+1 mod len) and set next = order[pos]"
   },
   "photo_cycle": {
