@@ -558,6 +558,49 @@
     "scheduled_for": "2026-12-27T18:30:00+11:00",
     "facebook": "paused"
    }
+  },
+  {
+   "date": "2026-12-29",
+   "style": "bright_real_loop",
+   "content_type": "product",
+   "content_type_note": "insights slot: no AUSTRAC news from the last 30 days changed what agents do this month (latest items: crypto ATM registration cancellation, Entain court penalty, 'Six months into reform' already used by Geoff on 28 Dec), so made a product Reel as the owner's rule says",
+   "format": "bright_real_loop_product",
+   "sector": "real estate",
+   "topic": "Real estate: a long campaign -> AML Smart Guard keeps screening the client (PEP, sanctions, adverse media) with ongoing monitoring the whole way; any alert goes to our own Line 1 and Line 2 team; AML compliance does not stop at KYC",
+   "hook": "Long campaign. Who's still checking?",
+   "clips": [
+    "8632594"
+   ],
+   "illustrations": [],
+   "new_sketch": null,
+   "hashtags": [
+    "#AMLSmartGuard",
+    "#AMLCompliance",
+    "#CustomerDueDiligence",
+    "#RealEstateAustralia",
+    "#RealEstateAgentsAustralia"
+   ],
+   "sources": [
+    {
+     "title": "Approved wording, reels/REELS.md section 4 (customer screening: sanctions, PEP, adverse media; ongoing monitoring; our own Line 1 and Line 2 compliance team investigates alerts; so your team isn't sorting alerts alone; One Platform. One Service. One Solution.; Enabled by LexisNexis RiskNarrative)",
+     "url": "reels/REELS.md",
+     "checked": "2026-12-29"
+    },
+    {
+     "title": "AML Smart Guard - real estate page ('Ongoing monitoring and escalation of red flags'; 'Monitor customers and transactions on an ongoing basis')",
+     "url": "https://amlsmartguard.com.au/who-we-protect/property-real-estate/",
+     "checked": "2026-12-29"
+    }
+   ],
+   "footage_credits": [
+    {
+     "id": "8632594",
+     "url": "https://www.pexels.com/video/8632594/"
+    }
+   ],
+   "url": null,
+   "shared_to_grid": false,
+   "video_url": "https://raw.githubusercontent.com/christopherwilkins82/amlsmartguard/main/reels/AMLSG_Reel_2026-12-29_Still-checking-your-client.mp4"
   }
  ],
  "content_cycle": [
@@ -570,6 +613,6 @@
   "product",
   "insights"
  ],
- "next_index": 7,
+ "next_index": 0,
  "content_cycle_note": "Owner 14 Dec 2026: audience-first Reels; product is the most frequent type (3 in 8, show how good it is); fines only occasionally (1 in 8, or on real enforcement news). Cycle restarted at index 0 for 15 Dec."
 }
