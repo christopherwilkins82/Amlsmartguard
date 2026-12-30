@@ -580,6 +580,23 @@
         "linkedin": "6b335d5328d8733306ef5a47",
         "facebook": "paused by owner"
       }
+    },
+    {
+      "date": "2026-12-30",
+      "style": "photo",
+      "colour": "photo",
+      "audience": "legal",
+      "theme": "what_they_dont_tell_you",
+      "headline": "Check done. Can you prove it? / Keep AML records 7 years. We store them securely for 7+.",
+      "topic": "Record keeping for any Tranche 2 business: doing the check is one part, keeping records that show you meet CDD and AML/CTF program obligations is another; keep records 7 years; CDD records 7 years from when the business relationship ends or an occasional transaction completes; record keeping policy, system, secure sensitive records, back up (AUSTRAC 'Record keeping overview' updated 27 Mar 2026; 'Record keeping checklist' updated 25 Mar 2026). AML Smart Guard: checks, screening and monitoring on one platform, 7+ years secure record storage, one-click reports (website, AML-as-a-Service page). Light legal nod: matter checks kept long after the file closes",
+      "hashtags": [
+        "#AMLSmartGuard",
+        "#AMLCompliance",
+        "#ComplianceAustralia",
+        "#LawFirmAustralia",
+        "#AustralianLawyers"
+      ],
+      "image": "AMLSG_Post_2026-12-30.png"
     }
   ],
   "photo_history": [
@@ -744,9 +761,19 @@
       "mood": "warm golden-hour glow against cool window light",
       "tone": "n/a (split)",
       "pexels_id": "7078884"
+    },
+    {
+      "date": "2026-12-30",
+      "layout": "photo",
+      "category": "people",
+      "scene": "woman in a red jumper looking up at shelves of colourful ring binders in a bright white office archive, window to the right",
+      "shot": "medium side profile, waist-up, eye level",
+      "mood": "bright airy white daylight with soft colour accents",
+      "tone": "light",
+      "pexels_id": "3791185"
     }
   ],
-  "note": "history is oldest to newest and must match the live Instagram grid. Colour sequence: beige -> photo -> purple -> photo ... Last post was PURPLE (29 Dec redflag), so next is a PHOTO slot: full-bleed photo (last layout split), theme photo_cycle.next (what_they_dont_tell_you), tone light (last full-bleed tone dark). Then a BEIGE slot: beige_cycle.next (myth). Text-light posts: 25 Dec statement + 27 Dec quote are in the last 9, so no text-light accent until 25 Dec drops out of the 9-post window. Next statement bg: purple (last was vivid).",
+  "note": "history is oldest to newest and must match the live Instagram grid. Colour sequence: beige -> photo -> purple -> photo ... Last post was PHOTO (30 Dec full-bleed, light tone), and the most recent beige/purple was PURPLE (29 Dec redflag), so next is a BEIGE slot: beige_cycle.next (myth). Next photo slot: split (last layout photo), theme photo_cycle.next (value). Next full-bleed tone: dark (last light). Text-light posts: 25 Dec statement + 27 Dec quote are in the last 9, so no text-light accent until 25 Dec drops out of the 9-post window. Next statement bg: purple (last was vivid).",
   "beige_cycle": {
     "order": [
       "myth",
@@ -782,8 +809,8 @@
       "differentiator",
       "news"
     ],
-    "next": "what_they_dont_tell_you",
-    "pos": 2,
+    "next": "value",
+    "pos": 3,
     "pos_note": "'value' appears twice in order; pos is the index of next in order, so advance pos (pos+1 mod 6) rather than order.index(next)."
   },
   "removed_from_grid": [
@@ -811,6 +838,6 @@
       "reason": "not on the Instagram grid (deleted)"
     }
   ],
-  "last_photo_tone": "dark",
-  "last_photo_layout": "split"
+  "last_photo_tone": "light",
+  "last_photo_layout": "photo"
 }
