@@ -217,26 +217,28 @@ def s_ev(fr, t, s):
     """Expectation: on screen from frame 0 (no fade-in: the hook has to read in the first second)."""
     a = 1 - R.prog(t, s["until"] - 0.12, 0.12)
     y = s.get("y", 470)
+    cx = s.get("cx", W / 2)
+    mw = s.get("max_w", 960)
     dark = s.get("dark", False)
     if s.get("top"):
-        R.paste_c(fr, word_sprite(s["top"], 56, False, INK if dark else WHITE), W / 2, y, a=a)
+        R.paste_c(fr, word_sprite(s["top"], 56, False, INK if dark else WHITE), cx, y, a=a)
     p = pill(s["label"], 34, PURPLE, WHITE) if s.get("label_style") == "purple" else pill(s["label"], 34, (255, 255, 255), DEEP)
     pk = 1.0 if t > 0.25 else 0.9 + 0.1 * R.eo3(t / 0.25)
-    R.paste_c(fr, p, W / 2, y + 100, a=a, s=pk)
+    R.paste_c(fr, p, cx, y + 100, a=a, s=pk)
     big = s["big"]
     bs = s.get("size", 128)
-    lines = rich_layout(big, bs, 960)
+    lines = rich_layout(big, bs, mw)
     lw = lines[0][1]
-    draw_rich(fr, t, big, bs, W / 2, y + 160, 960, -1.0, a=a, color=INK if dark else WHITE)
+    draw_rich(fr, t, big, bs, cx, y + 160, mw, -1.0, a=a, color=INK if dark else WHITE)
     if s.get("sub") and s.get("sub_pill"):
-        R.paste_c(fr, pill(s["sub"], 40, (18, 8, 36), WHITE, padx=30), W / 2, y + 160 + len(lines) * bs * 1.28 + 60, a=a)
+        R.paste_c(fr, pill(s["sub"], 40, (18, 8, 36), WHITE, padx=30), cx, y + 160 + len(lines) * bs * 1.28 + 60, a=a)
     elif s.get("sub"):
-        R.paste_c(fr, word_sprite(s["sub"], 48, False, DEEP if dark else T3), W / 2, y + 160 + len(lines) * bs * 1.28 + 50, a=a)
+        R.paste_c(fr, word_sprite(s["sub"], 48, False, DEEP if dark else T3), cx, y + 160 + len(lines) * bs * 1.28 + 50, a=a)
     if "strike_at" in s:
         for li, (_, lwi) in enumerate(lines):
             k = R.eo3(R.prog(t, s["strike_at"] + li * 0.12, 0.28))
             if k > 0:
-                x0 = W / 2 - lwi / 2 - 20
+                x0 = cx - lwi / 2 - 20
                 ln = D.rrect_sprite(max(2, int((lwi + 40) * k)), 18, 9, PURPLE)
                 fr.paste(ln, (int(x0), int(y + 160 + li * bs * 1.28 + bs * 1.28 / 2 + 6)), ln)
 

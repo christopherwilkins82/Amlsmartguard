@@ -608,6 +608,58 @@
     "scheduled_for": "2026-12-29T18:30:00+11:00",
     "facebook": "paused"
    }
+  },
+  {
+   "date": "2026-12-31",
+   "style": "app_showcase",
+   "content_type": "product",
+   "format": "app_showcase_product",
+   "sector": "accounting",
+   "topic": "Accountants, new year fresh start: managed setup - we help with your business risk assessment, AML/CTF program, client risk profiling, day-to-day steps staff can follow and AUSTRAC-aligned staff training; then 60-second client ID checks, monitoring and alerts investigated by our Line 1 and Line 2 team; One Platform. One Service. One Solution.",
+   "hook": "New year. Fresh start. Want your AML set up and run for you?",
+   "clips": [
+    "4426909",
+    "6563807"
+   ],
+   "illustrations": [],
+   "new_sketch": null,
+   "hashtags": [
+    "#AMLSmartGuard",
+    "#AMLCTF",
+    "#Tranche2",
+    "#AustralianAccountants",
+    "#SmallBusinessAustralia"
+   ],
+   "sources": [
+    {
+     "title": "AML Smart Guard home page (Risk assessment & AML/CTF program support; Managed Setup can include your business risk assessment, AML/CTF Program; AUSTRAC-aligned eLearning / Staff Training Packs; 60 second ID verification through IDVerse; our AML operations team supports triage and investigation of alerts; One Platform. One Service. One Solution.)",
+     "url": "https://amlsmartguard.com.au/",
+     "checked": "2026-12-31"
+    },
+    {
+     "title": "AML Smart Guard - Accounting and Corporate Services (client and matter-level risk profiling; customise a starter AML/CTF program; build clear day-to-day procedures staff can actually follow; training and specialist support)",
+     "url": "https://amlsmartguard.com.au/who-we-protect/accounting-corporate-services/",
+     "checked": "2026-12-31"
+    },
+    {
+     "title": "Approved wording, reels/REELS.md section 4 (our own Line 1 and Line 2 team investigates alerts; Enabled by LexisNexis RiskNarrative)",
+     "url": "reels/REELS.md",
+     "checked": "2026-12-31"
+    }
+   ],
+   "footage_credits": [
+    {
+     "id": "4426909",
+     "url": "https://www.pexels.com/video/4426909/"
+    },
+    {
+     "id": "6563807",
+     "url": "https://www.pexels.com/video/6563807/"
+    }
+   ],
+   "url": null,
+   "shared_to_grid": false,
+   "video_url": "https://raw.githubusercontent.com/christopherwilkins82/amlsmartguard/main/reels/AMLSG_Reel_2026-12-31_AML-set-up-and-run-for-you.mp4"
   }
  ],
  "content_cycle": [
@@ -620,6 +672,6 @@
   "product",
   "insights"
  ],
- "next_index": 0,
+ "next_index": 1,
  "content_cycle_note": "Owner 14 Dec 2026: audience-first Reels; product is the most frequent type (3 in 8, show how good it is); fines only occasionally (1 in 8, or on real enforcement news). Cycle restarted at index 0 for 15 Dec."
 }
