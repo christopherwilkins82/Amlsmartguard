@@ -602,6 +602,23 @@
         "linkedin": "6b34ad71131484acae5fa830",
         "facebook": "paused by owner"
       }
+    },
+    {
+      "date": "2026-12-31",
+      "style": "myth",
+      "colour": "beige",
+      "audience": "real estate",
+      "theme": "myth vs fact",
+      "headline": "Existing clients never need checks. / Until something changes.",
+      "topic": "Pre-commencement (existing) customers for any Tranche 2 business: clients in a business relationship on 1 July 2026 (real estate brokering, professional services) can keep being served without initial CDD; ongoing CDD still applies (monitor for unusual transactions/behaviour, review/update/reverify KYC); initial CDD must be completed before providing a designated service if an SMR obligation arises or a significant change in the nature and purpose of the relationship makes ML/TF risk medium or high (AUSTRAC 'Transitioning existing customers', updated 27 Mar 2026). AML Smart Guard runs the full chain as a managed service (ID and business checks to monitoring, alert review and escalation support; website: ongoing and enhanced due diligence, risk ratings updated when circumstances change). Light real estate nod: long-time vendor client who suddenly wants to sell through a newly set-up company",
+      "hashtags": [
+        "#AMLSmartGuard",
+        "#CustomerDueDiligence",
+        "#Tranche2",
+        "#RealEstateAustralia",
+        "#AustralianRealEstate"
+      ],
+      "image": "AMLSG_Post_2026-12-31.png"
     }
   ],
   "photo_history": [
@@ -778,7 +795,7 @@
       "pexels_id": "3791185"
     }
   ],
-  "note": "history is oldest to newest and must match the live Instagram grid. Colour sequence: beige -> photo -> purple -> photo ... Last post was PHOTO (30 Dec full-bleed, light tone), and the most recent beige/purple was PURPLE (29 Dec redflag), so next is a BEIGE slot: beige_cycle.next (myth). Next photo slot: split (last layout photo), theme photo_cycle.next (value). Next full-bleed tone: dark (last light). Text-light posts: 25 Dec statement + 27 Dec quote are in the last 9, so no text-light accent until 25 Dec drops out of the 9-post window. Next statement bg: purple (last was vivid).",
+  "note": "history is oldest to newest and must match the live Instagram grid. Colour sequence: beige -> photo -> purple -> photo ... Last post was BEIGE (31 Dec myth), so next is a PHOTO slot: split (last layout photo), theme photo_cycle.next (value). After that a PURPLE slot: purple_cycle.next (bignum). Next full-bleed tone: dark (last light). Text-light posts: 25 Dec statement + 27 Dec quote are in the last 9, so no text-light accent until 25 Dec drops out of the 9-post window. Next statement bg: purple (last was vivid).",
   "beige_cycle": {
     "order": [
       "myth",
@@ -788,8 +805,8 @@
       "light",
       "quote"
     ],
-    "next": "myth",
-    "pos": 0,
+    "next": "carousel",
+    "pos": 1,
     "pos_note": "advance pos (pos+1 mod len) and set next = order[pos]"
   },
   "purple_cycle": {
