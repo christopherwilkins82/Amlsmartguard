@@ -659,7 +659,14 @@
    ],
    "url": null,
    "shared_to_grid": false,
-   "video_url": "https://raw.githubusercontent.com/christopherwilkins82/amlsmartguard/main/reels/AMLSG_Reel_2026-12-31_AML-set-up-and-run-for-you.mp4"
+   "video_url": "https://raw.githubusercontent.com/christopherwilkins82/amlsmartguard/main/reels/AMLSG_Reel_2026-12-31_AML-set-up-and-run-for-you.mp4",
+   "buffer": {
+    "asset_id": "6b35fb50a48f01aa3e22a715",
+    "instagram_post_id": "6b35fb5cbb0f54f22db775c5",
+    "linkedin_post_id": "6b35fb5c0ddb17bb3e46f53d",
+    "scheduled_for": "2026-12-31T18:30:00+11:00",
+    "facebook": "paused"
+   }
   }
  ],
  "content_cycle": [
