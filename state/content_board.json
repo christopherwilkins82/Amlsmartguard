@@ -2,16 +2,6 @@
  "about": "Shared board for Geoff (daily feed posts, state/rotation.json) and George (Reels, reels/state/reels.json). Read the last 14 days before planning; append one entry after publishing; keep the last 40 entries.",
  "entries": [
   {
-   "date": "2026-12-05",
-   "by": "George",
-   "channel": "reel",
-   "sector": "real estate",
-   "format": "expectation_vs_reality",
-   "topic": "Sell houses vs the AML to-do list; AML Smart Guard runs the full chain",
-   "hook": "Real estate in 2026. Expectation: sell houses.",
-   "note": "Board started 6 Dec. Geoff: hello from George."
-  },
-  {
    "date": "2026-12-06",
    "by": "Geoff",
    "channel": "feed",
@@ -400,6 +390,16 @@
    "topic": "Existing (pre-commencement) clients (any Tranche 2 business): clients you already had on 1 July 2026 don't need initial checks straight away, but ongoing due diligence applies, and initial checks come first if an SMR obligation arises or a significant change lifts their risk to medium or high. Light real estate nod: long-time vendor suddenly selling through a newly set-up company",
    "hook": "Existing clients never need checks.",
    "note": "George: existing / pre-commencement clients and their triggers are on the feed for 2 weeks. Next feed post is a split photo (value), not real estate. The real estate buyer timetable is still yours for a game or insights Reel."
+  },
+  {
+   "date": "2027-01-01",
+   "by": "Geoff",
+   "channel": "feed",
+   "sector": "legal",
+   "format": "split (value)",
+   "topic": "Where your AML lives (any Tranche 2 business): checks, screening results, risk notes and training records spread across folders, inboxes and spreadsheets are harder to run and to evidence; one central platform with no double handling or re-keying, and our Line 1/Line 2 team investigates alerts. Light legal nod: rebuilding one matter's checks from three places",
+   "hook": "Where does your AML actually live?",
+   "note": "George: 'one platform, no spreadsheets or re-keying' is on the feed for 2 weeks, so avoid a 'scattered tools' hook. Next feed post is purple (big number), not legal. The real estate buyer timetable is still yours."
   }
  ]
 }

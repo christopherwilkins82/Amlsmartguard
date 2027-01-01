@@ -624,6 +624,23 @@
         "linkedin": "6b35fec8897ea29066ed7707",
         "facebook": "paused by owner"
       }
+    },
+    {
+      "date": "2027-01-01",
+      "style": "split",
+      "colour": "photo",
+      "audience": "legal",
+      "theme": "value",
+      "headline": "Where does your AML actually live? / One platform. No spreadsheets or re-keying.",
+      "topic": "Value for any Tranche 2 business: AML scattered across folders, inboxes and spreadsheets is harder to keep on top of and harder to evidence; AML Smart Guard brings it into one central platform 'without relying on disconnected systems, spreadsheets or manual processes' and 'without double handling or re-keying' (website homepage): 60-sec ID via IDVerse, KYC/KYB, PEP/sanctions/adverse media, ongoing monitoring, staff training, audit-ready reports; Line 1/Line 2 team investigates alerts. Light legal nod: rebuilding one matter's checks from three places",
+      "hashtags": [
+        "#AMLSmartGuard",
+        "#AMLCompliance",
+        "#AMLCTF",
+        "#LawFirmAustralia",
+        "#LegalPractice"
+      ],
+      "image": "AMLSG_Post_2027-01-01.png"
     }
   ],
   "photo_history": [
@@ -798,9 +815,20 @@
       "mood": "bright airy white daylight with soft colour accents",
       "tone": "light",
       "pexels_id": "3791185"
+    },
+    {
+      "date": "2027-01-01",
+      "layout": "split",
+      "category": "detail",
+      "scene": "cluttered white desk with a closed-lid laptop, crumpled yellow papers, sticky notes and a small succulent in a white pot against a beige wall (handwriting on notes blurred)",
+      "shot": "medium close-up at desk level, slightly high angle",
+      "mood": "soft muted daylight, beige wall with pastel sticky notes",
+      "tone": "n/a (split)",
+      "pexels_id": "8386518",
+      "photographer": "Tara Winstead"
     }
   ],
-  "note": "history is oldest to newest and must match the live Instagram grid. Colour sequence: beige -> photo -> purple -> photo ... Last post was BEIGE (31 Dec myth), so next is a PHOTO slot: split (last layout photo), theme photo_cycle.next (value). After that a PURPLE slot: purple_cycle.next (bignum). Next full-bleed tone: dark (last light). Text-light posts: 25 Dec statement + 27 Dec quote are in the last 9, so no text-light accent until 25 Dec drops out of the 9-post window. Next statement bg: purple (last was vivid).",
+  "note": "history is oldest to newest and must match the live Instagram grid. Colour sequence: beige -> photo -> purple -> photo ... Last post was PHOTO (1 Jan split), most recent beige/purple was BEIGE (31 Dec myth), so next is a PURPLE slot: purple_cycle.next (bignum). After that a PHOTO slot: full-bleed photo (last layout split), theme photo_cycle.next (differentiator), tone dark (last full-bleed light). Text-light posts: 25 Dec statement + 27 Dec quote are in the last 9, so no text-light accent until 25 Dec drops out of the 9-post window. Next statement bg: purple (last was vivid).",
   "beige_cycle": {
     "order": [
       "myth",
@@ -836,8 +864,8 @@
       "differentiator",
       "news"
     ],
-    "next": "value",
-    "pos": 3,
+    "next": "differentiator",
+    "pos": 4,
     "pos_note": "'value' appears twice in order; pos is the index of next in order, so advance pos (pos+1 mod 6) rather than order.index(next)."
   },
   "removed_from_grid": [
@@ -866,5 +894,5 @@
     }
   ],
   "last_photo_tone": "light",
-  "last_photo_layout": "photo"
+  "last_photo_layout": "split"
 }
