@@ -1,684 +1,686 @@
 {
- "history": [
-  {
-   "date": "2026-12-05",
-   "content_type": "captivating",
-   "format": "expectation_vs_reality",
-   "sector": "real estate",
-   "topic": "Real estate in 2026: sell houses vs the AML to-do list; AML Smart Guard runs the full chain",
-   "hook": "Real estate in 2026. Expectation: sell houses.",
-   "clips": [
-    "7646611",
-    "8632594",
-    "5717284",
-    "6558514",
-    "8141182",
-    "7792232",
-    "7817209",
-    "6563807",
-    "7687773",
-    "8814190",
-    "7347595"
-   ],
-   "hashtags": [
-    "#AMLSmartGuard",
-    "#AMLCTF",
-    "#RealEstateAustralia",
-    "#RealEstateAgentsAustralia",
-    "#Tranche2"
-   ],
-   "url": "https://www.instagram.com/reel/Dgjj0o0Bp6N/",
-   "shared_to_grid": true
-  },
-  {
-   "date": "2026-12-07",
-   "content_type": "myth_vs_fact",
-   "format": "myth_vs_fact",
-   "sector": "legal",
-   "topic": "Law firms: AML/CTF isn't only for big firms; it depends on the designated services you provide (property, companies/trusts, client money for a transaction)",
-   "hook": "Law firms: AML only applies to big firms.",
-   "clips": [
-    "8061600",
-    "8061570",
-    "8061567",
-    "8061747",
-    "8061753"
-   ],
-   "hashtags": [
-    "#AMLSmartGuard",
-    "#AMLCTF",
-    "#AustralianLawyers",
-    "#LawFirmAustralia",
-    "#MythVsFact"
-   ],
-   "sources": [
+  "history": [
     {
-     "title": "AUSTRAC – Professional designated services",
-     "url": "https://www.austrac.gov.au/new-austrac/designated-services-newly-regulated-entities/professional-designated-services",
-     "published": "last updated 25 Sep 2026",
-     "checked": "2026-12-07"
+      "date": "2026-12-05",
+      "content_type": "captivating",
+      "format": "expectation_vs_reality",
+      "sector": "real estate",
+      "topic": "Real estate in 2026: sell houses vs the AML to-do list; AML Smart Guard runs the full chain",
+      "hook": "Real estate in 2026. Expectation: sell houses.",
+      "clips": [
+        "7646611",
+        "8632594",
+        "5717284",
+        "6558514",
+        "8141182",
+        "7792232",
+        "7817209",
+        "6563807",
+        "7687773",
+        "8814190",
+        "7347595"
+      ],
+      "hashtags": [
+        "#AMLSmartGuard",
+        "#AMLCTF",
+        "#RealEstateAustralia",
+        "#RealEstateAgentsAustralia",
+        "#Tranche2"
+      ],
+      "url": "https://www.instagram.com/reel/Dgjj0o0Bp6N/",
+      "shared_to_grid": true
+    },
+    {
+      "date": "2026-12-07",
+      "content_type": "myth_vs_fact",
+      "format": "myth_vs_fact",
+      "sector": "legal",
+      "topic": "Law firms: AML/CTF isn't only for big firms; it depends on the designated services you provide (property, companies/trusts, client money for a transaction)",
+      "hook": "Law firms: AML only applies to big firms.",
+      "clips": [
+        "8061600",
+        "8061570",
+        "8061567",
+        "8061747",
+        "8061753"
+      ],
+      "hashtags": [
+        "#AMLSmartGuard",
+        "#AMLCTF",
+        "#AustralianLawyers",
+        "#LawFirmAustralia",
+        "#MythVsFact"
+      ],
+      "sources": [
+        {
+          "title": "AUSTRAC – Professional designated services",
+          "url": "https://www.austrac.gov.au/new-austrac/designated-services-newly-regulated-entities/professional-designated-services",
+          "published": "last updated 25 Sep 2026",
+          "checked": "2026-12-07"
+        }
+      ],
+      "url": "https://www.instagram.com/reel/Dgo8zTzhXws/",
+      "shared_to_grid": false,
+      "buffer": {
+        "instagram": "6b166555171fd13e2f79cc94",
+        "linkedin": "6b166556d51de05ba665323e",
+        "facebook": "skipped: no Facebook channel connected in Buffer"
+      },
+      "scheduled_for": "2026-12-07T19:00:00+11:00",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7535614211188670465"
+    },
+    {
+      "date": "2026-12-09",
+      "content_type": "product",
+      "format": "pov_showcase",
+      "sector": "real estate",
+      "topic": "Real estate: who handles a buyer's screening alert - ongoing monitoring flags it, our Line 1 and Line 2 team investigates, escalation support; so your team isn't sorting alerts alone",
+      "hook": "POV: Saturday. Open home. A buyer's screening alert just landed.",
+      "clips": [
+        "7646789",
+        "8632594"
+      ],
+      "hashtags": [
+        "#AMLSmartGuard",
+        "#AMLCompliance",
+        "#RealEstateAustralia",
+        "#RealEstateAgentsAustralia",
+        "#CustomerDueDiligence"
+      ],
+      "sources": [
+        {
+          "title": "Approved wording, reels/REELS.md section 4 (amlsmartguard.com.au could not be fetched this run)",
+          "checked": "2026-12-09"
+        }
+      ],
+      "url": "https://www.instagram.com/reel/DguC-qzT1Iw/",
+      "shared_to_grid": false,
+      "buffer": {
+        "instagram": "6b1901abe4418da6b9f9c1bf",
+        "linkedin": "6b1901b122af886300ee0fe0",
+        "facebook": "paused by owner"
+      },
+      "scheduled_for": "2026-12-09T18:30:00+11:00",
+      "video_url": "https://raw.githubusercontent.com/christopherwilkins82/Amlsmartguard/04c5ab43c23a601c80279c572c03e65c0fc825ab/reels/AMLSG_Reel_2026-12-09_Who-handles-the-alert.mp4",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7536331494026420224"
+    },
+    {
+      "date": "2026-12-11",
+      "style": "sketchbook",
+      "content_type": "insights",
+      "format": "sketchbook_short_version",
+      "sector": "accounting",
+      "topic": "Accountants using AUSTRAC's program starter kit: check you're on v1.1 (compliance report on a financial-year cycle, due by 30 Sept; risk indicators at onboarding; some beneficial owner checks can stop sooner; retire v1.0; review changes if customised) -> or AML Smart Guard runs the full chain",
+      "hook": "Using AUSTRAC's starter kit? Check you're on v1.1.",
+      "clips": [],
+      "illustrations": [
+        "street_walk",
+        "hand_phone",
+        "client_phone",
+        "team_headset"
+      ],
+      "hashtags": [
+        "#AMLSmartGuard",
+        "#AUSTRAC",
+        "#AustralianAccountants",
+        "#AccountingAustralia",
+        "#ComplianceTips"
+      ],
+      "sources": [
+        {
+          "title": "AUSTRAC – Updates to the accountant program starter kit (Release 1.1, 10 June 2026)",
+          "url": "https://www.austrac.gov.au/industry-and-business/obligations-and-guidance/program-starter-kits/accountant-program-starter-kit/updates-accountant-program-starter-kit",
+          "published": "2026-06-10",
+          "checked": "2026-12-11"
+        },
+        {
+          "title": "Approved wording, reels/REELS.md section 4",
+          "url": "reels/REELS.md",
+          "checked": "2026-12-11"
+        }
+      ],
+      "url": "https://www.instagram.com/reel/DgzO8r0KEtE/",
+      "shared_to_grid": false,
+      "buffer": {
+        "instagram": "6b1bab46f8a960ad80f611a5",
+        "linkedin": "6b1bab51f8a960ad80f613bf",
+        "facebook": "paused by owner"
+      },
+      "video_url": "https://raw.githubusercontent.com/christopherwilkins82/Amlsmartguard/main/reels/AMLSG_Reel_2026-12-11_Starter-kit-v1-1.mp4",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7537061375815139328",
+      "posted_by": "Jean (manual, 11 Dec 6:50pm Sydney; George's run did not reach Buffer)"
+    },
+    {
+      "date": "2026-12-13",
+      "style": "bright_real_loop",
+      "content_type": "faq",
+      "format": "bright_real_loop_faq",
+      "sector": "real estate",
+      "topic": "Real estate FAQ: how long to keep AML records (most records 7 years; CDD records 7 years after the relationship ends or the one-off transaction completes) -> AML Smart Guard stores records 7+ years with one-click audit-ready reports",
+      "hook": "How long do we keep AML records?",
+      "clips": [
+        "5137042",
+        "6177732"
+      ],
+      "illustrations": [],
+      "hashtags": [
+        "#AMLSmartGuard",
+        "#AUSTRAC",
+        "#RealEstateAgentsAustralia",
+        "#AustralianRealEstate",
+        "#AMLFAQ"
+      ],
+      "sources": [
+        {
+          "title": "AUSTRAC - Record keeping overview (last updated 27 Mar 2026)",
+          "url": "https://www.austrac.gov.au/industry-and-business/obligations-and-guidance/your-amlctf-program/develop-your-amlctf-programs/record-keeping/record-keeping-overview",
+          "published": "2026-03-27",
+          "checked": "2026-12-13"
+        },
+        {
+          "title": "AUSTRAC - AML/CTF obligations factsheet for tranche 2 reporting entities",
+          "url": "https://www.austrac.gov.au/sites/default/files/2025-07/AMLCTF_obligations_factsheet_for_tranche_2_REs.pdf",
+          "published": "2025-07",
+          "checked": "2026-12-13"
+        },
+        {
+          "title": "AML Smart Guard - AML as a service (7+ years secure record storage; audit-ready one-click reports)",
+          "url": "https://amlsmartguard.com.au/aml-as-a-service/",
+          "checked": "2026-12-13"
+        }
+      ],
+      "video_url": "https://raw.githubusercontent.com/christopherwilkins82/amlsmartguard/main/reels/AMLSG_Reel_2026-12-13_How-long-to-keep-records.mp4",
+      "shared_to_grid": false,
+      "buffer": {
+        "instagram": "6b1e40d257640054285f0b40",
+        "linkedin": "6b1e40d2cc218f1d978bbfb7",
+        "facebook": "paused by owner"
+      },
+      "scheduled": "2026-12-13T18:30:00+11:00"
+    },
+    {
+      "date": "2026-12-15",
+      "style": "app_showcase",
+      "content_type": "product",
+      "format": "app_showcase_product",
+      "sector": "accounting",
+      "topic": "Accountants onboarding a new company or trust client: AML Smart Guard does the checks (60-second ID verification, KYB, beneficial owners, PEP/sanctions/adverse media, ongoing monitoring, our team investigates alerts)",
+      "hook": "New company or trust client? You onboard. We do the checks.",
+      "clips": [
+        "4426909"
+      ],
+      "illustrations": [],
+      "hashtags": [
+        "#AMLSmartGuard",
+        "#KYC",
+        "#AccountingAustralia",
+        "#AustralianAccountants",
+        "#AMLCompliance"
+      ],
+      "sources": [
+        {
+          "title": "AML Smart Guard - AML as a service (60-second ID verification; KYB; beneficial owners; PEP, sanctions and adverse media; 24/7 monitoring; enabled by LexisNexis RiskNarrative)",
+          "url": "https://amlsmartguard.com.au/aml-as-a-service/",
+          "checked": "2026-12-15"
+        },
+        {
+          "title": "AML Smart Guard - Accounting and Corporate Services (client and beneficial-owner due diligence before the engagement proceeds)",
+          "url": "https://amlsmartguard.com.au/who-we-protect/accounting-corporate-services/",
+          "checked": "2026-12-15"
+        },
+        {
+          "title": "REELS.md approved wording (Line 1/Line 2 team investigates alerts; One Platform. One Service. One Solution.)",
+          "url": "reels/REELS.md",
+          "checked": "2026-12-15"
+        }
+      ],
+      "video_url": "https://raw.githubusercontent.com/christopherwilkins82/amlsmartguard/main/reels/AMLSG_Reel_2026-12-15_We-do-the-checks.mp4",
+      "shared_to_grid": false,
+      "buffer": {
+        "instagram": "6b20e31bef0a7640d3d3e15c",
+        "linkedin": "6b20e31ca5cb3e7f610baabe",
+        "facebook": "paused by owner"
+      },
+      "scheduled": "2026-12-15T18:30:00+11:00"
+    },
+    {
+      "date": "2026-12-17",
+      "style": "game",
+      "content_type": "faq",
+      "format": "game_quick_quiz_faq",
+      "sector": "real estate",
+      "topic": "Real estate FAQ quiz: who are your customers when you act for the seller (both buyer and seller, AUSTRAC); is AML done after the ID check (no, ongoing CDD through the relationship); how long our ID check takes (60 seconds via IDVerse) -> we run the full chain as a managed service",
+      "hook": "Quick quiz. Your next sale: can you get 3/3?",
+      "clips": [
+        "8815380",
+        "7646371",
+        "8632594",
+        "6563807",
+        "7792232",
+        "8814208"
+      ],
+      "illustrations": [],
+      "hashtags": [
+        "#AMLSmartGuard",
+        "#CustomerDueDiligence",
+        "#RealEstateAustralia",
+        "#RealEstateAgentsAustralia",
+        "#AMLFAQ"
+      ],
+      "sources": [
+        {
+          "title": "AUSTRAC - Real estate designated services",
+          "url": "https://www.austrac.gov.au/new-austrac/designated-services-newly-regulated-entities/real-estate-designated-services",
+          "published": "last updated 10 Jul 2026",
+          "checked": "2026-12-17"
+        },
+        {
+          "title": "AUSTRAC - AML/CTF obligations factsheet for tranche 2 reporting entities",
+          "url": "https://www.austrac.gov.au/sites/default/files/2025-07/AMLCTF_obligations_factsheet_for_tranche_2_REs.pdf",
+          "published": "updated July 2025",
+          "checked": "2026-12-17"
+        },
+        {
+          "title": "AML Smart Guard home page (60-second ID verification through IDVerse)",
+          "url": "https://amlsmartguard.com.au/",
+          "checked": "2026-12-17"
+        }
+      ],
+      "url": "",
+      "buffer": {
+        "asset_id": "6b23865ca4a1a0822c685ecc",
+        "instagram_post": "6b2386677f34d5a51fdff506",
+        "linkedin_post": "6b2386679e2b71323a1f59b7",
+        "facebook": "paused by owner"
+      },
+      "scheduled": "2026-12-17T18:30:00+11:00",
+      "shared_to_grid": false
+    },
+    {
+      "date": "2026-12-19",
+      "style": "sketchbook",
+      "content_type": "fines",
+      "format": "sketchbook_fines_short_version",
+      "sector": "accounting",
+      "topic": "Accountants: what actually gets a business fined - AUSTRAC infringement notices for not enrolling within 28 days ($21,840 company / $4,368 individual); other triggers: client ID checks, reports to AUSTRAC, record keeping, following your own program; fix = enrol then run your program on every client; AML Smart Guard runs the checks, our team handles alerts, audit-ready reports",
+      "hook": "What actually gets a business fined?",
+      "clips": [],
+      "illustrations": [
+        "street_walk",
+        "calendar_deadline",
+        "id_check",
+        "team_headset"
+      ],
+      "new_sketch": null,
+      "hashtags": [
+        "#AMLSmartGuard",
+        "#AUSTRAC",
+        "#AMLCompliance",
+        "#AustralianAccountants",
+        "#SmallBusinessAustralia"
+      ],
+      "sources": [
+        {
+          "title": "AUSTRAC media release - AUSTRAC begins issuing infringement notices to non-enrolled businesses (no date shown on page)",
+          "url": "https://www.austrac.gov.au/news-and-media/media-release/austrac-begins-issuing-infringement-notices-non-enrolled-businesses",
+          "checked": "2026-12-19"
+        },
+        {
+          "title": "AUSTRAC - Consequences of not complying (last updated 26 Mar 2026)",
+          "url": "https://www.austrac.gov.au/industry-and-business/obligations-and-guidance/consequences-not-complying",
+          "published": "2026-03-26",
+          "checked": "2026-12-19"
+        },
+        {
+          "title": "Approved wording, reels/REELS.md section 4 and daily task",
+          "url": "reels/REELS.md",
+          "checked": "2026-12-19"
+        }
+      ],
+      "url": null,
+      "shared_to_grid": false,
+      "video_url": "https://raw.githubusercontent.com/christopherwilkins82/Amlsmartguard/main/reels/AMLSG_Reel_2026-12-19_What-gets-fined.mp4",
+      "buffer": {
+        "instagram": "6b2629b0a35e6e409da6dfe5",
+        "linkedin": "6b2629b14d1fecd24a905d01",
+        "facebook": "paused by owner",
+        "asset": "6b2629a46543c7db530ef526",
+        "scheduled": "2026-12-19T18:30:00+11:00"
+      }
+    },
+    {
+      "date": "2026-12-21",
+      "style": "bright_real_loop",
+      "content_type": "captivating",
+      "format": "bright_real_loop_pov",
+      "sector": "real estate",
+      "topic": "Real estate POV: a new vendor signs at 5:30 on a Friday through a company or trust -> our AML Compliance Team does the business (KYB) and beneficial owner checks, then screening and ongoing monitoring, alerts to our Line 1 and 2 team; your Friday night stays yours",
+      "hook": "New vendor signs at 5:30 on a Friday.",
+      "clips": [
+        "4962723"
+      ],
+      "illustrations": [],
+      "new_sketch": null,
+      "hashtags": [
+        "#AMLSmartGuard",
+        "#KYC",
+        "#CustomerDueDiligence",
+        "#RealEstateAgentsAustralia",
+        "#AustralianRealEstate"
+      ],
+      "sources": [
+        {
+          "title": "Approved wording, reels/REELS.md section 4 (KYB and beneficial owner checks by our AML Compliance Team; screening; ongoing monitoring; Line 1 and Line 2 team; One Platform. One Service. One Solution.)",
+          "url": "reels/REELS.md",
+          "checked": "2026-12-21"
+        }
+      ],
+      "footage_credits": [
+        {
+          "id": "4962723",
+          "url": "https://www.pexels.com/video/pretty-woman-checking-her-mobile-phone-4962723/"
+        }
+      ],
+      "url": null,
+      "shared_to_grid": false,
+      "video_url": "https://raw.githubusercontent.com/christopherwilkins82/amlsmartguard/main/reels/AMLSG_Reel_2026-12-21_Friday-vendor-checks.mp4",
+      "buffer": {
+        "instagram": "6b28cc8f1ade8fa540f03f02",
+        "linkedin": "6b28cc8f1ade8fa540f03f04",
+        "facebook": "paused by owner",
+        "asset": "6b28cc857d05501a253d38aa",
+        "scheduled": "2026-12-21T18:30:00+11:00"
+      }
+    },
+    {
+      "date": "2026-12-23",
+      "style": "app_showcase",
+      "content_type": "product",
+      "format": "app_showcase_product",
+      "sector": "accounting",
+      "topic": "Accountants closing up for Christmas: your AML at a glance on one dashboard - 60-second client ID checks, PEP/sanctions/adverse media, monitoring 24/7, alerts investigated by our team, role-specific staff training, audit-ready reports in one click; your AML keeps running over the break",
+      "hook": "Closing up for Christmas? Your AML, at a glance.",
+      "clips": [
+        "5717284",
+        "7687773"
+      ],
+      "illustrations": [],
+      "new_sketch": null,
+      "hashtags": [
+        "#AMLSmartGuard",
+        "#AMLCTF",
+        "#ComplianceAustralia",
+        "#AustralianAccountants",
+        "#AccountingAustralia"
+      ],
+      "sources": [
+        {
+          "title": "AML Smart Guard home page (training, dashboards & reporting; 60-second ID verification through IDVerse; our team helps manage alerts, investigations and escalations; 24/7 support; One Platform. One Service. One Solution.)",
+          "url": "https://amlsmartguard.com.au/",
+          "checked": "2026-12-23"
+        },
+        {
+          "title": "AML Smart Guard - AML as a service (audit-ready reporting: one-click reports; role-specific training; monitoring 24/7; 60-second ID verification, PEP, sanctions and adverse media screening)",
+          "url": "https://amlsmartguard.com.au/aml-as-a-service/",
+          "checked": "2026-12-23"
+        },
+        {
+          "title": "Approved wording, reels/REELS.md section 4 (Line 1 and Line 2 team investigates alerts)",
+          "url": "reels/REELS.md",
+          "checked": "2026-12-23"
+        }
+      ],
+      "footage_credits": [
+        {
+          "id": "5717284",
+          "url": "https://www.pexels.com/video/5717284/"
+        },
+        {
+          "id": "7687773",
+          "url": "https://www.pexels.com/video/7687773/"
+        }
+      ],
+      "url": null,
+      "shared_to_grid": false,
+      "video_url": "https://raw.githubusercontent.com/christopherwilkins82/Amlsmartguard/main/reels/AMLSG_Reel_2026-12-23_AML-at-a-glance.mp4",
+      "buffer": {
+        "instagram": "6b2b6f4326d3a0dbe5717d4e",
+        "linkedin": "6b2b6f43a30292cd83556823",
+        "facebook": "paused by owner",
+        "asset": "6b2b6f38a5ba76874b6ab4b0",
+        "scheduled": "2026-12-23T18:30:00+11:00"
+      }
+    },
+    {
+      "date": "2026-12-25",
+      "style": "game",
+      "content_type": "myth_vs_fact",
+      "format": "game_myth_or_fact_speed_round",
+      "sector": "real estate",
+      "topic": "Real estate myth or fact speed round: leasing a rental needs the same AML checks as a sale (MYTH: leases of 30 years or less aren't captured); reported a suspicion, can't tell the client (FACT: tipping off); asking a buyer where the deposit came from is tipping off (MYTH: asking for more info isn't tipping off in itself) -> report it, don't tip them off -> our Line 1 and Line 2 team investigates alerts",
+      "hook": "Myth or fact? 3 rounds. Keep score.",
+      "clips": [
+        "7646611",
+        "7347595",
+        "8814190",
+        "7817209",
+        "8141182"
+      ],
+      "illustrations": [],
+      "new_sketch": null,
+      "hashtags": [
+        "#AMLSmartGuard",
+        "#AUSTRAC",
+        "#AntiMoneyLaundering",
+        "#RealEstateAustralia",
+        "#AustralianRealEstate"
+      ],
+      "sources": [
+        {
+          "title": "AUSTRAC - Real estate designated services (last updated 10 Jul 2026)",
+          "url": "https://www.austrac.gov.au/new-austrac/designated-services-newly-regulated-entities/real-estate-designated-services",
+          "checked": "2026-12-25"
+        },
+        {
+          "title": "AUSTRAC - Tipping off (last updated 14 Dec 2022)",
+          "url": "https://www.austrac.gov.au/business/core-guidance/reporting/suspicious-matter-reports-smrs/tipping",
+          "checked": "2026-12-25"
+        },
+        {
+          "title": "Approved wording, reels/REELS.md section 4",
+          "checked": "2026-12-25"
+        }
+      ],
+      "url": "https://raw.githubusercontent.com/christopherwilkins82/Amlsmartguard/main/reels/AMLSG_Reel_2026-12-25_Myth-or-fact-rentals-tipping-off.mp4",
+      "footage_credits": "Pexels clips 7646611, 7347595, 8814190, 7817209, 8141182",
+      "buffer": {
+        "asset_id": "6b2e114aba3fcb910bbb7c13",
+        "instagram_post_id": "6b2e1159b153ef714d0e1151",
+        "linkedin_post_id": "6b2e11592b0a871074b5186a",
+        "scheduled_for": "2026-12-25T18:30:00+11:00",
+        "facebook": "paused"
+      }
+    },
+    {
+      "date": "2026-12-27",
+      "style": "sketchbook",
+      "content_type": "product",
+      "format": "sketchbook_product_short_version",
+      "sector": "accounting",
+      "topic": "Accountants: an AML question or a client alert after hours -> real people to turn to, not just software, 24/7 support; our Line 1 and Line 2 team investigates alerts with escalation support so you're not sorting alerts alone; regulatory reporting support where required; let us worry about AML while you focus on your business",
+      "hook": "AML question after hours?",
+      "clips": [],
+      "illustrations": [
+        "client_phone",
+        "team_headset",
+        "records_report",
+        "handshake"
+      ],
+      "new_sketch": {
+        "name": "records_report",
+        "credits": 1155,
+        "flow_id": "VOYirjSbek3fa07djtsS"
+      },
+      "hashtags": [
+        "#AMLSmartGuard",
+        "#AMLCompliance",
+        "#AntiMoneyLaundering",
+        "#AccountingAustralia",
+        "#SmallBusinessAustralia"
+      ],
+      "sources": [
+        {
+          "title": "AML Smart Guard home page ('real people to turn to, not just software'; '24/7 support'; 'help clients manage system-generated alerts, investigations and escalations'; 'support for regulatory reporting where required'; 'One Platform. One Service. One Solution.'; 'Book a free 15-minute AML check-in')",
+          "url": "https://amlsmartguard.com.au/",
+          "checked": "2026-12-27"
+        },
+        {
+          "title": "AML Smart Guard - AML as a service ('our operations and technical support team is on hand around the clock')",
+          "url": "https://amlsmartguard.com.au/aml-as-a-service/",
+          "checked": "2026-12-27"
+        },
+        {
+          "title": "AML Smart Guard - accountants page ('Let us worry about AML compliance while you focus on your business.')",
+          "url": "https://amlsmartguard.com.au/who-we-protect/accounting-corporate-services/",
+          "checked": "2026-12-27"
+        },
+        {
+          "title": "Approved wording, reels/REELS.md section 4 (Line 1 and Line 2 team investigates alerts; so your team isn't sorting alerts alone; managed service)",
+          "checked": "2026-12-27"
+        }
+      ],
+      "url": "https://raw.githubusercontent.com/christopherwilkins82/amlsmartguard/main/reels/AMLSG_Reel_2026-12-27_Real-people-24-7.mp4",
+      "footage_credits": "none (sketchbook)",
+      "buffer": {
+        "asset_id": "6b30b62004d8e9986d98ce2d",
+        "instagram_post_id": "6b30b62e37f76de5f0cdac93",
+        "linkedin_post_id": "6b30b62feecc05c0d3d8e430",
+        "scheduled_for": "2026-12-27T18:30:00+11:00",
+        "facebook": "paused"
+      }
+    },
+    {
+      "date": "2026-12-29",
+      "style": "bright_real_loop",
+      "content_type": "product",
+      "content_type_note": "insights slot: no AUSTRAC news from the last 30 days changed what agents do this month (latest items: crypto ATM registration cancellation, Entain court penalty, 'Six months into reform' already used by Geoff on 28 Dec), so made a product Reel as the owner's rule says",
+      "format": "bright_real_loop_product",
+      "sector": "real estate",
+      "topic": "Real estate: a long campaign -> AML Smart Guard keeps screening the client (PEP, sanctions, adverse media) with ongoing monitoring the whole way; any alert goes to our own Line 1 and Line 2 team; AML compliance does not stop at KYC",
+      "hook": "Long campaign. Who's still checking?",
+      "clips": [
+        "8632594"
+      ],
+      "illustrations": [],
+      "new_sketch": null,
+      "hashtags": [
+        "#AMLSmartGuard",
+        "#AMLCompliance",
+        "#CustomerDueDiligence",
+        "#RealEstateAustralia",
+        "#RealEstateAgentsAustralia"
+      ],
+      "sources": [
+        {
+          "title": "Approved wording, reels/REELS.md section 4 (customer screening: sanctions, PEP, adverse media; ongoing monitoring; our own Line 1 and Line 2 compliance team investigates alerts; so your team isn't sorting alerts alone; One Platform. One Service. One Solution.; Enabled by LexisNexis RiskNarrative)",
+          "url": "reels/REELS.md",
+          "checked": "2026-12-29"
+        },
+        {
+          "title": "AML Smart Guard - real estate page ('Ongoing monitoring and escalation of red flags'; 'Monitor customers and transactions on an ongoing basis')",
+          "url": "https://amlsmartguard.com.au/who-we-protect/property-real-estate/",
+          "checked": "2026-12-29"
+        }
+      ],
+      "footage_credits": [
+        {
+          "id": "8632594",
+          "url": "https://www.pexels.com/video/8632594/"
+        }
+      ],
+      "url": null,
+      "shared_to_grid": false,
+      "video_url": "https://raw.githubusercontent.com/christopherwilkins82/amlsmartguard/main/reels/AMLSG_Reel_2026-12-29_Still-checking-your-client.mp4",
+      "buffer": {
+        "asset_id": "6b3358b438c905d7d84a9dfc",
+        "instagram_post_id": "6b3358c27cf40506c8815721",
+        "linkedin_post_id": "6b3358c228d8733306ed64ad",
+        "scheduled_for": "2026-12-29T18:30:00+11:00",
+        "facebook": "paused"
+      }
+    },
+    {
+      "date": "2026-12-31",
+      "style": "app_showcase",
+      "content_type": "product",
+      "format": "app_showcase_product",
+      "sector": "accounting",
+      "topic": "Accountants, new year fresh start: managed setup - we help with your business risk assessment, AML/CTF program, client risk profiling, day-to-day steps staff can follow and AUSTRAC-aligned staff training; then 60-second client ID checks, monitoring and alerts investigated by our Line 1 and Line 2 team; One Platform. One Service. One Solution.",
+      "hook": "New year. Fresh start. Want your AML set up and run for you?",
+      "clips": [
+        "4426909",
+        "6563807"
+      ],
+      "illustrations": [],
+      "new_sketch": null,
+      "hashtags": [
+        "#AMLSmartGuard",
+        "#AMLCTF",
+        "#Tranche2",
+        "#AustralianAccountants",
+        "#SmallBusinessAustralia"
+      ],
+      "sources": [
+        {
+          "title": "AML Smart Guard home page (Risk assessment & AML/CTF program support; Managed Setup can include your business risk assessment, AML/CTF Program; AUSTRAC-aligned eLearning / Staff Training Packs; 60 second ID verification through IDVerse; our AML operations team supports triage and investigation of alerts; One Platform. One Service. One Solution.)",
+          "url": "https://amlsmartguard.com.au/",
+          "checked": "2026-12-31"
+        },
+        {
+          "title": "AML Smart Guard - Accounting and Corporate Services (client and matter-level risk profiling; customise a starter AML/CTF program; build clear day-to-day procedures staff can actually follow; training and specialist support)",
+          "url": "https://amlsmartguard.com.au/who-we-protect/accounting-corporate-services/",
+          "checked": "2026-12-31"
+        },
+        {
+          "title": "Approved wording, reels/REELS.md section 4 (our own Line 1 and Line 2 team investigates alerts; Enabled by LexisNexis RiskNarrative)",
+          "url": "reels/REELS.md",
+          "checked": "2026-12-31"
+        }
+      ],
+      "footage_credits": [
+        {
+          "id": "4426909",
+          "url": "https://www.pexels.com/video/4426909/"
+        },
+        {
+          "id": "6563807",
+          "url": "https://www.pexels.com/video/6563807/"
+        }
+      ],
+      "url": null,
+      "shared_to_grid": false,
+      "video_url": "https://raw.githubusercontent.com/christopherwilkins82/amlsmartguard/main/reels/AMLSG_Reel_2026-12-31_AML-set-up-and-run-for-you.mp4",
+      "buffer": {
+        "asset_id": "6b35fb50a48f01aa3e22a715",
+        "instagram_post_id": "6b35fb5cbb0f54f22db775c5",
+        "linkedin_post_id": "6b35fb5c0ddb17bb3e46f53d",
+        "scheduled_for": "2026-12-31T18:30:00+11:00",
+        "facebook": "paused"
+      }
     }
-   ],
-   "url": "https://www.instagram.com/reel/Dgo8zTzhXws/",
-   "shared_to_grid": false,
-   "buffer": {
-    "instagram": "6b166555171fd13e2f79cc94",
-    "linkedin": "6b166556d51de05ba665323e",
-    "facebook": "skipped: no Facebook channel connected in Buffer"
-   },
-   "scheduled_for": "2026-12-07T19:00:00+11:00",
-   "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7535614211188670465"
-  },
-  {
-   "date": "2026-12-09",
-   "content_type": "product",
-   "format": "pov_showcase",
-   "sector": "real estate",
-   "topic": "Real estate: who handles a buyer's screening alert - ongoing monitoring flags it, our Line 1 and Line 2 team investigates, escalation support; so your team isn't sorting alerts alone",
-   "hook": "POV: Saturday. Open home. A buyer's screening alert just landed.",
-   "clips": [
-    "7646789",
-    "8632594"
-   ],
-   "hashtags": [
-    "#AMLSmartGuard",
-    "#AMLCompliance",
-    "#RealEstateAustralia",
-    "#RealEstateAgentsAustralia",
-    "#CustomerDueDiligence"
-   ],
-   "sources": [
-    {
-     "title": "Approved wording, reels/REELS.md section 4 (amlsmartguard.com.au could not be fetched this run)",
-     "checked": "2026-12-09"
-    }
-   ],
-   "url": "https://www.instagram.com/reel/DguC-qzT1Iw/",
-   "shared_to_grid": false,
-   "buffer": {
-    "instagram": "6b1901abe4418da6b9f9c1bf",
-    "linkedin": "6b1901b122af886300ee0fe0",
-    "facebook": "paused by owner"
-   },
-   "scheduled_for": "2026-12-09T18:30:00+11:00",
-   "video_url": "https://raw.githubusercontent.com/christopherwilkins82/Amlsmartguard/04c5ab43c23a601c80279c572c03e65c0fc825ab/reels/AMLSG_Reel_2026-12-09_Who-handles-the-alert.mp4",
-   "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7536331494026420224"
-  },
-  {
-   "date": "2026-12-11",
-   "style": "sketchbook",
-   "content_type": "insights",
-   "format": "sketchbook_short_version",
-   "sector": "accounting",
-   "topic": "Accountants using AUSTRAC's program starter kit: check you're on v1.1 (compliance report on a financial-year cycle, due by 30 Sept; risk indicators at onboarding; some beneficial owner checks can stop sooner; retire v1.0; review changes if customised) -> or AML Smart Guard runs the full chain",
-   "hook": "Using AUSTRAC's starter kit? Check you're on v1.1.",
-   "clips": [],
-   "illustrations": [
-    "street_walk",
-    "hand_phone",
-    "client_phone",
-    "team_headset"
-   ],
-   "hashtags": [
-    "#AMLSmartGuard",
-    "#AUSTRAC",
-    "#AustralianAccountants",
-    "#AccountingAustralia",
-    "#ComplianceTips"
-   ],
-   "sources": [
-    {
-     "title": "AUSTRAC – Updates to the accountant program starter kit (Release 1.1, 10 June 2026)",
-     "url": "https://www.austrac.gov.au/industry-and-business/obligations-and-guidance/program-starter-kits/accountant-program-starter-kit/updates-accountant-program-starter-kit",
-     "published": "2026-06-10",
-     "checked": "2026-12-11"
-    },
-    {
-     "title": "Approved wording, reels/REELS.md section 4",
-     "url": "reels/REELS.md",
-     "checked": "2026-12-11"
-    }
-   ],
-   "url": "https://www.instagram.com/reel/DgzO8r0KEtE/",
-   "shared_to_grid": false,
-   "buffer": {
-    "instagram": "6b1bab46f8a960ad80f611a5",
-    "linkedin": "6b1bab51f8a960ad80f613bf",
-    "facebook": "paused by owner"
-   },
-   "video_url": "https://raw.githubusercontent.com/christopherwilkins82/Amlsmartguard/main/reels/AMLSG_Reel_2026-12-11_Starter-kit-v1-1.mp4",
-   "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7537061375815139328",
-   "posted_by": "Jean (manual, 11 Dec 6:50pm Sydney; George's run did not reach Buffer)"
-  },
-  {
-   "date": "2026-12-13",
-   "style": "bright_real_loop",
-   "content_type": "faq",
-   "format": "bright_real_loop_faq",
-   "sector": "real estate",
-   "topic": "Real estate FAQ: how long to keep AML records (most records 7 years; CDD records 7 years after the relationship ends or the one-off transaction completes) -> AML Smart Guard stores records 7+ years with one-click audit-ready reports",
-   "hook": "How long do we keep AML records?",
-   "clips": [
-    "5137042",
-    "6177732"
-   ],
-   "illustrations": [],
-   "hashtags": [
-    "#AMLSmartGuard",
-    "#AUSTRAC",
-    "#RealEstateAgentsAustralia",
-    "#AustralianRealEstate",
-    "#AMLFAQ"
-   ],
-   "sources": [
-    {
-     "title": "AUSTRAC - Record keeping overview (last updated 27 Mar 2026)",
-     "url": "https://www.austrac.gov.au/industry-and-business/obligations-and-guidance/your-amlctf-program/develop-your-amlctf-programs/record-keeping/record-keeping-overview",
-     "published": "2026-03-27",
-     "checked": "2026-12-13"
-    },
-    {
-     "title": "AUSTRAC - AML/CTF obligations factsheet for tranche 2 reporting entities",
-     "url": "https://www.austrac.gov.au/sites/default/files/2025-07/AMLCTF_obligations_factsheet_for_tranche_2_REs.pdf",
-     "published": "2025-07",
-     "checked": "2026-12-13"
-    },
-    {
-     "title": "AML Smart Guard - AML as a service (7+ years secure record storage; audit-ready one-click reports)",
-     "url": "https://amlsmartguard.com.au/aml-as-a-service/",
-     "checked": "2026-12-13"
-    }
-   ],
-   "video_url": "https://raw.githubusercontent.com/christopherwilkins82/amlsmartguard/main/reels/AMLSG_Reel_2026-12-13_How-long-to-keep-records.mp4",
-   "shared_to_grid": false,
-   "buffer": {
-    "instagram": "6b1e40d257640054285f0b40",
-    "linkedin": "6b1e40d2cc218f1d978bbfb7",
-    "facebook": "paused by owner"
-   },
-   "scheduled": "2026-12-13T18:30:00+11:00"
-  },
-  {
-   "date": "2026-12-15",
-   "style": "app_showcase",
-   "content_type": "product",
-   "format": "app_showcase_product",
-   "sector": "accounting",
-   "topic": "Accountants onboarding a new company or trust client: AML Smart Guard does the checks (60-second ID verification, KYB, beneficial owners, PEP/sanctions/adverse media, ongoing monitoring, our team investigates alerts)",
-   "hook": "New company or trust client? You onboard. We do the checks.",
-   "clips": [
-    "4426909"
-   ],
-   "illustrations": [],
-   "hashtags": [
-    "#AMLSmartGuard",
-    "#KYC",
-    "#AccountingAustralia",
-    "#AustralianAccountants",
-    "#AMLCompliance"
-   ],
-   "sources": [
-    {
-     "title": "AML Smart Guard - AML as a service (60-second ID verification; KYB; beneficial owners; PEP, sanctions and adverse media; 24/7 monitoring; enabled by LexisNexis RiskNarrative)",
-     "url": "https://amlsmartguard.com.au/aml-as-a-service/",
-     "checked": "2026-12-15"
-    },
-    {
-     "title": "AML Smart Guard - Accounting and Corporate Services (client and beneficial-owner due diligence before the engagement proceeds)",
-     "url": "https://amlsmartguard.com.au/who-we-protect/accounting-corporate-services/",
-     "checked": "2026-12-15"
-    },
-    {
-     "title": "REELS.md approved wording (Line 1/Line 2 team investigates alerts; One Platform. One Service. One Solution.)",
-     "url": "reels/REELS.md",
-     "checked": "2026-12-15"
-    }
-   ],
-   "video_url": "https://raw.githubusercontent.com/christopherwilkins82/amlsmartguard/main/reels/AMLSG_Reel_2026-12-15_We-do-the-checks.mp4",
-   "shared_to_grid": false,
-   "buffer": {
-    "instagram": "6b20e31bef0a7640d3d3e15c",
-    "linkedin": "6b20e31ca5cb3e7f610baabe",
-    "facebook": "paused by owner"
-   },
-   "scheduled": "2026-12-15T18:30:00+11:00"
-  },
-  {
-   "date": "2026-12-17",
-   "style": "game",
-   "content_type": "faq",
-   "format": "game_quick_quiz_faq",
-   "sector": "real estate",
-   "topic": "Real estate FAQ quiz: who are your customers when you act for the seller (both buyer and seller, AUSTRAC); is AML done after the ID check (no, ongoing CDD through the relationship); how long our ID check takes (60 seconds via IDVerse) -> we run the full chain as a managed service",
-   "hook": "Quick quiz. Your next sale: can you get 3/3?",
-   "clips": [
-    "8815380",
-    "7646371",
-    "8632594",
-    "6563807",
-    "7792232",
-    "8814208"
-   ],
-   "illustrations": [],
-   "hashtags": [
-    "#AMLSmartGuard",
-    "#CustomerDueDiligence",
-    "#RealEstateAustralia",
-    "#RealEstateAgentsAustralia",
-    "#AMLFAQ"
-   ],
-   "sources": [
-    {
-     "title": "AUSTRAC - Real estate designated services",
-     "url": "https://www.austrac.gov.au/new-austrac/designated-services-newly-regulated-entities/real-estate-designated-services",
-     "published": "last updated 10 Jul 2026",
-     "checked": "2026-12-17"
-    },
-    {
-     "title": "AUSTRAC - AML/CTF obligations factsheet for tranche 2 reporting entities",
-     "url": "https://www.austrac.gov.au/sites/default/files/2025-07/AMLCTF_obligations_factsheet_for_tranche_2_REs.pdf",
-     "published": "updated July 2025",
-     "checked": "2026-12-17"
-    },
-    {
-     "title": "AML Smart Guard home page (60-second ID verification through IDVerse)",
-     "url": "https://amlsmartguard.com.au/",
-     "checked": "2026-12-17"
-    }
-   ],
-   "url": "",
-   "buffer": {
-    "asset_id": "6b23865ca4a1a0822c685ecc",
-    "instagram_post": "6b2386677f34d5a51fdff506",
-    "linkedin_post": "6b2386679e2b71323a1f59b7",
-    "facebook": "paused by owner"
-   },
-   "scheduled": "2026-12-17T18:30:00+11:00",
-   "shared_to_grid": false
-  },
-  {
-   "date": "2026-12-19",
-   "style": "sketchbook",
-   "content_type": "fines",
-   "format": "sketchbook_fines_short_version",
-   "sector": "accounting",
-   "topic": "Accountants: what actually gets a business fined - AUSTRAC infringement notices for not enrolling within 28 days ($21,840 company / $4,368 individual); other triggers: client ID checks, reports to AUSTRAC, record keeping, following your own program; fix = enrol then run your program on every client; AML Smart Guard runs the checks, our team handles alerts, audit-ready reports",
-   "hook": "What actually gets a business fined?",
-   "clips": [],
-   "illustrations": [
-    "street_walk",
-    "calendar_deadline",
-    "id_check",
-    "team_headset"
-   ],
-   "new_sketch": null,
-   "hashtags": [
-    "#AMLSmartGuard",
-    "#AUSTRAC",
-    "#AMLCompliance",
-    "#AustralianAccountants",
-    "#SmallBusinessAustralia"
-   ],
-   "sources": [
-    {
-     "title": "AUSTRAC media release - AUSTRAC begins issuing infringement notices to non-enrolled businesses (no date shown on page)",
-     "url": "https://www.austrac.gov.au/news-and-media/media-release/austrac-begins-issuing-infringement-notices-non-enrolled-businesses",
-     "checked": "2026-12-19"
-    },
-    {
-     "title": "AUSTRAC - Consequences of not complying (last updated 26 Mar 2026)",
-     "url": "https://www.austrac.gov.au/industry-and-business/obligations-and-guidance/consequences-not-complying",
-     "published": "2026-03-26",
-     "checked": "2026-12-19"
-    },
-    {
-     "title": "Approved wording, reels/REELS.md section 4 and daily task",
-     "url": "reels/REELS.md",
-     "checked": "2026-12-19"
-    }
-   ],
-   "url": null,
-   "shared_to_grid": false,
-   "video_url": "https://raw.githubusercontent.com/christopherwilkins82/Amlsmartguard/main/reels/AMLSG_Reel_2026-12-19_What-gets-fined.mp4",
-   "buffer": {
-    "instagram": "6b2629b0a35e6e409da6dfe5",
-    "linkedin": "6b2629b14d1fecd24a905d01",
-    "facebook": "paused by owner",
-    "asset": "6b2629a46543c7db530ef526",
-    "scheduled": "2026-12-19T18:30:00+11:00"
-   }
-  },
-  {
-   "date": "2026-12-21",
-   "style": "bright_real_loop",
-   "content_type": "captivating",
-   "format": "bright_real_loop_pov",
-   "sector": "real estate",
-   "topic": "Real estate POV: a new vendor signs at 5:30 on a Friday through a company or trust -> our AML Compliance Team does the business (KYB) and beneficial owner checks, then screening and ongoing monitoring, alerts to our Line 1 and 2 team; your Friday night stays yours",
-   "hook": "New vendor signs at 5:30 on a Friday.",
-   "clips": [
-    "4962723"
-   ],
-   "illustrations": [],
-   "new_sketch": null,
-   "hashtags": [
-    "#AMLSmartGuard",
-    "#KYC",
-    "#CustomerDueDiligence",
-    "#RealEstateAgentsAustralia",
-    "#AustralianRealEstate"
-   ],
-   "sources": [
-    {
-     "title": "Approved wording, reels/REELS.md section 4 (KYB and beneficial owner checks by our AML Compliance Team; screening; ongoing monitoring; Line 1 and Line 2 team; One Platform. One Service. One Solution.)",
-     "url": "reels/REELS.md",
-     "checked": "2026-12-21"
-    }
-   ],
-   "footage_credits": [
-    {
-     "id": "4962723",
-     "url": "https://www.pexels.com/video/pretty-woman-checking-her-mobile-phone-4962723/"
-    }
-   ],
-   "url": null,
-   "shared_to_grid": false,
-   "video_url": "https://raw.githubusercontent.com/christopherwilkins82/amlsmartguard/main/reels/AMLSG_Reel_2026-12-21_Friday-vendor-checks.mp4",
-   "buffer": {
-    "instagram": "6b28cc8f1ade8fa540f03f02",
-    "linkedin": "6b28cc8f1ade8fa540f03f04",
-    "facebook": "paused by owner",
-    "asset": "6b28cc857d05501a253d38aa",
-    "scheduled": "2026-12-21T18:30:00+11:00"
-   }
-  },
-  {
-   "date": "2026-12-23",
-   "style": "app_showcase",
-   "content_type": "product",
-   "format": "app_showcase_product",
-   "sector": "accounting",
-   "topic": "Accountants closing up for Christmas: your AML at a glance on one dashboard - 60-second client ID checks, PEP/sanctions/adverse media, monitoring 24/7, alerts investigated by our team, role-specific staff training, audit-ready reports in one click; your AML keeps running over the break",
-   "hook": "Closing up for Christmas? Your AML, at a glance.",
-   "clips": [
-    "5717284",
-    "7687773"
-   ],
-   "illustrations": [],
-   "new_sketch": null,
-   "hashtags": [
-    "#AMLSmartGuard",
-    "#AMLCTF",
-    "#ComplianceAustralia",
-    "#AustralianAccountants",
-    "#AccountingAustralia"
-   ],
-   "sources": [
-    {
-     "title": "AML Smart Guard home page (training, dashboards & reporting; 60-second ID verification through IDVerse; our team helps manage alerts, investigations and escalations; 24/7 support; One Platform. One Service. One Solution.)",
-     "url": "https://amlsmartguard.com.au/",
-     "checked": "2026-12-23"
-    },
-    {
-     "title": "AML Smart Guard - AML as a service (audit-ready reporting: one-click reports; role-specific training; monitoring 24/7; 60-second ID verification, PEP, sanctions and adverse media screening)",
-     "url": "https://amlsmartguard.com.au/aml-as-a-service/",
-     "checked": "2026-12-23"
-    },
-    {
-     "title": "Approved wording, reels/REELS.md section 4 (Line 1 and Line 2 team investigates alerts)",
-     "url": "reels/REELS.md",
-     "checked": "2026-12-23"
-    }
-   ],
-   "footage_credits": [
-    {
-     "id": "5717284",
-     "url": "https://www.pexels.com/video/5717284/"
-    },
-    {
-     "id": "7687773",
-     "url": "https://www.pexels.com/video/7687773/"
-    }
-   ],
-   "url": null,
-   "shared_to_grid": false,
-   "video_url": "https://raw.githubusercontent.com/christopherwilkins82/Amlsmartguard/main/reels/AMLSG_Reel_2026-12-23_AML-at-a-glance.mp4",
-   "buffer": {
-    "instagram": "6b2b6f4326d3a0dbe5717d4e",
-    "linkedin": "6b2b6f43a30292cd83556823",
-    "facebook": "paused by owner",
-    "asset": "6b2b6f38a5ba76874b6ab4b0",
-    "scheduled": "2026-12-23T18:30:00+11:00"
-   }
-  },
-  {
-   "date": "2026-12-25",
-   "style": "game",
-   "content_type": "myth_vs_fact",
-   "format": "game_myth_or_fact_speed_round",
-   "sector": "real estate",
-   "topic": "Real estate myth or fact speed round: leasing a rental needs the same AML checks as a sale (MYTH: leases of 30 years or less aren't captured); reported a suspicion, can't tell the client (FACT: tipping off); asking a buyer where the deposit came from is tipping off (MYTH: asking for more info isn't tipping off in itself) -> report it, don't tip them off -> our Line 1 and Line 2 team investigates alerts",
-   "hook": "Myth or fact? 3 rounds. Keep score.",
-   "clips": [
-    "7646611",
-    "7347595",
-    "8814190",
-    "7817209",
-    "8141182"
-   ],
-   "illustrations": [],
-   "new_sketch": null,
-   "hashtags": [
-    "#AMLSmartGuard",
-    "#AUSTRAC",
-    "#AntiMoneyLaundering",
-    "#RealEstateAustralia",
-    "#AustralianRealEstate"
-   ],
-   "sources": [
-    {
-     "title": "AUSTRAC - Real estate designated services (last updated 10 Jul 2026)",
-     "url": "https://www.austrac.gov.au/new-austrac/designated-services-newly-regulated-entities/real-estate-designated-services",
-     "checked": "2026-12-25"
-    },
-    {
-     "title": "AUSTRAC - Tipping off (last updated 14 Dec 2022)",
-     "url": "https://www.austrac.gov.au/business/core-guidance/reporting/suspicious-matter-reports-smrs/tipping",
-     "checked": "2026-12-25"
-    },
-    {
-     "title": "Approved wording, reels/REELS.md section 4",
-     "checked": "2026-12-25"
-    }
-   ],
-   "url": "https://raw.githubusercontent.com/christopherwilkins82/Amlsmartguard/main/reels/AMLSG_Reel_2026-12-25_Myth-or-fact-rentals-tipping-off.mp4",
-   "footage_credits": "Pexels clips 7646611, 7347595, 8814190, 7817209, 8141182",
-   "buffer": {
-    "asset_id": "6b2e114aba3fcb910bbb7c13",
-    "instagram_post_id": "6b2e1159b153ef714d0e1151",
-    "linkedin_post_id": "6b2e11592b0a871074b5186a",
-    "scheduled_for": "2026-12-25T18:30:00+11:00",
-    "facebook": "paused"
-   }
-  },
-  {
-   "date": "2026-12-27",
-   "style": "sketchbook",
-   "content_type": "product",
-   "format": "sketchbook_product_short_version",
-   "sector": "accounting",
-   "topic": "Accountants: an AML question or a client alert after hours -> real people to turn to, not just software, 24/7 support; our Line 1 and Line 2 team investigates alerts with escalation support so you're not sorting alerts alone; regulatory reporting support where required; let us worry about AML while you focus on your business",
-   "hook": "AML question after hours?",
-   "clips": [],
-   "illustrations": [
-    "client_phone",
-    "team_headset",
-    "records_report",
-    "handshake"
-   ],
-   "new_sketch": {
-    "name": "records_report",
-    "credits": 1155,
-    "flow_id": "VOYirjSbek3fa07djtsS"
-   },
-   "hashtags": [
-    "#AMLSmartGuard",
-    "#AMLCompliance",
-    "#AntiMoneyLaundering",
-    "#AccountingAustralia",
-    "#SmallBusinessAustralia"
-   ],
-   "sources": [
-    {
-     "title": "AML Smart Guard home page ('real people to turn to, not just software'; '24/7 support'; 'help clients manage system-generated alerts, investigations and escalations'; 'support for regulatory reporting where required'; 'One Platform. One Service. One Solution.'; 'Book a free 15-minute AML check-in')",
-     "url": "https://amlsmartguard.com.au/",
-     "checked": "2026-12-27"
-    },
-    {
-     "title": "AML Smart Guard - AML as a service ('our operations and technical support team is on hand around the clock')",
-     "url": "https://amlsmartguard.com.au/aml-as-a-service/",
-     "checked": "2026-12-27"
-    },
-    {
-     "title": "AML Smart Guard - accountants page ('Let us worry about AML compliance while you focus on your business.')",
-     "url": "https://amlsmartguard.com.au/who-we-protect/accounting-corporate-services/",
-     "checked": "2026-12-27"
-    },
-    {
-     "title": "Approved wording, reels/REELS.md section 4 (Line 1 and Line 2 team investigates alerts; so your team isn't sorting alerts alone; managed service)",
-     "checked": "2026-12-27"
-    }
-   ],
-   "url": "https://raw.githubusercontent.com/christopherwilkins82/amlsmartguard/main/reels/AMLSG_Reel_2026-12-27_Real-people-24-7.mp4",
-   "footage_credits": "none (sketchbook)",
-   "buffer": {
-    "asset_id": "6b30b62004d8e9986d98ce2d",
-    "instagram_post_id": "6b30b62e37f76de5f0cdac93",
-    "linkedin_post_id": "6b30b62feecc05c0d3d8e430",
-    "scheduled_for": "2026-12-27T18:30:00+11:00",
-    "facebook": "paused"
-   }
-  },
-  {
-   "date": "2026-12-29",
-   "style": "bright_real_loop",
-   "content_type": "product",
-   "content_type_note": "insights slot: no AUSTRAC news from the last 30 days changed what agents do this month (latest items: crypto ATM registration cancellation, Entain court penalty, 'Six months into reform' already used by Geoff on 28 Dec), so made a product Reel as the owner's rule says",
-   "format": "bright_real_loop_product",
-   "sector": "real estate",
-   "topic": "Real estate: a long campaign -> AML Smart Guard keeps screening the client (PEP, sanctions, adverse media) with ongoing monitoring the whole way; any alert goes to our own Line 1 and Line 2 team; AML compliance does not stop at KYC",
-   "hook": "Long campaign. Who's still checking?",
-   "clips": [
-    "8632594"
-   ],
-   "illustrations": [],
-   "new_sketch": null,
-   "hashtags": [
-    "#AMLSmartGuard",
-    "#AMLCompliance",
-    "#CustomerDueDiligence",
-    "#RealEstateAustralia",
-    "#RealEstateAgentsAustralia"
-   ],
-   "sources": [
-    {
-     "title": "Approved wording, reels/REELS.md section 4 (customer screening: sanctions, PEP, adverse media; ongoing monitoring; our own Line 1 and Line 2 compliance team investigates alerts; so your team isn't sorting alerts alone; One Platform. One Service. One Solution.; Enabled by LexisNexis RiskNarrative)",
-     "url": "reels/REELS.md",
-     "checked": "2026-12-29"
-    },
-    {
-     "title": "AML Smart Guard - real estate page ('Ongoing monitoring and escalation of red flags'; 'Monitor customers and transactions on an ongoing basis')",
-     "url": "https://amlsmartguard.com.au/who-we-protect/property-real-estate/",
-     "checked": "2026-12-29"
-    }
-   ],
-   "footage_credits": [
-    {
-     "id": "8632594",
-     "url": "https://www.pexels.com/video/8632594/"
-    }
-   ],
-   "url": null,
-   "shared_to_grid": false,
-   "video_url": "https://raw.githubusercontent.com/christopherwilkins82/amlsmartguard/main/reels/AMLSG_Reel_2026-12-29_Still-checking-your-client.mp4",
-   "buffer": {
-    "asset_id": "6b3358b438c905d7d84a9dfc",
-    "instagram_post_id": "6b3358c27cf40506c8815721",
-    "linkedin_post_id": "6b3358c228d8733306ed64ad",
-    "scheduled_for": "2026-12-29T18:30:00+11:00",
-    "facebook": "paused"
-   }
-  },
-  {
-   "date": "2026-12-31",
-   "style": "app_showcase",
-   "content_type": "product",
-   "format": "app_showcase_product",
-   "sector": "accounting",
-   "topic": "Accountants, new year fresh start: managed setup - we help with your business risk assessment, AML/CTF program, client risk profiling, day-to-day steps staff can follow and AUSTRAC-aligned staff training; then 60-second client ID checks, monitoring and alerts investigated by our Line 1 and Line 2 team; One Platform. One Service. One Solution.",
-   "hook": "New year. Fresh start. Want your AML set up and run for you?",
-   "clips": [
-    "4426909",
-    "6563807"
-   ],
-   "illustrations": [],
-   "new_sketch": null,
-   "hashtags": [
-    "#AMLSmartGuard",
-    "#AMLCTF",
-    "#Tranche2",
-    "#AustralianAccountants",
-    "#SmallBusinessAustralia"
-   ],
-   "sources": [
-    {
-     "title": "AML Smart Guard home page (Risk assessment & AML/CTF program support; Managed Setup can include your business risk assessment, AML/CTF Program; AUSTRAC-aligned eLearning / Staff Training Packs; 60 second ID verification through IDVerse; our AML operations team supports triage and investigation of alerts; One Platform. One Service. One Solution.)",
-     "url": "https://amlsmartguard.com.au/",
-     "checked": "2026-12-31"
-    },
-    {
-     "title": "AML Smart Guard - Accounting and Corporate Services (client and matter-level risk profiling; customise a starter AML/CTF program; build clear day-to-day procedures staff can actually follow; training and specialist support)",
-     "url": "https://amlsmartguard.com.au/who-we-protect/accounting-corporate-services/",
-     "checked": "2026-12-31"
-    },
-    {
-     "title": "Approved wording, reels/REELS.md section 4 (our own Line 1 and Line 2 team investigates alerts; Enabled by LexisNexis RiskNarrative)",
-     "url": "reels/REELS.md",
-     "checked": "2026-12-31"
-    }
-   ],
-   "footage_credits": [
-    {
-     "id": "4426909",
-     "url": "https://www.pexels.com/video/4426909/"
-    },
-    {
-     "id": "6563807",
-     "url": "https://www.pexels.com/video/6563807/"
-    }
-   ],
-   "url": null,
-   "shared_to_grid": false,
-   "video_url": "https://raw.githubusercontent.com/christopherwilkins82/amlsmartguard/main/reels/AMLSG_Reel_2026-12-31_AML-set-up-and-run-for-you.mp4",
-   "buffer": {
-    "asset_id": "6b35fb50a48f01aa3e22a715",
-    "instagram_post_id": "6b35fb5cbb0f54f22db775c5",
-    "linkedin_post_id": "6b35fb5c0ddb17bb3e46f53d",
-    "scheduled_for": "2026-12-31T18:30:00+11:00",
-    "facebook": "paused"
-   }
-  }
- ],
- "content_cycle": [
-  "product",
-  "faq",
-  "fines",
-  "captivating",
-  "product",
-  "myth_vs_fact",
-  "product",
-  "insights"
- ],
- "next_index": 1,
- "content_cycle_note": "Owner 14 Dec 2026: audience-first Reels; product is the most frequent type (3 in 8, show how good it is); fines only occasionally (1 in 8, or on real enforcement news). Cycle restarted at index 0 for 15 Dec."
+  ],
+  "content_cycle": [
+    "product",
+    "faq",
+    "comparison",
+    "fines",
+    "product",
+    "captivating",
+    "myth_vs_fact",
+    "comparison",
+    "product",
+    "insights"
+  ],
+  "next_index": 1,
+  "content_cycle_note": "Owner 1 Jan 2027: added comparison Reels (managed AML vs software-only), 2 in every 10. Product still most frequent; fines occasional."
 }

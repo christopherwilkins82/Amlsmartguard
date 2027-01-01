@@ -107,6 +107,22 @@ Then make everything fit that sector:
 - **Photo** (when a photo post) fits the sector and topic: an accountant's desk, an open home, a law office, keys, a contract, etc.
 Record `audience` in each `history` entry.
 
+## Comparison posts: managed AML vs software-only (owner, 1 Jan 2027; overrides the "no comparisons" wording elsewhere in this file, for this format only)
+**At least TWICE A WEEK** (every Tuesday and Saturday, Sydney date) Geoff's post is a comparison post showing AML Smart Guard's value proposition (technology PLUS our own specialist compliance team) against the **software-only model**. It takes the day's colour slot without advancing that slot's cycle:
+- beige slot -> `style: "compare"`, `bg: "light"`; purple slot -> `style: "compare"`, `bg: "purple"` (see tools/examples_compare.json);
+- photo slot -> `split` post with the comparison as the message (e.g. headline "Software flags it.\n*We investigate it.*", sub "Managed AML: technology plus a specialist compliance team."), tag pill "MANAGED VS SOFTWARE-ONLY".
+Source of truth: the owner's comparison table (proposal decks, "More than just AML software"):
+| Capability | Software-only model | AML Smart Guard |
+|---|---|---|
+| Identity verification | tick (ring tick, `left: true`) | Included |
+| Business verification tools | tick | Included |
+| Complex business investigations | Usually done in-house | Included |
+| Alert investigation | Usually done in-house | Included |
+| Transaction monitoring reviews | Usually done in-house | Included |
+| Specialist compliance support | Usually done in-house | Included |
+Use 4-6 of these rows (vary the selection and the headline each time: "More than just *AML software.*", "Software flags it. *Who investigates it?*", "Same checks. *Less work for you.*", "Tools vs *a team.*"). Back it with the approved proof points: our own Line 1 and Line 2 compliance team investigates alerts and follows up red flags from transaction monitoring; our AML Compliance Team handles KYB and beneficial owners; your AMLCO gets the findings and makes the call; real people, 24/7 support.
+Rules (non-negotiable): compare MODELS, never providers. Never name, picture or hint at a competitor or product; the left column is always "Software-only" (or "Software-only model"). Give the software-only model the ticks the owner's table gives it; never say software-only "can't", "fails" or "lacks" anything beyond "usually done in-house". Always print the footnote "Illustrative comparison of service models. Individual provider capabilities vary." (the `compare` layout prints it by default; on a split post put it at the end of the caption). No pricing. Optional time comparison from the owner's Tranche 2 deck (staff time per customer check: about 41 min in-house vs about 9 min with our team) may be used ONLY in the caption and ONLY with the words "Illustrative. Times are assumptions, not measurements."; never put those figures on the image. Captions: broad Tranche 2 message (see BROAD AUDIENCE note), CTA "Message us for a walkthrough", 5 hashtags as usual. Log `theme: "comparison"` in history.
+
 ## Hashtags and discoverability (to gain followers)
 **Owner, 18 Dec 2026: at least 5 high-converting hashtags on EVERY post and Reel, on Instagram AND LinkedIn.** Instagram allows a maximum of 5 per post or Reel (since Dec 2025; extras are blocked), so Instagram = exactly 5; LinkedIn = exactly 5 too (no longer 3). Put them at the end of the caption, never in the first comment.
 "High-converting" = tags our buyers (owners, principals, partners and compliance leads of Tranche 2 businesses in Australia) actually search and follow, not other AML vendors or the general public. Build the 5 from these slots:

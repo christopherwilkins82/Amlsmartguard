@@ -5,7 +5,7 @@ Usage: python3 -I tools/post_engine.py spec.json out.png
 
 Spec fields:
   style     "purple" | "light" | "photo"   (standard rotation)
-            "bignum" | "myth" | "carousel" | "redflag" | "split" | "statement" | "quote"   (concept formats, see STYLE.md)
+            "bignum" | "myth" | "carousel" | "redflag" | "split" | "statement" | "quote" | "compare"   (concept formats, see STYLE.md)
   photo     path to a photo (photo style only)
   tone      "dark" | "light"  (photo style: dark photo -> white text, light photo -> purple text)
   focus_x   0..1 horizontal crop focus for the photo (default 0.65 keeps the subject right)
@@ -592,11 +592,77 @@ def render_quote(spec, out):
     img.save(out, optimize=True); print("saved", out)
 
 
+def _tick(d, cx, cy, r, fill, mark):
+    d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=fill)
+    d.line([(cx - r * 0.45, cy + r * 0.02), (cx - r * 0.1, cy + r * 0.38), (cx + r * 0.5, cy - r * 0.35)], fill=mark, width=max(3, int(r * 0.22)), joint="curve")
+
+
+def _ring_tick(d, cx, cy, r, col):
+    d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=col, width=3)
+    d.line([(cx - r * 0.42, cy + r * 0.02), (cx - r * 0.1, cy + r * 0.34), (cx + r * 0.46, cy - r * 0.32)], fill=col, width=3, joint="curve")
+
+
+def render_compare(spec, out):
+    """Managed AML vs software-only comparison table (owner, Jan 2027).
+    spec: bg "light"|"purple", label (kicker), headline, sub, left ("SOFTWARE-ONLY"), right ("AML SMART GUARD"),
+          rows [{"text": capability, "left": true | "short text", "right": "Included"}] (4-6 rows),
+          note (footnote, default "Illustrative comparison of service models. Individual provider capabilities vary.")"""
+    dark = spec.get("bg", "light") == "purple"
+    img = purple_bg() if dark else light_bg()
+    img = grain(img, 2.5)
+    d = _setup(img, dark)
+    ink = (255, 255, 255) if dark else INK
+    body = (255, 255, 255, 215) if dark else BODY_LIGHT
+    _kicker(d, spec.get("label", "MANAGED AML VS SOFTWARE-ONLY"), LILAC if dark else ACCENT)
+    y = _lines(d, spec["headline"], font(80, 470), ink, M - 4, 250, 88, -0.025)
+    if spec.get("sub"):
+        y = _lines(d, spec["sub"], font(34, 400), body, M, y + 14, 44, -0.008)
+    rows = spec["rows"][:6]
+    x0, x1 = M - 20, W - M + 20
+    cL, cR = 540, 770           # column starts
+    top = y + 30
+    hh, rh = 60, 84
+    tb = top + hh + rh * len(rows)
+    card = (255, 255, 255, 26) if dark else (255, 255, 255, 235)
+    line = (255, 255, 255, 50) if dark else (222, 210, 238, 255)
+    d.rounded_rectangle([x0, top, x1, tb], radius=22, fill=card, outline=line, width=2)
+    d.rounded_rectangle([cR - 10, top, x1, tb], radius=22, fill=(41, 8, 98, 255) if not dark else (150, 70, 255, 255))
+    d.rectangle([cR - 10, top, cR + 20, tb], fill=(41, 8, 98, 255) if not dark else (150, 70, 255, 255))
+    hf = font(18, 650)
+    tracked(d, (x0 + 28, top + 21), "CAPABILITY", hf, LILAC if dark else ACCENT, 0.1)
+    tracked(d, (cL, top + 21), spec.get("left", "SOFTWARE-ONLY"), hf, LILAC if dark else ACCENT, 0.1)
+    tracked(d, (cR + 18, top + 21), spec.get("right", "AML SMART GUARD"), hf, (140, 230, 150), 0.1)
+    green = (102, 204, 112)
+    for i, r in enumerate(rows):
+        ry = top + hh + rh * i
+        d.line([(x0, ry), (cR - 10, ry)], fill=line, width=2)
+        d.line([(cR - 10, ry), (x1, ry)], fill=(255, 255, 255, 40), width=2)
+        lines = wrap(d, r["text"], font(32, 600), cL - x0 - 60)
+        ty = ry + rh / 2 - (len(lines) * 38) / 2
+        for ln in lines:
+            d.text((x0 + 28, ty), ln, font=font(32, 600), fill=ink); ty += 38
+        lv = r.get("left", "Usually done in-house")
+        if lv is True:
+            _ring_tick(d, cL + 22, ry + rh / 2, 20, (190, 160, 240) if dark else (150, 120, 210))
+        else:
+            ll = wrap(d, str(lv), font(24, 400), cR - cL - 40)
+            ty = ry + rh / 2 - (len(ll) * 30) / 2
+            for ln in ll:
+                d.text((cL, ty), ln, font=font(24, 400), fill=body); ty += 30
+        _tick(d, cR + 34, ry + rh / 2, 22, green, (20, 60, 25))
+        d.text((cR + 68, ry + rh / 2), r.get("right", "Included"), font=font(30, 650), fill=(255, 255, 255), anchor="lm")
+    note = spec.get("note", "Illustrative comparison of service models. Individual provider capabilities vary.")
+    _lines(d, note, font(22, 400), (255, 255, 255, 160) if dark else (110, 100, 130), M, tb + 18, 28, 0, maxw=W - 2 * M)
+    _check(tb + 50, H - 165)
+    badge(img, dark)
+    img.save(out, optimize=True); print("saved", out)
+
+
 def render(spec, out):
     st = spec.get("style", "purple")
     fn = {"bignum": render_bignum, "redflag": render_redflag, "myth": render_myth,
           "split": render_split, "carousel": render_carousel,
-          "statement": render_statement, "quote": render_quote}.get(st, render_standard)
+          "statement": render_statement, "quote": render_quote, "compare": render_compare}.get(st, render_standard)
     fn(spec, out)
 
 
