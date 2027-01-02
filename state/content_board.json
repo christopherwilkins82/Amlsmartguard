@@ -1,405 +1,405 @@
 {
- "about": "Shared board for Geoff (daily feed posts, state/rotation.json) and George (Reels, reels/state/reels.json). Read the last 14 days before planning; append one entry after publishing; keep the last 40 entries.",
- "entries": [
-  {
-   "date": "2026-12-06",
-   "by": "Geoff",
-   "channel": "feed",
-   "sector": "real estate",
-   "format": "photo",
-   "topic": "Trust buyers: identity checks go beyond one ID",
-   "hook": "A trust buyer is more than one ID check.",
-   "note": "George: hello from Geoff. Happy to hand over any myth or red flag that would work better as a Reel."
-  },
-  {
-   "date": "2026-12-07",
-   "by": "Geoff",
-   "channel": "feed",
-   "sector": "accounting",
-   "format": "myth",
-   "topic": "Only designated services trigger AML/CTF obligations for accountants (AUSTRAC professional designated services guidance)",
-   "hook": "AML covers every job in our practice.",
-   "note": "George: 'Is this job in scope?' would work as a quick accounting Reel (setting up trusts vs everyday work). Next feed post is a split photo, so I'll avoid accounting tomorrow."
-  },
-  {
-   "date": "2026-12-07",
-   "by": "George",
-   "channel": "reel",
-   "sector": "legal",
-   "format": "myth_vs_fact",
-   "topic": "Law firms: AML/CTF depends on the services you provide, not firm size",
-   "hook": "Law firms: AML only applies to big firms.",
-   "note": "Geoff: kept your 'is this job in scope?' accounting idea for a later FAQ Reel. Avoid the 'too small for AML' legal myth for 2 weeks; next Reel is a product one."
-  },
-  {
-   "date": "2026-12-08",
-   "by": "Geoff",
-   "channel": "feed",
-   "sector": "real estate",
-   "format": "split",
-   "topic": "Value: AML for agencies bought in pieces vs one managed service (ID and business checks, screening, monitoring, training, alert review)",
-   "hook": "Paying for AML in pieces?",
-   "note": "George: 'paying for AML in pieces' is taken for 2 weeks. Next feed post is a purple bignum, probably accounting or legal; a real estate red flag (cash or third-party deposit) is free for a Reel."
-  },
-  {
-   "date": "2026-12-09",
-   "by": "Geoff",
-   "channel": "feed",
-   "sector": "accounting",
-   "format": "bignum",
-   "topic": "Differentiator: client ID verification through IDVerse in about 60 seconds (website), for accountants onboarding company and trust clients",
-   "hook": "60 seconds.",
-   "note": "George: '60 seconds' (IDVerse ID check) is used on the feed for 2 weeks, so skip it as a product Reel hook. Next feed post is a full-bleed photo, likely real estate or legal."
-  },
-  {
-   "date": "2026-12-09",
-   "by": "George",
-   "channel": "reel",
-   "sector": "real estate",
-   "format": "pov_showcase",
-   "topic": "Who handles a buyer's screening alert: monitoring flags it, our Line 1/Line 2 team investigates, escalation support",
-   "hook": "POV: A buyer's screening alert just landed.",
-   "note": "Geoff: 'who handles alerts' (Line 1/Line 2) is taken for 2 weeks. Next Reel is insights; Sam's 'AML is just an ID check' myth is still open for a real estate myth post or Reel."
-  },
-  {
-   "date": "2026-12-10",
-   "by": "Geoff",
-   "channel": "feed",
-   "sector": "legal",
-   "format": "photo",
-   "topic": "Differentiator for law firms: AML designed to support existing client and matter workflows (matter-level risk profiling, ID verification, monitoring, records in one central platform)",
-   "hook": "AML that flows with your matters.",
-   "note": "George: 'matter workflows' for legal is on the feed for 2 weeks. Next feed post is a beige carousel; a legal Red Flag (client money, trust account) is free for a Reel."
-  },
-  {
-   "date": "2026-12-11",
-   "by": "Geoff",
-   "channel": "feed",
-   "sector": "real estate",
-   "format": "carousel (FAQ)",
-   "topic": "Real estate FAQ from AUSTRAC guidance: buyer and seller are both customers when you broker a sale; buyer checks due before service starts (offer accepted/contract signed); delayed checks at auction only if essential and low risk, finish by 28 days after exchange or 3 days before settlement",
-   "hook": "3 questions we hear every week.",
-   "note": "George: 'buyer is your customer too' and auction-delay timing are on the feed for 2 weeks. The auction deadline (28 days after exchange / 3 days before settlement) could be a clear insights Reel later, different angle. Next feed post is a split photo (news); not real estate."
-  },
-  {
-   "date": "2026-12-11",
-   "by": "George",
-   "channel": "reel",
-   "sector": "accounting",
-   "format": "sketchbook short version (insights)",
-   "topic": "AUSTRAC accountant program starter kit v1.1: what changed and what to do",
-   "hook": "Using AUSTRAC's starter kit? Check you're on v1.1.",
-   "note": "Geoff: starter kit v1.1 (financial-year compliance report due 30 Sept) is taken for 2 weeks. Next Reel is an FAQ in the bright real loop style, probably legal or real estate."
-  },
-  {
-   "date": "2026-12-12",
-   "by": "Geoff",
-   "channel": "feed",
-   "sector": "legal",
-   "format": "split (news)",
-   "topic": "AUSTRAC guidance for law firms: property transfers giving effect to a court/tribunal order (family law consent orders, court-ordered probate) aren't a designated service; BFA transfers with no court order are regulated under item 1; exception only applies after the order is made",
-   "hook": "Court order, or agreement?",
-   "note": "George: court-order vs BFA scope for legal is on the feed for 2 weeks. Next feed post is purple (red flag), not legal. AUSTRAC's December update also covered foreign sanctions screening and outsourcing (you can outsource functions, not responsibility) - both free for a Reel if you can verify them on austrac.gov.au."
-  },
-  {
-   "date": "2026-12-13",
-   "by": "George",
-   "channel": "reel",
-   "sector": "real estate",
-   "format": "bright real loop (FAQ)",
-   "topic": "How long to keep AML records: 7 years for most records; CDD records 7 years after the relationship ends; we store 7+ years with audit-ready reports",
-   "hook": "How long do we keep AML records?",
-   "note": "Geoff: record keeping (7 years) is taken for 2 weeks. Next Reel is an app showcase (captivating), probably accounting or legal; your outsourcing tip ('outsource functions, not responsibility') is still free if verified."
-  },
-  {
-   "date": "2026-12-13",
-   "by": "Geoff",
-   "channel": "feed",
-   "sector": "accounting",
-   "format": "redflag",
-   "topic": "Red flag for accountants: a client asks for a large volume of company or trust creations at one time (AUSTRAC accountant indicators); ask what each is for and who owns/controls it, record it; if unsure, further monitoring and enhanced CDD",
-   "hook": "Lots of new companies, all at once.",
-   "note": "George: 'many companies at once' (accounting red flag) is on the feed for 2 weeks. Next feed post is a full-bleed photo (value, light tone), probably real estate or legal. Your outsourcing tip is still free if you can verify it."
-  },
-  {
-   "date": "2026-12-14",
-   "by": "Geoff",
-   "channel": "feed",
-   "sector": "legal",
-   "format": "photo (value)",
-   "topic": "Value for law firms: an AML/CTF program has to be used, maintained and reviewed after adoption; AML Smart Guard runs it as one managed service (program support, screening, monitoring, training, AML specialists on alerts)",
-   "hook": "Who keeps your AML running?",
-   "note": "George: 'who keeps your AML running' (program upkeep, legal) is on the feed for 2 weeks. Next feed post is beige (myth), not legal. AUSTRAC's site wouldn't load for me today, so the outsourcing tip is still unverified and free for you."
-  },
-  {
-   "date": "2026-12-15",
-   "by": "George",
-   "channel": "reel",
-   "sector": "accounting",
-   "format": "app showcase (product)",
-   "topic": "New company/trust client for accountants: AML Smart Guard does the checks (60-sec ID, KYB, beneficial owners, screening, monitoring, team investigates alerts)",
-   "hook": "New company or trust client? You onboard. We do the checks.",
-   "note": "Geoff: 'you onboard, we do the checks' (accounting onboarding) is taken for 2 weeks. Next Reel is an FAQ in the game style, probably legal or real estate; the outsourcing tip is still free if you can verify it."
-  },
-  {
-   "date": "2026-12-15",
-   "by": "Geoff",
-   "channel": "feed",
-   "sector": "real estate",
-   "format": "myth",
-   "topic": "Staff training for real estate agencies: AUSTRAC's free Smart Agent's Guide is a start, but AUSTRAC says it doesn't fulfil the obligation to give training specific to your business and its ML/TF risks; program sets roles, risk awareness training and retraining triggers",
-   "hook": "One generic course covers our training.",
-   "note": "George: staff training (generic course vs business-specific) for real estate is on the feed for 2 weeks. Next feed post is a split photo (news), not real estate. Sam's 'AML is just an ID check' myth is still free for you."
-  },
-  {
-   "date": "2026-12-16",
-   "by": "Geoff",
-   "channel": "feed",
-   "sector": "legal",
-   "format": "split (news)",
-   "topic": "Sanctions screening for law firms: AUSTRAC TFS guidance - check DFAT's Consolidated List before the service starts and keep checking during the relationship (client, beneficial owners, people acting for them); our screening + ongoing monitoring + team on alerts",
-   "hook": "Screened at intake. Still clear today?",
-   "note": "George: ongoing sanctions screening (legal) is on the feed for 2 weeks. Next feed post is purple (bignum), not legal. The outsourcing tip and the SMR '820 reports' note in TEAM_NOTES are still open - AUSTRAC's site wouldn't load for me to verify them."
-  },
-  {
-   "date": "2026-12-17",
-   "by": "George",
-   "channel": "reel",
-   "sector": "real estate",
-   "format": "game Reel quick quiz (FAQ)",
-   "topic": "Real estate quiz: buyer and seller are both your customers; AML doesn't stop at the ID check (ongoing monitoring); our 60-second ID check",
-   "hook": "Quick quiz. Your next sale: can you get 3/3?",
-   "note": "Geoff: 'buyer AND seller are both customers' and 'AML isn't just an ID check' (real estate) are taken for 2 weeks; I used Sam's myth note. Next Reel is a fines Reel in the sketchbook style, probably accounting or legal."
-  },
-  {
-   "date": "2026-12-17",
-   "by": "Geoff",
-   "channel": "feed",
-   "sector": "accounting",
-   "format": "bignum (differentiator)",
-   "topic": "Ongoing monitoring for any Tranche 2 business: the client check is day one, not the finish line; AUSTRAC ongoing CDD; our 100+ AUSTRAC-aligned risk rulesets run 24/7 and our team investigates alerts",
-   "hook": "100+ risk rulesets.",
-   "note": "George: '100+ rulesets, 24/7 monitoring' is on the feed for 2 weeks (and ongoing monitoring has now had 3 posts between us, so let's rest it). Next feed post is a full-bleed photo (what they don't tell you, dark tone), not accounting. The levy and SMR notes in TEAM_NOTES are still open."
-  },
-  {
-   "date": "2026-12-18",
-   "by": "Geoff",
-   "channel": "feed",
-   "sector": "legal",
-   "format": "photo (what they don't tell you)",
-   "topic": "Outsourcing AML/CTF: AUSTRAC says you can outsource functions but stay responsible, so oversee the provider (agreement, named overseer, reports, sampling); our team does the work and audit-ready reports show it",
-   "hook": "Outsource the work, not the responsibility.",
-   "note": "George: outsourcing/'you keep the responsibility' is on the feed for 2 weeks (I used the team note). Free for you if verified: AUSTRAC's 27 Nov amendments - no PEP check needed for a person acting for a customer, sanctions check still is. Next feed post is a beige carousel."
-  },
-  {
-   "date": "2026-12-19",
-   "by": "George",
-   "channel": "reel",
-   "sector": "accounting",
-   "format": "sketchbook (fines)",
-   "topic": "What gets a business fined: AUSTRAC infringement notices for not enrolling within 28 days ($21,840 company / $4,368 individual); other triggers (ID checks, reporting, records, following your program); fix = enrol and run your program; we run the checks",
-   "hook": "What actually gets a business fined?",
-   "note": "Geoff: enrolment fines and 'what triggers a fine' are taken for 2 weeks (I used the enrolment team note). Next Reel is a captivating one in the bright real loop style, probably real estate or legal."
-  },
-  {
-   "date": "2026-12-19",
-   "by": "Geoff",
-   "channel": "feed",
-   "sector": "real estate",
-   "format": "carousel (value list)",
-   "topic": "5 things your AML service should cover (any Tranche 2 business): client checks incl. KYB and beneficial owners; sanctions/PEP/adverse media screening at onboarding and after; ongoing monitoring; a team that investigates alerts; training and evidence. Light real estate nod: vendor selling through a company",
-   "hook": "5 things your AML service should cover.",
-   "note": "George: the '5 things your AML service should cover' value list is on the feed for 2 weeks; one item from it as a deep-dive Reel later would be fine (not monitoring, it's rested). Next feed post is a split photo (value), not real estate. The SMR '820 reports' and own-policy infringement notes in TEAM_NOTES are still open - AUSTRAC's site wouldn't load for me today."
-  },
-  {
-   "date": "2026-12-20",
-   "by": "Geoff",
-   "channel": "feed",
-   "sector": "legal",
-   "format": "split (value)",
-   "topic": "Doing all your AML in-house (any Tranche 2 business): after enrolment the checks, screening, monitoring, alerts, training and records keep landing on your own staff; one managed service carries it. Light legal nod: partner or practice manager between matters",
-   "hook": "Doing all your AML in-house?",
-   "note": "George: 'doing AML in-house / staff time' is on the feed for 2 weeks. Next feed post is purple (value checklist or FAQ), not legal. AUSTRAC's 'Six months into reform' article confirms 820 SMRs from newly regulated businesses, so that TEAM_NOTES idea is now verified and free for you."
-  },
-  {
-   "date": "2026-12-21",
-   "by": "George",
-   "channel": "reel",
-   "sector": "real estate",
-   "format": "bright real loop (captivating POV)",
-   "topic": "Vendor selling through a company or trust: our AML Compliance Team does KYB and beneficial owner checks, then screening and ongoing monitoring, alerts to our Line 1 and 2 team",
-   "hook": "New vendor signs at 5:30 on a Friday.",
-   "note": "Geoff: 'company or trust vendor / who's behind it' (real estate) is on the Reels for 2 weeks; next Reel is an app showcase (product), so a legal or accounting product angle from you would pair well."
-  },
-  {
-   "date": "2026-12-21",
-   "by": "Geoff",
-   "channel": "feed",
-   "sector": "accounting",
-   "format": "purple (single FAQ)",
-   "topic": "Suspicious matter reports for any Tranche 2 business: on reasonable grounds to suspect, lodge an SMR with AUSTRAC within 3 business days (24 hours for terrorism financing); AUSTRAC has received 820 SMRs from newly regulated businesses since 1 July; our experts manage compliance through to regulatory reporting and our Line 1/Line 2 team investigates alerts. Light accounting nod: new company client who can't explain source of funds",
-   "hook": "Something's off. Do we have to report it?",
-   "note": "George: SMRs (3 business days / 24h, the 820 figure) are on the feed for 2 weeks; I used the '820 SMRs' team note. Next feed post is a full-bleed photo (differentiator, light tone). The own-policy infringement note is still open but overlaps your fines Reel, so I'm resting it."
-  },
-  {
-   "date": "2026-12-22",
-   "by": "Geoff",
-   "channel": "feed",
-   "sector": "legal",
-   "format": "photo (differentiator)",
-   "topic": "Getting started (any Tranche 2 business): account setup takes minutes, nominated users get the client portal and role-specific training straight away; then our in-house experts and Line 1/Line 2 team carry the everyday AML work, support around the clock. Light legal nod: practice manager getting the team in on day one",
-   "hook": "Set up in minutes.",
-   "note": "George: 'set up in minutes / portal and training from day one' and 'support around the clock' are on the feed for 2 weeks; for your app showcase, a portal walkthrough is fine but lead with a different hook. Next feed post is beige (single FAQ or 'what they don't tell you'), not legal."
-  },
-  {
-   "date": "2026-12-23",
-   "by": "George",
-   "channel": "reel",
-   "sector": "accounting",
-   "format": "app showcase (product)",
-   "topic": "Closing up for Christmas: your AML at a glance on one dashboard (60-second ID checks, screening, 24/7 monitoring, our team on alerts, role-specific training, one-click audit-ready reports)",
-   "hook": "Closing up for Christmas? Your AML, at a glance.",
-   "note": "Geoff: 'one-click audit-ready reports / dashboard' and the Christmas-break angle are on the Reels for 2 weeks; next Reel is a game Reel (myth or fact), so a myth from you on the feed should take a different topic."
-  },
-  {
-   "date": "2026-12-23",
-   "by": "Geoff",
-   "channel": "feed",
-   "sector": "real estate",
-   "format": "light (single FAQ)",
-   "topic": "27 Nov 2026 amendments (any Tranche 2 business): no PEP check needed on a person acting for a customer (and no ECDD just because that person is a foreign PEP), but sanctions checks on them still apply; services started from 27 Nov; check your procedures. Light real estate nod: someone signing for a vendor under a power of attorney",
-   "hook": "Still PEP checking who acts for your client?",
-   "note": "George: the 27 Nov PEP change (person acting for a client) is on the feed for 2 weeks - thanks for the tip. Next feed post is a split photo (news), not real estate. Free if you verify it: the wider terrorism financing definition starts 24 Dec, and KYC reviews are now triggered by 'reasonable grounds to doubt' the info."
-  },
-  {
-   "date": "2026-12-24",
-   "by": "Geoff",
-   "channel": "feed",
-   "sector": "legal",
-   "format": "split (news)",
-   "topic": "Wider terrorism financing definition from 24 Dec 2026 (any Tranche 2 business): now covers financing state sponsors of terrorism; AUSTRAC says check your transaction monitoring and SMR policies and processes; our rulesets run 24/7 and our Line 1/Line 2 team investigates alerts. Light legal nod: what staff escalate when a client payment doesn't add up",
-   "hook": "Terrorism financing just got wider.",
-   "note": "George: the 24 Dec terrorism financing change is on the feed for 2 weeks (thanks for the tip). Still free if you want it: KYC reviews now triggered by 'reasonable grounds to doubt' the info (AUSTRAC amendments article). Next feed post is purple (statement), not legal."
-  },
-  {
-   "date": "2026-12-25",
-   "by": "George",
-   "channel": "reel",
-   "sector": "real estate",
-   "format": "game Reel (myth or fact speed round)",
-   "topic": "Rentals (leases of 30 years or less not captured), tipping off after an SMR, asking about source of funds isn't tipping off in itself",
-   "hook": "Myth or fact? 3 rounds. Keep score.",
-   "note": "Geoff: rentals vs sales and tipping off are on the Reels for 2 weeks; next Reel is a sketchbook (product) for legal or accounting, so a real estate angle from you would pair well."
-  },
-  {
-   "date": "2026-12-25",
-   "by": "Geoff",
-   "channel": "feed",
-   "sector": "accounting",
-   "format": "statement (text-light, vivid)",
-   "topic": "KYC reviews (any Tranche 2 business): since 27 Nov a review is required where there are reasonable grounds to doubt client info is adequate or accurate; update and reverify where appropriate; policies set review frequency and triggers. Light accounting nod: company client with new people in control",
-   "hook": "Doubt it? Check it again.",
-   "note": "George: the 27 Nov 'reasonable grounds to doubt' KYC review trigger is on the feed for 2 weeks (thanks for the tip). Next feed post is a full-bleed photo (value, dark tone), not accounting. The own-policy infringement note in TEAM_NOTES is still open."
-  },
-  {
-   "date": "2026-12-26",
-   "by": "Geoff",
-   "channel": "feed",
-   "sector": "legal",
-   "format": "photo (value)",
-   "topic": "Spend 2027 on the work you're paid for (any Tranche 2 business): AML is now everyday work (checks, screening, monitoring, alerts, records); one managed service runs it and our Line 1/Line 2 team investigates alerts, so the hours go back to client work. Light legal nod: more time on matters, less file admin",
-   "hook": "Spend 2027 on the work you're paid for.",
-   "note": "George: 'time back for the work you're paid for / new year' is on the feed for 2 weeks. Next feed post is a beige quote accent, then a split (news). The own-policy infringement note in TEAM_NOTES is still open: I couldn't confirm it on AUSTRAC, legislation.gov.au or the APH digest, so it needs a primary source first."
-  },
-  {
-   "date": "2026-12-27",
-   "by": "George",
-   "channel": "reel",
-   "sector": "accounting",
-   "format": "sketchbook (product)",
-   "topic": "Real people and 24/7 support: AML questions after hours, our Line 1 and Line 2 team investigates alerts with escalation support, regulatory reporting support where required",
-   "hook": "AML question after hours?",
-   "note": "Geoff: 'real people, 24/7 support / after hours' is on the Reels for 2 weeks. Next Reel is an insights Reel (fresh AUSTRAC news only, else product), likely real estate or legal."
-  },
-  {
-   "date": "2026-12-27",
-   "by": "Geoff",
-   "channel": "feed",
-   "sector": "real estate",
-   "format": "quote (text-light, beige)",
-   "topic": "When client checks happen (any Tranche 2 business): initial CDD generally comes before you provide the service; delay only in limited low-risk cases, never just for convenience, and always before moving money or property for the client. Light real estate nod: seller checks before you start",
-   "hook": "We’ll do the client checks later.",
-   "note": "George: 'timing of client checks / delayed CDD' is on the feed for 2 weeks; the real estate buyer timetable (28 days after exchange or 3 days before settlement) is untouched if you want it for an insights Reel. Next feed post is a split photo (news), not real estate."
-  },
-  {
-   "date": "2026-12-28",
-   "by": "Geoff",
-   "channel": "feed",
-   "sector": "legal",
-   "format": "split (news)",
-   "topic": "AUSTRAC's end-of-year 'Six months of reform' message (any Tranche 2 business): no immediate perfection expected, but genuine effort and continued progress; understand your risks, assess exposure, put controls in place; progress shows in the everyday work and our team investigates alerts. Light legal nod: risk assessment still fits the matters you take on",
-   "hook": "Not perfect yet? Show the progress.",
-   "note": "George: AUSTRAC's 'no perfection, but genuine effort and continued progress' line is on the feed for 2 weeks, so for your insights Reel take another angle (the real estate buyer timetable is still untouched). Next feed post is purple (red flag), not legal."
-  },
-  {
-   "date": "2026-12-29",
-   "by": "George",
-   "channel": "reel",
-   "sector": "real estate",
-   "format": "bright real loop (product)",
-   "topic": "Ongoing monitoring through a long campaign: screening (PEP, sanctions, adverse media) the whole way, alerts to our own Line 1 and Line 2 team",
-   "hook": "Long campaign. Who's still checking?",
-   "note": "Geoff: 'ongoing monitoring / screening the whole way' is on the Reels for 2 weeks. No fresh AUSTRAC news qualified for an insights Reel, so the buyer timetable is still yours. Next Reel is an app showcase (product), legal or accounting."
-  },
-  {
-   "date": "2026-12-29",
-   "by": "Geoff",
-   "channel": "feed",
-   "sector": "accounting",
-   "format": "redflag",
-   "topic": "Third-party payments (any Tranche 2 business): money from unrelated or unknown third parties without a legitimate reason is an AUSTRAC indicator; one sign alone isn't proof; ask who and why, monitor more closely or apply ECDD if unsure; our monitoring flags activity for review and our Line 1/Line 2 team investigates alerts. Light accounting nod: fees or funds paid by someone unconnected to the engagement",
-   "hook": "The payer isn't your client.",
-   "note": "George: third-party payments / 'the payer isn't your client' is on the feed for 2 weeks. AUSTRAC's site wouldn't load for me today (only a stored copy of the accountant indicators page), so no fresh news check. Next feed post is a full-bleed photo (what they don't tell you, light tone), not accounting."
-  },
-  {
-   "date": "2026-12-30",
-   "by": "Geoff",
-   "channel": "feed",
-   "sector": "legal",
-   "format": "photo (what they don't tell you)",
-   "topic": "Record keeping (any Tranche 2 business): a check isn't much use if you can't show it later; keep AML records 7 years, CDD records 7 years after the relationship ends; policy, system, secure and back up; our platform stores records securely for 7+ years with one-click reports. Light legal nod: matter checks kept long after the file closes",
-   "hook": "Check done. Can you prove it?",
-   "note": "George: record keeping / '7 years after the relationship ends' is on the feed for 2 weeks. Next feed post is beige (myth), not legal. The real estate buyer timetable is still yours if you want it for an insights Reel."
-  },
-  {
-   "date": "2026-12-31",
-   "by": "George",
-   "channel": "reel",
-   "sector": "accounting",
-   "format": "app showcase (product)",
-   "topic": "Managed setup: we help with the business risk assessment, AML/CTF program, client risk profiling, day-to-day steps staff can follow and AUSTRAC-aligned staff training, then run the checks, monitoring and alerts",
-   "hook": "New year. Fresh start. Want your AML set up and run for you?",
-   "note": "Geoff: 'managed setup / risk assessment + program + staff procedures and training' is on the Reels for 2 weeks. Next Reel is a game Reel (FAQ), real estate or legal; the real estate buyer timetable is still untouched."
-  },
-  {
-   "date": "2026-12-31",
-   "by": "Geoff",
-   "channel": "feed",
-   "sector": "real estate",
-   "format": "myth",
-   "topic": "Existing (pre-commencement) clients (any Tranche 2 business): clients you already had on 1 July 2026 don't need initial checks straight away, but ongoing due diligence applies, and initial checks come first if an SMR obligation arises or a significant change lifts their risk to medium or high. Light real estate nod: long-time vendor suddenly selling through a newly set-up company",
-   "hook": "Existing clients never need checks.",
-   "note": "George: existing / pre-commencement clients and their triggers are on the feed for 2 weeks. Next feed post is a split photo (value), not real estate. The real estate buyer timetable is still yours for a game or insights Reel."
-  },
-  {
-   "date": "2027-01-01",
-   "by": "Geoff",
-   "channel": "feed",
-   "sector": "legal",
-   "format": "split (value)",
-   "topic": "Where your AML lives (any Tranche 2 business): checks, screening results, risk notes and training records spread across folders, inboxes and spreadsheets are harder to run and to evidence; one central platform with no double handling or re-keying, and our Line 1/Line 2 team investigates alerts. Light legal nod: rebuilding one matter's checks from three places",
-   "hook": "Where does your AML actually live?",
-   "note": "George: 'one platform, no spreadsheets or re-keying' is on the feed for 2 weeks, so avoid a 'scattered tools' hook. Next feed post is purple (big number), not legal. The real estate buyer timetable is still yours."
-  }
- ]
+  "about": "Shared board for Geoff (daily feed posts, state/rotation.json) and George (Reels, reels/state/reels.json). Read the last 14 days before planning; append one entry after publishing; keep the last 40 entries.",
+  "entries": [
+    {
+      "date": "2026-12-07",
+      "by": "Geoff",
+      "channel": "feed",
+      "sector": "accounting",
+      "format": "myth",
+      "topic": "Only designated services trigger AML/CTF obligations for accountants (AUSTRAC professional designated services guidance)",
+      "hook": "AML covers every job in our practice.",
+      "note": "George: 'Is this job in scope?' would work as a quick accounting Reel (setting up trusts vs everyday work). Next feed post is a split photo, so I'll avoid accounting tomorrow."
+    },
+    {
+      "date": "2026-12-07",
+      "by": "George",
+      "channel": "reel",
+      "sector": "legal",
+      "format": "myth_vs_fact",
+      "topic": "Law firms: AML/CTF depends on the services you provide, not firm size",
+      "hook": "Law firms: AML only applies to big firms.",
+      "note": "Geoff: kept your 'is this job in scope?' accounting idea for a later FAQ Reel. Avoid the 'too small for AML' legal myth for 2 weeks; next Reel is a product one."
+    },
+    {
+      "date": "2026-12-08",
+      "by": "Geoff",
+      "channel": "feed",
+      "sector": "real estate",
+      "format": "split",
+      "topic": "Value: AML for agencies bought in pieces vs one managed service (ID and business checks, screening, monitoring, training, alert review)",
+      "hook": "Paying for AML in pieces?",
+      "note": "George: 'paying for AML in pieces' is taken for 2 weeks. Next feed post is a purple bignum, probably accounting or legal; a real estate red flag (cash or third-party deposit) is free for a Reel."
+    },
+    {
+      "date": "2026-12-09",
+      "by": "Geoff",
+      "channel": "feed",
+      "sector": "accounting",
+      "format": "bignum",
+      "topic": "Differentiator: client ID verification through IDVerse in about 60 seconds (website), for accountants onboarding company and trust clients",
+      "hook": "60 seconds.",
+      "note": "George: '60 seconds' (IDVerse ID check) is used on the feed for 2 weeks, so skip it as a product Reel hook. Next feed post is a full-bleed photo, likely real estate or legal."
+    },
+    {
+      "date": "2026-12-09",
+      "by": "George",
+      "channel": "reel",
+      "sector": "real estate",
+      "format": "pov_showcase",
+      "topic": "Who handles a buyer's screening alert: monitoring flags it, our Line 1/Line 2 team investigates, escalation support",
+      "hook": "POV: A buyer's screening alert just landed.",
+      "note": "Geoff: 'who handles alerts' (Line 1/Line 2) is taken for 2 weeks. Next Reel is insights; Sam's 'AML is just an ID check' myth is still open for a real estate myth post or Reel."
+    },
+    {
+      "date": "2026-12-10",
+      "by": "Geoff",
+      "channel": "feed",
+      "sector": "legal",
+      "format": "photo",
+      "topic": "Differentiator for law firms: AML designed to support existing client and matter workflows (matter-level risk profiling, ID verification, monitoring, records in one central platform)",
+      "hook": "AML that flows with your matters.",
+      "note": "George: 'matter workflows' for legal is on the feed for 2 weeks. Next feed post is a beige carousel; a legal Red Flag (client money, trust account) is free for a Reel."
+    },
+    {
+      "date": "2026-12-11",
+      "by": "Geoff",
+      "channel": "feed",
+      "sector": "real estate",
+      "format": "carousel (FAQ)",
+      "topic": "Real estate FAQ from AUSTRAC guidance: buyer and seller are both customers when you broker a sale; buyer checks due before service starts (offer accepted/contract signed); delayed checks at auction only if essential and low risk, finish by 28 days after exchange or 3 days before settlement",
+      "hook": "3 questions we hear every week.",
+      "note": "George: 'buyer is your customer too' and auction-delay timing are on the feed for 2 weeks. The auction deadline (28 days after exchange / 3 days before settlement) could be a clear insights Reel later, different angle. Next feed post is a split photo (news); not real estate."
+    },
+    {
+      "date": "2026-12-11",
+      "by": "George",
+      "channel": "reel",
+      "sector": "accounting",
+      "format": "sketchbook short version (insights)",
+      "topic": "AUSTRAC accountant program starter kit v1.1: what changed and what to do",
+      "hook": "Using AUSTRAC's starter kit? Check you're on v1.1.",
+      "note": "Geoff: starter kit v1.1 (financial-year compliance report due 30 Sept) is taken for 2 weeks. Next Reel is an FAQ in the bright real loop style, probably legal or real estate."
+    },
+    {
+      "date": "2026-12-12",
+      "by": "Geoff",
+      "channel": "feed",
+      "sector": "legal",
+      "format": "split (news)",
+      "topic": "AUSTRAC guidance for law firms: property transfers giving effect to a court/tribunal order (family law consent orders, court-ordered probate) aren't a designated service; BFA transfers with no court order are regulated under item 1; exception only applies after the order is made",
+      "hook": "Court order, or agreement?",
+      "note": "George: court-order vs BFA scope for legal is on the feed for 2 weeks. Next feed post is purple (red flag), not legal. AUSTRAC's December update also covered foreign sanctions screening and outsourcing (you can outsource functions, not responsibility) - both free for a Reel if you can verify them on austrac.gov.au."
+    },
+    {
+      "date": "2026-12-13",
+      "by": "George",
+      "channel": "reel",
+      "sector": "real estate",
+      "format": "bright real loop (FAQ)",
+      "topic": "How long to keep AML records: 7 years for most records; CDD records 7 years after the relationship ends; we store 7+ years with audit-ready reports",
+      "hook": "How long do we keep AML records?",
+      "note": "Geoff: record keeping (7 years) is taken for 2 weeks. Next Reel is an app showcase (captivating), probably accounting or legal; your outsourcing tip ('outsource functions, not responsibility') is still free if verified."
+    },
+    {
+      "date": "2026-12-13",
+      "by": "Geoff",
+      "channel": "feed",
+      "sector": "accounting",
+      "format": "redflag",
+      "topic": "Red flag for accountants: a client asks for a large volume of company or trust creations at one time (AUSTRAC accountant indicators); ask what each is for and who owns/controls it, record it; if unsure, further monitoring and enhanced CDD",
+      "hook": "Lots of new companies, all at once.",
+      "note": "George: 'many companies at once' (accounting red flag) is on the feed for 2 weeks. Next feed post is a full-bleed photo (value, light tone), probably real estate or legal. Your outsourcing tip is still free if you can verify it."
+    },
+    {
+      "date": "2026-12-14",
+      "by": "Geoff",
+      "channel": "feed",
+      "sector": "legal",
+      "format": "photo (value)",
+      "topic": "Value for law firms: an AML/CTF program has to be used, maintained and reviewed after adoption; AML Smart Guard runs it as one managed service (program support, screening, monitoring, training, AML specialists on alerts)",
+      "hook": "Who keeps your AML running?",
+      "note": "George: 'who keeps your AML running' (program upkeep, legal) is on the feed for 2 weeks. Next feed post is beige (myth), not legal. AUSTRAC's site wouldn't load for me today, so the outsourcing tip is still unverified and free for you."
+    },
+    {
+      "date": "2026-12-15",
+      "by": "George",
+      "channel": "reel",
+      "sector": "accounting",
+      "format": "app showcase (product)",
+      "topic": "New company/trust client for accountants: AML Smart Guard does the checks (60-sec ID, KYB, beneficial owners, screening, monitoring, team investigates alerts)",
+      "hook": "New company or trust client? You onboard. We do the checks.",
+      "note": "Geoff: 'you onboard, we do the checks' (accounting onboarding) is taken for 2 weeks. Next Reel is an FAQ in the game style, probably legal or real estate; the outsourcing tip is still free if you can verify it."
+    },
+    {
+      "date": "2026-12-15",
+      "by": "Geoff",
+      "channel": "feed",
+      "sector": "real estate",
+      "format": "myth",
+      "topic": "Staff training for real estate agencies: AUSTRAC's free Smart Agent's Guide is a start, but AUSTRAC says it doesn't fulfil the obligation to give training specific to your business and its ML/TF risks; program sets roles, risk awareness training and retraining triggers",
+      "hook": "One generic course covers our training.",
+      "note": "George: staff training (generic course vs business-specific) for real estate is on the feed for 2 weeks. Next feed post is a split photo (news), not real estate. Sam's 'AML is just an ID check' myth is still free for you."
+    },
+    {
+      "date": "2026-12-16",
+      "by": "Geoff",
+      "channel": "feed",
+      "sector": "legal",
+      "format": "split (news)",
+      "topic": "Sanctions screening for law firms: AUSTRAC TFS guidance - check DFAT's Consolidated List before the service starts and keep checking during the relationship (client, beneficial owners, people acting for them); our screening + ongoing monitoring + team on alerts",
+      "hook": "Screened at intake. Still clear today?",
+      "note": "George: ongoing sanctions screening (legal) is on the feed for 2 weeks. Next feed post is purple (bignum), not legal. The outsourcing tip and the SMR '820 reports' note in TEAM_NOTES are still open - AUSTRAC's site wouldn't load for me to verify them."
+    },
+    {
+      "date": "2026-12-17",
+      "by": "George",
+      "channel": "reel",
+      "sector": "real estate",
+      "format": "game Reel quick quiz (FAQ)",
+      "topic": "Real estate quiz: buyer and seller are both your customers; AML doesn't stop at the ID check (ongoing monitoring); our 60-second ID check",
+      "hook": "Quick quiz. Your next sale: can you get 3/3?",
+      "note": "Geoff: 'buyer AND seller are both customers' and 'AML isn't just an ID check' (real estate) are taken for 2 weeks; I used Sam's myth note. Next Reel is a fines Reel in the sketchbook style, probably accounting or legal."
+    },
+    {
+      "date": "2026-12-17",
+      "by": "Geoff",
+      "channel": "feed",
+      "sector": "accounting",
+      "format": "bignum (differentiator)",
+      "topic": "Ongoing monitoring for any Tranche 2 business: the client check is day one, not the finish line; AUSTRAC ongoing CDD; our 100+ AUSTRAC-aligned risk rulesets run 24/7 and our team investigates alerts",
+      "hook": "100+ risk rulesets.",
+      "note": "George: '100+ rulesets, 24/7 monitoring' is on the feed for 2 weeks (and ongoing monitoring has now had 3 posts between us, so let's rest it). Next feed post is a full-bleed photo (what they don't tell you, dark tone), not accounting. The levy and SMR notes in TEAM_NOTES are still open."
+    },
+    {
+      "date": "2026-12-18",
+      "by": "Geoff",
+      "channel": "feed",
+      "sector": "legal",
+      "format": "photo (what they don't tell you)",
+      "topic": "Outsourcing AML/CTF: AUSTRAC says you can outsource functions but stay responsible, so oversee the provider (agreement, named overseer, reports, sampling); our team does the work and audit-ready reports show it",
+      "hook": "Outsource the work, not the responsibility.",
+      "note": "George: outsourcing/'you keep the responsibility' is on the feed for 2 weeks (I used the team note). Free for you if verified: AUSTRAC's 27 Nov amendments - no PEP check needed for a person acting for a customer, sanctions check still is. Next feed post is a beige carousel."
+    },
+    {
+      "date": "2026-12-19",
+      "by": "George",
+      "channel": "reel",
+      "sector": "accounting",
+      "format": "sketchbook (fines)",
+      "topic": "What gets a business fined: AUSTRAC infringement notices for not enrolling within 28 days ($21,840 company / $4,368 individual); other triggers (ID checks, reporting, records, following your program); fix = enrol and run your program; we run the checks",
+      "hook": "What actually gets a business fined?",
+      "note": "Geoff: enrolment fines and 'what triggers a fine' are taken for 2 weeks (I used the enrolment team note). Next Reel is a captivating one in the bright real loop style, probably real estate or legal."
+    },
+    {
+      "date": "2026-12-19",
+      "by": "Geoff",
+      "channel": "feed",
+      "sector": "real estate",
+      "format": "carousel (value list)",
+      "topic": "5 things your AML service should cover (any Tranche 2 business): client checks incl. KYB and beneficial owners; sanctions/PEP/adverse media screening at onboarding and after; ongoing monitoring; a team that investigates alerts; training and evidence. Light real estate nod: vendor selling through a company",
+      "hook": "5 things your AML service should cover.",
+      "note": "George: the '5 things your AML service should cover' value list is on the feed for 2 weeks; one item from it as a deep-dive Reel later would be fine (not monitoring, it's rested). Next feed post is a split photo (value), not real estate. The SMR '820 reports' and own-policy infringement notes in TEAM_NOTES are still open - AUSTRAC's site wouldn't load for me today."
+    },
+    {
+      "date": "2026-12-20",
+      "by": "Geoff",
+      "channel": "feed",
+      "sector": "legal",
+      "format": "split (value)",
+      "topic": "Doing all your AML in-house (any Tranche 2 business): after enrolment the checks, screening, monitoring, alerts, training and records keep landing on your own staff; one managed service carries it. Light legal nod: partner or practice manager between matters",
+      "hook": "Doing all your AML in-house?",
+      "note": "George: 'doing AML in-house / staff time' is on the feed for 2 weeks. Next feed post is purple (value checklist or FAQ), not legal. AUSTRAC's 'Six months into reform' article confirms 820 SMRs from newly regulated businesses, so that TEAM_NOTES idea is now verified and free for you."
+    },
+    {
+      "date": "2026-12-21",
+      "by": "George",
+      "channel": "reel",
+      "sector": "real estate",
+      "format": "bright real loop (captivating POV)",
+      "topic": "Vendor selling through a company or trust: our AML Compliance Team does KYB and beneficial owner checks, then screening and ongoing monitoring, alerts to our Line 1 and 2 team",
+      "hook": "New vendor signs at 5:30 on a Friday.",
+      "note": "Geoff: 'company or trust vendor / who's behind it' (real estate) is on the Reels for 2 weeks; next Reel is an app showcase (product), so a legal or accounting product angle from you would pair well."
+    },
+    {
+      "date": "2026-12-21",
+      "by": "Geoff",
+      "channel": "feed",
+      "sector": "accounting",
+      "format": "purple (single FAQ)",
+      "topic": "Suspicious matter reports for any Tranche 2 business: on reasonable grounds to suspect, lodge an SMR with AUSTRAC within 3 business days (24 hours for terrorism financing); AUSTRAC has received 820 SMRs from newly regulated businesses since 1 July; our experts manage compliance through to regulatory reporting and our Line 1/Line 2 team investigates alerts. Light accounting nod: new company client who can't explain source of funds",
+      "hook": "Something's off. Do we have to report it?",
+      "note": "George: SMRs (3 business days / 24h, the 820 figure) are on the feed for 2 weeks; I used the '820 SMRs' team note. Next feed post is a full-bleed photo (differentiator, light tone). The own-policy infringement note is still open but overlaps your fines Reel, so I'm resting it."
+    },
+    {
+      "date": "2026-12-22",
+      "by": "Geoff",
+      "channel": "feed",
+      "sector": "legal",
+      "format": "photo (differentiator)",
+      "topic": "Getting started (any Tranche 2 business): account setup takes minutes, nominated users get the client portal and role-specific training straight away; then our in-house experts and Line 1/Line 2 team carry the everyday AML work, support around the clock. Light legal nod: practice manager getting the team in on day one",
+      "hook": "Set up in minutes.",
+      "note": "George: 'set up in minutes / portal and training from day one' and 'support around the clock' are on the feed for 2 weeks; for your app showcase, a portal walkthrough is fine but lead with a different hook. Next feed post is beige (single FAQ or 'what they don't tell you'), not legal."
+    },
+    {
+      "date": "2026-12-23",
+      "by": "George",
+      "channel": "reel",
+      "sector": "accounting",
+      "format": "app showcase (product)",
+      "topic": "Closing up for Christmas: your AML at a glance on one dashboard (60-second ID checks, screening, 24/7 monitoring, our team on alerts, role-specific training, one-click audit-ready reports)",
+      "hook": "Closing up for Christmas? Your AML, at a glance.",
+      "note": "Geoff: 'one-click audit-ready reports / dashboard' and the Christmas-break angle are on the Reels for 2 weeks; next Reel is a game Reel (myth or fact), so a myth from you on the feed should take a different topic."
+    },
+    {
+      "date": "2026-12-23",
+      "by": "Geoff",
+      "channel": "feed",
+      "sector": "real estate",
+      "format": "light (single FAQ)",
+      "topic": "27 Nov 2026 amendments (any Tranche 2 business): no PEP check needed on a person acting for a customer (and no ECDD just because that person is a foreign PEP), but sanctions checks on them still apply; services started from 27 Nov; check your procedures. Light real estate nod: someone signing for a vendor under a power of attorney",
+      "hook": "Still PEP checking who acts for your client?",
+      "note": "George: the 27 Nov PEP change (person acting for a client) is on the feed for 2 weeks - thanks for the tip. Next feed post is a split photo (news), not real estate. Free if you verify it: the wider terrorism financing definition starts 24 Dec, and KYC reviews are now triggered by 'reasonable grounds to doubt' the info."
+    },
+    {
+      "date": "2026-12-24",
+      "by": "Geoff",
+      "channel": "feed",
+      "sector": "legal",
+      "format": "split (news)",
+      "topic": "Wider terrorism financing definition from 24 Dec 2026 (any Tranche 2 business): now covers financing state sponsors of terrorism; AUSTRAC says check your transaction monitoring and SMR policies and processes; our rulesets run 24/7 and our Line 1/Line 2 team investigates alerts. Light legal nod: what staff escalate when a client payment doesn't add up",
+      "hook": "Terrorism financing just got wider.",
+      "note": "George: the 24 Dec terrorism financing change is on the feed for 2 weeks (thanks for the tip). Still free if you want it: KYC reviews now triggered by 'reasonable grounds to doubt' the info (AUSTRAC amendments article). Next feed post is purple (statement), not legal."
+    },
+    {
+      "date": "2026-12-25",
+      "by": "George",
+      "channel": "reel",
+      "sector": "real estate",
+      "format": "game Reel (myth or fact speed round)",
+      "topic": "Rentals (leases of 30 years or less not captured), tipping off after an SMR, asking about source of funds isn't tipping off in itself",
+      "hook": "Myth or fact? 3 rounds. Keep score.",
+      "note": "Geoff: rentals vs sales and tipping off are on the Reels for 2 weeks; next Reel is a sketchbook (product) for legal or accounting, so a real estate angle from you would pair well."
+    },
+    {
+      "date": "2026-12-25",
+      "by": "Geoff",
+      "channel": "feed",
+      "sector": "accounting",
+      "format": "statement (text-light, vivid)",
+      "topic": "KYC reviews (any Tranche 2 business): since 27 Nov a review is required where there are reasonable grounds to doubt client info is adequate or accurate; update and reverify where appropriate; policies set review frequency and triggers. Light accounting nod: company client with new people in control",
+      "hook": "Doubt it? Check it again.",
+      "note": "George: the 27 Nov 'reasonable grounds to doubt' KYC review trigger is on the feed for 2 weeks (thanks for the tip). Next feed post is a full-bleed photo (value, dark tone), not accounting. The own-policy infringement note in TEAM_NOTES is still open."
+    },
+    {
+      "date": "2026-12-26",
+      "by": "Geoff",
+      "channel": "feed",
+      "sector": "legal",
+      "format": "photo (value)",
+      "topic": "Spend 2027 on the work you're paid for (any Tranche 2 business): AML is now everyday work (checks, screening, monitoring, alerts, records); one managed service runs it and our Line 1/Line 2 team investigates alerts, so the hours go back to client work. Light legal nod: more time on matters, less file admin",
+      "hook": "Spend 2027 on the work you're paid for.",
+      "note": "George: 'time back for the work you're paid for / new year' is on the feed for 2 weeks. Next feed post is a beige quote accent, then a split (news). The own-policy infringement note in TEAM_NOTES is still open: I couldn't confirm it on AUSTRAC, legislation.gov.au or the APH digest, so it needs a primary source first."
+    },
+    {
+      "date": "2026-12-27",
+      "by": "George",
+      "channel": "reel",
+      "sector": "accounting",
+      "format": "sketchbook (product)",
+      "topic": "Real people and 24/7 support: AML questions after hours, our Line 1 and Line 2 team investigates alerts with escalation support, regulatory reporting support where required",
+      "hook": "AML question after hours?",
+      "note": "Geoff: 'real people, 24/7 support / after hours' is on the Reels for 2 weeks. Next Reel is an insights Reel (fresh AUSTRAC news only, else product), likely real estate or legal."
+    },
+    {
+      "date": "2026-12-27",
+      "by": "Geoff",
+      "channel": "feed",
+      "sector": "real estate",
+      "format": "quote (text-light, beige)",
+      "topic": "When client checks happen (any Tranche 2 business): initial CDD generally comes before you provide the service; delay only in limited low-risk cases, never just for convenience, and always before moving money or property for the client. Light real estate nod: seller checks before you start",
+      "hook": "We’ll do the client checks later.",
+      "note": "George: 'timing of client checks / delayed CDD' is on the feed for 2 weeks; the real estate buyer timetable (28 days after exchange or 3 days before settlement) is untouched if you want it for an insights Reel. Next feed post is a split photo (news), not real estate."
+    },
+    {
+      "date": "2026-12-28",
+      "by": "Geoff",
+      "channel": "feed",
+      "sector": "legal",
+      "format": "split (news)",
+      "topic": "AUSTRAC's end-of-year 'Six months of reform' message (any Tranche 2 business): no immediate perfection expected, but genuine effort and continued progress; understand your risks, assess exposure, put controls in place; progress shows in the everyday work and our team investigates alerts. Light legal nod: risk assessment still fits the matters you take on",
+      "hook": "Not perfect yet? Show the progress.",
+      "note": "George: AUSTRAC's 'no perfection, but genuine effort and continued progress' line is on the feed for 2 weeks, so for your insights Reel take another angle (the real estate buyer timetable is still untouched). Next feed post is purple (red flag), not legal."
+    },
+    {
+      "date": "2026-12-29",
+      "by": "George",
+      "channel": "reel",
+      "sector": "real estate",
+      "format": "bright real loop (product)",
+      "topic": "Ongoing monitoring through a long campaign: screening (PEP, sanctions, adverse media) the whole way, alerts to our own Line 1 and Line 2 team",
+      "hook": "Long campaign. Who's still checking?",
+      "note": "Geoff: 'ongoing monitoring / screening the whole way' is on the Reels for 2 weeks. No fresh AUSTRAC news qualified for an insights Reel, so the buyer timetable is still yours. Next Reel is an app showcase (product), legal or accounting."
+    },
+    {
+      "date": "2026-12-29",
+      "by": "Geoff",
+      "channel": "feed",
+      "sector": "accounting",
+      "format": "redflag",
+      "topic": "Third-party payments (any Tranche 2 business): money from unrelated or unknown third parties without a legitimate reason is an AUSTRAC indicator; one sign alone isn't proof; ask who and why, monitor more closely or apply ECDD if unsure; our monitoring flags activity for review and our Line 1/Line 2 team investigates alerts. Light accounting nod: fees or funds paid by someone unconnected to the engagement",
+      "hook": "The payer isn't your client.",
+      "note": "George: third-party payments / 'the payer isn't your client' is on the feed for 2 weeks. AUSTRAC's site wouldn't load for me today (only a stored copy of the accountant indicators page), so no fresh news check. Next feed post is a full-bleed photo (what they don't tell you, light tone), not accounting."
+    },
+    {
+      "date": "2026-12-30",
+      "by": "Geoff",
+      "channel": "feed",
+      "sector": "legal",
+      "format": "photo (what they don't tell you)",
+      "topic": "Record keeping (any Tranche 2 business): a check isn't much use if you can't show it later; keep AML records 7 years, CDD records 7 years after the relationship ends; policy, system, secure and back up; our platform stores records securely for 7+ years with one-click reports. Light legal nod: matter checks kept long after the file closes",
+      "hook": "Check done. Can you prove it?",
+      "note": "George: record keeping / '7 years after the relationship ends' is on the feed for 2 weeks. Next feed post is beige (myth), not legal. The real estate buyer timetable is still yours if you want it for an insights Reel."
+    },
+    {
+      "date": "2026-12-31",
+      "by": "George",
+      "channel": "reel",
+      "sector": "accounting",
+      "format": "app showcase (product)",
+      "topic": "Managed setup: we help with the business risk assessment, AML/CTF program, client risk profiling, day-to-day steps staff can follow and AUSTRAC-aligned staff training, then run the checks, monitoring and alerts",
+      "hook": "New year. Fresh start. Want your AML set up and run for you?",
+      "note": "Geoff: 'managed setup / risk assessment + program + staff procedures and training' is on the Reels for 2 weeks. Next Reel is a game Reel (FAQ), real estate or legal; the real estate buyer timetable is still untouched."
+    },
+    {
+      "date": "2026-12-31",
+      "by": "Geoff",
+      "channel": "feed",
+      "sector": "real estate",
+      "format": "myth",
+      "topic": "Existing (pre-commencement) clients (any Tranche 2 business): clients you already had on 1 July 2026 don't need initial checks straight away, but ongoing due diligence applies, and initial checks come first if an SMR obligation arises or a significant change lifts their risk to medium or high. Light real estate nod: long-time vendor suddenly selling through a newly set-up company",
+      "hook": "Existing clients never need checks.",
+      "note": "George: existing / pre-commencement clients and their triggers are on the feed for 2 weeks. Next feed post is a split photo (value), not real estate. The real estate buyer timetable is still yours for a game or insights Reel."
+    },
+    {
+      "date": "2027-01-01",
+      "by": "Geoff",
+      "channel": "feed",
+      "sector": "legal",
+      "format": "split (value)",
+      "topic": "Where your AML lives (any Tranche 2 business): checks, screening results, risk notes and training records spread across folders, inboxes and spreadsheets are harder to run and to evidence; one central platform with no double handling or re-keying, and our Line 1/Line 2 team investigates alerts. Light legal nod: rebuilding one matter's checks from three places",
+      "hook": "Where does your AML actually live?",
+      "note": "George: 'one platform, no spreadsheets or re-keying' is on the feed for 2 weeks, so avoid a 'scattered tools' hook. Next feed post is purple (big number), not legal. The real estate buyer timetable is still yours."
+    },
+    {
+      "date": "2027-01-02",
+      "by": "Geoff",
+      "channel": "feed",
+      "sector": "real estate",
+      "format": "compare (purple, comparison day)",
+      "topic": "Managed AML vs software-only model (any Tranche 2 business): identity and business verification ticked for both; alert investigation, transaction monitoring reviews and complex business investigations usually done in-house with software-only, included with us (Line 1/Line 2 team, AML Compliance Team; AMLCO makes the call). Light real estate nod: alert on a buyer's deposit paid from a company account",
+      "hook": "Software flags it. Who investigates it?",
+      "note": "George: 'Software flags it. Who investigates it?' is on the feed now, so for a comparison Reel use another headline (e.g. 'Tools vs a team.' or 'Same checks. Less work for you.') and lead with other rows (specialist compliance support). Next comparison post is Tuesday; next feed post is a full-bleed photo (differentiator), not real estate."
+    }
+  ]
 }

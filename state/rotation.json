@@ -646,6 +646,24 @@
         "linkedin": "6b3750701ce30ac4b7e34992",
         "facebook": "paused by owner"
       }
+    },
+    {
+      "date": "2027-01-02",
+      "style": "compare",
+      "colour": "purple",
+      "bg": "purple",
+      "audience": "real estate",
+      "theme": "comparison",
+      "headline": "Software flags it. Who investigates it? / Managed AML: technology plus a specialist compliance team.",
+      "topic": "Comparison (owner's table, Saturday): managed AML vs software-only model for any Tranche 2 business; rows: identity verification (tick/Included), business verification tools (tick/Included), alert investigation, transaction monitoring reviews, complex business investigations (usually done in-house / Included). Proof points: Line 1/Line 2 team investigates alerts and follows up red flags from transaction monitoring; AML Compliance Team handles KYB, complex business investigations and UBOs; AMLCO gets findings and makes the call; 24/7 support (website). Caption includes illustrative 41 vs 9 min with disclaimer and the model footnote. Light real estate nod: alert on a buyer's deposit paid from a company account. Purple cycle NOT advanced (comparison day).",
+      "hashtags": [
+        "#AMLSmartGuard",
+        "#AMLCompliance",
+        "#Tranche2",
+        "#RealEstateAustralia",
+        "#RealEstateAgentsAustralia"
+      ],
+      "image": "AMLSG_Post_2027-01-02.png"
     }
   ],
   "photo_history": [
@@ -833,7 +851,7 @@
       "photographer": "Tara Winstead"
     }
   ],
-  "note": "history is oldest to newest and must match the live Instagram grid. Colour sequence: beige -> photo -> purple -> photo ... Last post was PHOTO (1 Jan split), most recent beige/purple was BEIGE (31 Dec myth), so next is a PURPLE slot: purple_cycle.next (bignum). After that a PHOTO slot: full-bleed photo (last layout split), theme photo_cycle.next (differentiator), tone dark (last full-bleed light). Text-light posts: 25 Dec statement + 27 Dec quote are in the last 9, so no text-light accent until 25 Dec drops out of the 9-post window. Next statement bg: purple (last was vivid).",
+  "note": "history is oldest to newest and must match the live Instagram grid. Colour sequence: beige -> photo -> purple -> photo ... Last post was PURPLE (2 Jan compare, comparison day, purple_cycle not advanced), so next is a PHOTO slot: full-bleed photo (last_photo_layout split), tone dark (last_photo_tone light), theme photo_cycle.next (differentiator). After that a BEIGE slot (beige_cycle.next carousel). Tue/Sat are comparison days.",
   "beige_cycle": {
     "order": [
       "myth",
